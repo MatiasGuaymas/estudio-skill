@@ -7,6 +7,23 @@ La idea es una sola: **estudiar con lo que tu cátedra enseña y con lo que tu c
 el contexto de cada materia a partir de tu material (teorías, prácticas, bibliografía, parciales y finales
 anteriores) y sobre eso hace todo lo demás.
 
+## Cómo se ve una guía
+
+<p>
+  <img src="docs/muestra-portada.png" width="32%" alt="Portada de la guía">
+  <img src="docs/muestra-indice-y-examen.png" width="32%" alt="Índice, ficha del examen y qué temas pesan más">
+  <img src="docs/muestra-teoria.png" width="32%" alt="Teoría: definiciones, idea clave, un diagrama y un error típico">
+</p>
+<p>
+  <img src="docs/muestra-imagenes-y-recuadros.png" width="32%" alt="Una diapositiva de la cátedra, un ejemplo textual y los errores que más descuentan">
+  <img src="docs/muestra-formulas-y-graficos.png" width="32%" alt="Una captura, fórmulas, una tabla y un gráfico">
+  <img src="docs/muestra-examenes-y-soluciones.png" width="32%" alt="Enunciados de exámenes anteriores y soluciones con quién las resolvió">
+</p>
+
+Son páginas de la [guía de muestra](docs/muestra.pdf) (PDF, 11 páginas). En la muestra la teoría es real, pero las
+fuentes citadas, las fechas y los enunciados de examen son inventados. El diseño no usa color: cada pieza se
+reconoce por el marco y la etiqueta, así que impresa en blanco y negro se lee igual.
+
 ## Qué hace
 
 | Skill | Para qué | Pedidos típicos |
@@ -20,12 +37,12 @@ anteriores) y sobre eso hace todo lo demás.
 
 ### La guía en PDF
 
-- **Explica desde cero**, tema por tema, con las definiciones y los ejemplos de la cátedra reproducidos enteros y
-  muchos diagramas.
+- **Explica desde cero**, tema por tema, con las definiciones y los ejemplos de la cátedra reproducidos enteros,
+  diagramas propios e imágenes recortadas del material (una diapositiva, un pizarrón, una captura).
 - **Todas las evaluaciones anteriores resueltas**, cada una con su fecha y con **quién la resolvió**: la cátedra, la
   corrección de un docente, o una resolución propia verificada contra las fuentes. Lo que resolvió la cátedra manda.
 - **Para practicar**: los enunciados van primero y las soluciones aparte, con la página de cada una. Y preguntas
-  para probarte al final de cada tema.
+  de repaso al final de cada tema.
 - **Todo citado** a la diapositiva, la página del libro o el examen de donde sale.
 - Se adapta al **formato de la evaluación**: no es lo mismo preparar un práctico de ejercicios que un oral.
 - Para leer en **pantalla** o para **imprimir** (blanco y negro, doble faz, anillado).
@@ -46,7 +63,7 @@ anteriores) y sobre eso hace todo lo demás.
 En Claude Code:
 
 ```
-/plugin marketplace add <usuario>/<repositorio>
+/plugin marketplace add MatiasGuaymas/estudio-skill
 /plugin install estudio@estudio-skill
 ```
 
@@ -98,10 +115,11 @@ scripts/        exploración, extracción de texto, recortes de imágenes, verif
                 compilación, revisión, anillado
 latex/          plantilla de las guías, con un ejemplo corto que compila y una muestra larga (latex/muestra/)
                 para ver el estilo completo
+docs/           la muestra compilada y las imágenes de este README
 ```
 
 ## Créditos
 
 Basado en [final-boss-skill](https://github.com/fededobal/final-boss-skill) de fededobal, que hacía guías para
 finales. De ahí vienen la idea de estudiar según cómo pregunta la cátedra, la regla de fuentes de verdad, la
-verificación con scripts antes que con el modelo y buena parte de la plantilla LaTeX.
+verificación con scripts antes que con el modelo y el punto de partida de la plantilla LaTeX y de los scripts.
