@@ -118,6 +118,17 @@ latex/          plantilla de las guías, con un ejemplo corto que compila y una 
 docs/           la muestra compilada y las imágenes de este README
 ```
 
+## Cómo contribuir
+
+- Darle estrella (Star) al repositorio.
+- Seguirme en GitHub.
+- Si encontrás un error o se te ocurre una mejora, abrir un [issue](https://github.com/MatiasGuaymas/estudio-skill/issues).
+- Si el plugin te fue útil, podés invitarme un **[Cafecito](https://cafecito.app/matiasguaymas)**.
+
+## Autor
+
+[Matías Guaymas](https://www.linkedin.com/in/matiasguaymas/)
+
 ## Créditos
 
 Basado en [final-boss-skill](https://github.com/fededobal/final-boss-skill) de fededobal, que hacía guías para
