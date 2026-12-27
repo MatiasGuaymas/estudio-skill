@@ -11,7 +11,7 @@
 \newcommand{\NotaPortada}{Ejemplo de formato. Fuentes citadas: teorías de la cátedra (T), bibliografía (L) y
   evaluaciones anteriores. Cada resolución indica quién la hizo.}
 % \newcommand{\SalidaPantalla}{}   % descomentá para la versión de pantalla
-% \newcommand{\FuentesTeX}{}       % descomentá para no depender de las tipografías del sistema
+% \newcommand{\Acento}{1F4E79}     % solo si querés un color de acento en pantalla; sin esto, negro y grises
 \input{preambulo}
 % \input{areas/bd}                 % macros de un área, si la materia las necesita
 
@@ -20,13 +20,7 @@
 \defexamen{parcial1-2024-05-13}{Parcial 1 · 13/05/2024}
 
 \begin{document}
-\frontmatter
 \portada                                   % página 1
-\renewcommand{\contentsname}{Contenido}    % página 2: índice, en el dorso de la portada
-\begingroup\footnotesize\setcounter{tocdepth}{1}\setlength{\columnsep}{7mm}
-\begin{multicols}{2}\tableofcontents\end{multicols}
-\endgroup
-\cleardoublepage
-\mainmatter
+\indice                                    % página 2: el índice; el primer capítulo sigue debajo
 \input{cap-ejemplo}                        % un archivo por capítulo: cap01-examen.tex, cap02-<tema>.tex, ...
 \end{document}

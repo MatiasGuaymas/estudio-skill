@@ -86,16 +86,18 @@ También podés invocar cada skill por su nombre: `/estudio:materia`, `/estudio:
 `scripts/chequeo.sh` te dice qué tenés, qué falta y cómo instalarlo en tu sistema.
 
 Probado en macOS con Tectonic. Los scripts son Bash y Python, así que deberían andar igual en Linux y en Windows
-con WSL. Las guías usan las tipografías de macOS si están y, si no, las TeX Gyre que trae cualquier instalación de
-TeX.
+con WSL. Las guías usan IBM Plex Sans e IBM Plex Mono: Tectonic las baja solo y TeX Live las trae en el paquete
+`plex`. Si no están, se compila igual con TeX Gyre, que viene con cualquier instalación de TeX.
 
 ## Qué hay adentro
 
 ```
 skills/         una carpeta por skill (materia, guia, practica, simulacro, dudas, plan)
 comun/          lo que comparten todas: forma de la base, en qué confiar, formatos de evaluación, frenos, perfil
-scripts/        exploración, extracción de texto, verificación de citas y de cobertura, compilación, revisión, anillado
-latex/          plantilla de las guías, con un ejemplo que compila
+scripts/        exploración, extracción de texto, recortes de imágenes, verificación de citas y de cobertura,
+                compilación, revisión, anillado
+latex/          plantilla de las guías, con un ejemplo corto que compila y una muestra larga (latex/muestra/)
+                para ver el estilo completo
 ```
 
 ## Créditos

@@ -53,6 +53,23 @@ Orden: el de la materia cuando un tema necesita al anterior; si no, del más tom
 Si dos fuentes de verdad no coinciden, caja `nota` «Diferencia entre fuentes»: qué dice cada una, con cita, y qué
 conviene responder.
 
+### Negrita: que se vea dónde está lo importante
+Quien repasa lee primero lo que está en negrita. En cada párrafo marcá **lo que hay que llevarse**: el término que
+se define, la condición que no puede faltar, el resultado, la palabra que cambia la respuesta. Una o dos marcas por
+párrafo, de pocas palabras: si todo está en negrita, nada lo está. No uses cursiva ni subrayado para destacar.
+
+### Tablas
+La fila de encabezado va en negrita. **Cada celda empieza con mayúscula**, también las del encabezado y las de una
+sola palabra («Cátedra», no «cátedra»). Si una celda arrancaría con una variable o un identificador en minúscula,
+reescribila para que empiece con una palabra («La anuncia el receptor (rwnd)», no «rwnd: la anuncia el receptor»).
+Los números, los símbolos y el código literal quedan como son.
+
+### Cajas: cada una para lo suyo
+El recuadro le dice al lector qué clase de cosa está leyendo, así que no se usan de adorno ni se anidan.
+`defi` para definiciones, `clave` para la idea que resume un tema (una por tema, a lo sumo dos), `trampa` para
+errores y confusiones, `ejemplo` para ejemplos, `nota` para aclaraciones y `autoeval` para las preguntas del final.
+La explicación corriente va fuera de las cajas.
+
 ### Ejemplos de la teoría: textuales, nunca solo citados
 El usuario estudia con la guía: no va a abrir la diapositiva para ver «el ejemplo de la teoría». Cada vez que la
 guía use o mencione un ejemplo de la cátedra o del libro, va **entero**: el enunciado, los datos, el código o el
@@ -83,6 +100,17 @@ parejo: cada concepto difícil merece al menos uno propio, y a veces dos (la est
 - Debajo, una línea que diga **qué mirar** y la cita de la fuente del diagrama.
 - Con los nombres y los ejemplos de la cátedra, no con ejemplos genéricos inventados.
 - Si una consigna de examen pide un diagrama, la solución lo dibuja.
+
+### Imágenes del material
+Además de los diagramas propios, la guía puede mostrar **el material tal cual**: el recorte de una diapositiva, la
+figura de un libro, la foto de un pizarrón o de una hoja corregida. Usalas cuando redibujar perdería algo:
+
+- un diagrama de la cátedra con mucho detalle, o que el docente espera ver reproducido igual;
+- la figura de la que depende un enunciado (el circuito, el grafo, la captura), siempre junto al enunciado;
+- una corrección a mano que muestra qué se descontó.
+
+Si el dibujo es simple, redibujalo: se lee mejor y se imprime mejor. Cada imagen lleva su pie con la cita
+(`\fte`) y una línea de qué mirar. Cómo se sacan y se insertan: «Imágenes del material» en `latex.md`.
 
 ## 5. Evaluaciones anteriores y soluciones
 **Todas las preguntas del alcance, no una selección.** Esta parte tiene que reemplazar a la carpeta de exámenes.

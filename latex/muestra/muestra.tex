@@ -1,0 +1,31 @@
+% =====================================================================
+%  MUESTRA LARGA DEL ESTILO: una guía de 11 páginas con todas las piezas juntas y contenido de verdad.
+%  Sirve para revisar el diseño cada vez que se toca preambulo.tex. Para aprender el formato alcanza con
+%  ../guia-ejemplo.tex y ../cap-ejemplo.tex: esta no hace falta leerla para armar una guía.
+%  La teoría es real; las fuentes citadas (T07, T08, P5, KR), las fechas y los enunciados de examen son inventados.
+%  Compilar desde esta carpeta: bash <plugin>/scripts/compilar.sh muestra.tex
+% =====================================================================
+\newcommand{\MateriaCorta}{RyC}
+\newcommand{\MateriaLarga}{Redes y Comunicaciones}
+\newcommand{\TituloGuia}{Segundo parcial: capa de transporte}
+\newcommand{\FechaExamen}{16 de junio de 2027}
+\newcommand{\Institucion}{Ejemplo de formato}
+\newcommand{\NotaPortada}{Ejemplo para ver el diseño aplicado. La teoría es real; las fuentes citadas (T07, T08, P5,
+  KR), las fechas y los enunciados de examen son inventados.}
+\newcommand{\SalidaPantalla}{}             % comentá esta línea para ver la versión de papel
+\input{../preambulo}
+
+% Cuadraditos para el peso de un tema, de 1 a 3 (macro propia de esta guía: iría en materia.tex)
+\newcommand{\peso}[1]{\tikz[baseline=0.15mm]{\foreach \i in {1,2,3}{%
+  \ifnum\i>#1 \else\fill (\i*2.7mm,0) rectangle ++(2.1mm,2.1mm);\fi
+  \draw[line width=0.5pt] (\i*2.7mm,0) rectangle ++(2.1mm,2.1mm);}}}
+
+\defexamen{parcial2-2025-06-10}{Parcial 2 · 10/06/2025}
+\defexamen{recu2-2025-07-01}{Recuperatorio 2 · 01/07/2025}
+\defexamen{parcial2-2024-06-11}{Parcial 2 · 11/06/2024}
+
+\begin{document}
+\portada
+\indice
+\input{contenido}
+\end{document}

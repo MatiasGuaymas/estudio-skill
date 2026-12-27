@@ -28,6 +28,12 @@ for m in xelatex tectonic lualatex; do tiene "$m" && { motor="$m"; break; }; don
 [ -n "$motor" ] && tex=si || tex=no
 linea $tex "LaTeX (${motor:-ninguno})" "compilar las guías a PDF" "$inst_tex"
 
+# Tipografía y fórmulas: Tectonic las baja solo; con TeX Live hay que tenerlas instaladas.
+if [ $tex = si ] && [ "$motor" != tectonic ] && tiene kpsewhich; then
+  if [ -n "$(kpsewhich IBMPlexSans-Regular.otf 2>/dev/null)" ] && [ -n "$(kpsewhich mathastext.sty 2>/dev/null)" ]; then tip=si; else tip=no; fi
+  linea $tip "IBM Plex + mathastext" "tipografía de las guías (sin esto compila igual, con otra letra)" "tlmgr install plex mathastext"
+fi
+
 soffice=""
 if tiene soffice; then soffice=soffice
 elif [ -x "/Applications/LibreOffice.app/Contents/MacOS/soffice" ]; then soffice="/Applications/LibreOffice.app/Contents/MacOS/soffice"; fi

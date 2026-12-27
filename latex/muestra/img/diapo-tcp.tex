@@ -1,0 +1,29 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic]
+\definecolor{azul}{HTML}{0B3C8C}\definecolor{cel}{HTML}{DCE8FA}\definecolor{nar}{HTML}{FBD9A5}\definecolor{gri}{HTML}{E9E9E9}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={outer sep=0pt,inner sep=0pt}]
+  \fill[white] (0,0) rectangle (160,100);
+  \fill[azul] (0,85) rectangle (160,100);
+  \node[anchor=west,text=white,font=\bfseries\LARGE] at (8,92.5) {Estructura del segmento TCP};
+  \draw[<->,azul,line width=0.6pt] (16,80) -- node[fill=white,inner sep=2pt,font=\small] {32 bits} (144,80);
+  \tikzset{c/.style={draw=azul,line width=0.7pt,minimum height=8mm,anchor=south west,font=\small},
+           k/.style={c,fill=cel,font=\small\bfseries}, n/.style={c,fill=nar,font=\small\bfseries}}
+  \node[c,minimum width=64mm] at (16,68) {Puerto de origen};
+  \node[c,minimum width=64mm] at (80,68) {Puerto de destino};
+  \node[k,minimum width=128mm] at (16,60) {Número de secuencia};
+  \node[k,minimum width=128mm] at (16,52) {Número de reconocimiento (ACK)};
+  \node[c,minimum width=16mm,font=\scriptsize,align=center] at (16,44) {Long.\ cab.};
+  \node[c,minimum width=16mm,font=\scriptsize,fill=gri] at (32,44) {Sin uso};
+  \foreach \l [count=\i from 0] in {C,E,U,A,P,R,S,F}
+    \node[n,minimum width=4mm,font=\scriptsize\bfseries] at (48+4*\i,44) {\l};
+  \node[k,minimum width=64mm] at (80,44) {Ventana de recepción};
+  \node[c,minimum width=64mm] at (16,36) {Checksum};
+  \node[c,minimum width=64mm] at (80,36) {Puntero de datos urgentes};
+  \node[c,minimum width=128mm] at (16,28) {Opciones (longitud variable)};
+  \node[c,minimum width=128mm,minimum height=13mm,fill=gri] at (16,15) {Datos de la aplicación (longitud variable)};
+  \node[anchor=west,font=\scriptsize,text=black!60] at (8,5) {Redes y Comunicaciones · Teoría 8 · TCP};
+  \node[anchor=east,font=\scriptsize,text=black!60] at (152,5) {6};
+\end{tikzpicture}
+\end{document}

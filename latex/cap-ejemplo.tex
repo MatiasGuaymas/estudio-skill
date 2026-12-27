@@ -17,17 +17,17 @@
 \section{De cero: qué problema resuelve}
 Buscar un valor en un arreglo mirando elemento por elemento cuesta, en el peor caso, tantas comparaciones como
 elementos haya. Si el arreglo está \textbf{ordenado}, se puede hacer mucho mejor: mirar el elemento del medio y
-descartar de un saque la mitad donde el valor no puede estar.
+\textbf{descartar de un saque la mitad} donde el valor no puede estar.
 
 \begin{defi}[Búsqueda binaria]
-Dado un arreglo ordenado, compara el valor buscado con el elemento central: si es igual, termina; si es menor,
+Dado un arreglo ordenado, compara el valor buscado con el \textbf{elemento central}: si es igual, termina; si es menor,
 sigue en la mitad izquierda; si es mayor, en la derecha. Repite hasta encontrarlo o quedarse sin elementos
 \fte{T04}{12}.
 \end{defi}
 
 \begin{clave}
-Cada comparación descarta la mitad de lo que queda. Con $n$ elementos hacen falta a lo sumo
-$\lfloor \log_2 n \rfloor + 1$ comparaciones: el costo es $O(\log n)$ \fte{T04}{15} \fte{L1}{57}.
+Cada comparación \textbf{descarta la mitad} de lo que queda. Con $n$ elementos hacen falta a lo sumo
+$\lfloor \log_2 n \rfloor + 1$ comparaciones: el costo es $\mathbf{O(\log n)}$ \fte{T04}{15} \fte{L1}{57}.
 \end{clave}
 
 \begin{ejemplo}[Ejemplo de la cátedra, textual \fte{T04}{13}]
@@ -35,11 +35,11 @@ Buscar el 23 en \texttt{[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]} (índices 0 a 9).
 \begin{center}\small
 \begin{tabular}{@{}cccc l@{}}
 \toprule
-paso & inf & sup & medio & comparación \\
+\textbf{Paso} & \textbf{Inf} & \textbf{Sup} & \textbf{Medio} & \textbf{Comparación} \\
 \midrule
 1 & 0 & 9 & 4 & $16 < 23$: sigue a la derecha \\
 2 & 5 & 9 & 7 & $56 > 23$: sigue a la izquierda \\
-3 & 5 & 6 & 5 & $23 = 23$: encontrado en el índice 5 \\
+3 & 5 & 6 & 5 & $23 = 23$: \textbf{encontrado en el índice 5} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -53,12 +53,15 @@ paso & inf & sup & medio & comparación \\
   \draw[decorate,decoration={brace,amplitude=4pt}] (c5.north west) -- (c9.north east) node[midway,above=4pt,lbl] {queda después del paso 1};
 \end{tikzpicture}
 
-{\small\sffamily Debajo, el elemento del medio de cada paso. Qué mirar: el intervalo se achica a la mitad.}
+\piefig{Debajo, el elemento del medio de cada paso. Qué mirar: el intervalo se achica a la mitad.}
 \end{center}
+
+% Una imagen del material (acá, una diapositiva inventada). Se saca con scripts/recorte.py.
+\figura[0.5\linewidth]{ejemplo-diapositiva.png}{Diapositiva de la cátedra: el primer paso de la búsqueda del 23 \fte{T04}{13}}
 
 \begin{trampa}[Error típico en los parciales]
 Aplicarla sobre un arreglo \textbf{desordenado}: el algoritmo termina, pero puede decir que el valor no está aunque
-esté. En \ev{parcial1-2024-05-13}{2} se descontó por no aclarar la precondición.
+esté. En \ev{parcial1-2024-05-13}{2} se descontó por \textbf{no aclarar la precondición}.
 \end{trampa}
 
 \begin{autoeval}
@@ -85,7 +88,7 @@ Verdadero o falso, justificando: «la búsqueda binaria encuentra cualquier valo
 
 \begin{solucion}{parcial1-2025-05-12}{1}{docente}
 Índices 0 a 6. Paso 1: \texttt{inf}=0, \texttt{sup}=6, \texttt{medio}=3; $20 < 31$, sigue a la derecha.
-Paso 2: \texttt{inf}=4, \texttt{sup}=6, \texttt{medio}=5; $31 = 31$, encontrado.
+Paso 2: \texttt{inf}=4, \texttt{sup}=6, \texttt{medio}=5; $31 = 31$, \textbf{encontrado}.
 \resp{2 comparaciones, índice 5}
 En código, como lo pide la cátedra \fte{T04}{14}:
 \begin{codigo}

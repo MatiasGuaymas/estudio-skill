@@ -1,0 +1,20 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold]
+\definecolor{cab}{HTML}{E4E4E4}\definecolor{syn}{HTML}{A0A0A0}\definecolor{tcp}{HTML}{E7E6FF}\definecolor{http}{HTML}{E4FFC7}
+\newcommand{\fl}{\,$\rightarrow$\,}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={outer sep=0pt,inner sep=0pt,anchor=west,font=\fontsize{7.6}{8}\selectfont}]
+  \newcommand{\fila}[9]{% y, fondo, n, tiempo, origen, destino, protocolo, largo, info
+    \fill[#2] (0,#1) rectangle (176,#1+5.4);
+    \node at (2,#1+2.7) {#3}; \node at (10,#1+2.7) {#4}; \node at (28,#1+2.7) {#5}; \node at (52,#1+2.7) {#6};
+    \node at (76,#1+2.7) {#7}; \node at (90,#1+2.7) {#8}; \node at (102,#1+2.7) {#9};}
+  \fila{27}{cab}{\textbf{No.}}{\textbf{Time}}{\textbf{Source}}{\textbf{Destination}}{\textbf{Protocol}}{\textbf{Length}}{\textbf{Info}}
+  \fila{21.6}{syn}{1}{0.000000}{192.168.0.14}{192.0.2.10}{TCP}{74}{51000\fl80 [SYN] Seq=0 Win=64240 Len=0 MSS=1460}
+  \fila{16.2}{syn}{2}{0.021407}{192.0.2.10}{192.168.0.14}{TCP}{74}{80\fl51000 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0}
+  \fila{10.8}{tcp}{3}{0.021466}{192.168.0.14}{192.0.2.10}{TCP}{66}{51000\fl80 [ACK] Seq=1 Ack=1 Win=64256 Len=0}
+  \fila{5.4}{http}{4}{0.021893}{192.168.0.14}{192.0.2.10}{HTTP}{143}{GET / HTTP/1.1 \quad (Seq=1 Ack=1 Len=77)}
+  \fila{0}{tcp}{5}{0.043120}{192.0.2.10}{192.168.0.14}{TCP}{66}{80\fl51000 [ACK] Seq=1 Ack=78 Win=65152 Len=0}
+  \draw[black!35,line width=0.3pt] (0,0) rectangle (176,32.4);
+\end{tikzpicture}
+\end{document}

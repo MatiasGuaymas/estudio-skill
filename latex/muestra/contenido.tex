@@ -1,0 +1,619 @@
+% Contenido de la muestra larga (ver muestra.tex). La teoría es la de siempre (capa de transporte);
+% las fuentes (T07, T08, P5, KR), las fechas y los enunciados de examen son inventados.
+
+\chapter{El examen}
+\section{Cómo es}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Formato} & Escrito, 5 preguntas: 2 de opción múltiple con justificación, 2 ejercicios y 1 de desarrollo \ev{parcial2-2025-06-10}{} \ev{parcial2-2024-06-11}{} \\
+\textbf{Duración} & 2 horas, sin apuntes \\
+\textbf{Se aprueba con} & 60 puntos sobre 100. Una opción múltiple \textbf{sin justificar vale cero} \ev{recu2-2025-07-01}{1} \\
+\textbf{Evidencia} & Tres evaluaciones anteriores, dos con resolución de la cátedra. Confianza: \textbf{alta} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Qué entra y cuánto pesa}
+De los tres exámenes del alcance, \textbf{10 preguntas} son de capa de transporte. Así se reparten:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}X c c c c@{}}
+\toprule
+\textbf{Tema} & \textbf{Exámenes} & \textbf{Preguntas} & \textbf{Peso} & \textbf{Capítulo} \\
+\midrule
+\textbf{Números de secuencia y ACK en TCP} & 2 de 3 & 2 & \peso{3} & 5 \\
+\textbf{Control de flujo y de congestión}   & 2 de 3 & 2 & \peso{3} & 5 \\
+\textbf{Go-Back-N y repetición selectiva}   & 2 de 3 & 2 & \peso{3} & 4 \\
+UDP y checksum                               & 1 de 3 & 2 & \peso{2} & 3 \\
+Sockets y demultiplexación                   & 1 de 3 & 1 & \peso{1} & 2 \\
+Temporizador de retransmisión                & 1 de 3 & 1 & \peso{1} & 5 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Fuentes de esta guía}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+\textbf{Clave} & \textbf{Qué es} & \textbf{Confianza} \\
+\midrule
+\textbf{T07}, \textbf{T08} & Diapositivas de las teorías 7 (UDP y transferencia confiable) y 8 (TCP) & Cátedra \\
+\textbf{P5} & Práctica 5 con los ejercicios resueltos en clase & Cátedra \\
+\textbf{KR} & Kurose y Ross, \emph{Redes de computadoras}, capítulo 3 & Bibliografía \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\chapter{Qué hace la capa de transporte}
+\section{De cero: procesos, no máquinas}
+La capa de red lleva un paquete \textbf{de una máquina a otra}. Pero en cada máquina hay muchos programas usando la
+red a la vez: el navegador, el correo, una videollamada. La capa de transporte es la que entrega cada dato
+\textbf{al proceso correcto} y, según el protocolo, la que arregla lo que la red rompe: paquetes perdidos, duplicados
+o desordenados.
+
+\begin{defi}[Capa de transporte]
+Brinda \textbf{comunicación lógica entre procesos} que corren en máquinas distintas. Corre solo en los extremos (no
+en los routers). Su unidad de datos es el \textbf{segmento} \fte{T07}{4} \fte{KR}{186}.
+\end{defi}
+
+Internet ofrece dos protocolos de transporte. La diferencia entre ellos es \textbf{la} pregunta de desarrollo
+clásica \ev{parcial2-2024-06-11}{5}:
+\begin{center}\small
+\begin{tabular}{@{}l c c@{}}
+\toprule
+\textbf{Servicio} & \textbf{UDP} & \textbf{TCP} \\
+\midrule
+Entrega a un proceso (puertos) y detección de errores & \ok & \ok \\
+Entrega confiable y en orden & \no & \ok \\
+Conexión previa (\emph{handshake}) & \no & \ok \\
+Control de flujo & \no & \ok \\
+Control de congestión & \no & \ok \\
+Garantía de retardo máximo o de ancho de banda mínimo & \no & \no \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Multiplexación y demultiplexación}
+\begin{defi}[Socket]
+La puerta por la que un proceso manda y recibe datos de la red. \textbf{Multiplexar} es juntar en el origen los datos
+de varios sockets y ponerles cabecera; \textbf{demultiplexar} es, en el destino, entregar cada segmento al socket
+que corresponde \fte{T07}{7}.
+\end{defi}
+
+\begin{clave}
+Lo que identifica a un socket depende del protocolo \fte{T07}{9} \fte{KR}{193}:
+\begin{itemize}
+  \item \textbf{UDP: 2 datos.} IP de destino y puerto de destino. Dos segmentos de orígenes distintos que van al
+        mismo puerto llegan \textbf{al mismo socket}.
+  \item \textbf{TCP: 4 datos.} IP de origen, puerto de origen, IP de destino y puerto de destino. Cada conexión tiene
+        \textbf{su propio socket}, aunque todas lleguen al mismo puerto.
+\end{itemize}
+\end{clave}
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[caja,minimum width=31mm,minimum height=11mm] (a) at (0,25) {\textbf{Cliente A}\\[-1pt]\footnotesize 198.51.100.7};
+  \node[caja,minimum width=31mm,minimum height=11mm] (b) at (0,4) {\textbf{Cliente B}\\[-1pt]\footnotesize 203.0.113.20};
+  \node[caja,minimum width=50mm,minimum height=36mm] (s) at (124,14.5) {};
+  \node[anchor=north,font=\sffamily\small\bfseries,inner sep=3pt] at (s.north) {Servidor web · 192.0.2.10};
+  \node[cajag,minimum width=42mm,minimum height=6.5mm,inner sep=1pt] (s1) at (124,19) {socket de la conexión con A};
+  \node[cajag,minimum width=42mm,minimum height=6.5mm,inner sep=1pt] (s2) at (124,11) {socket de la conexión con B};
+  \node[caja,minimum width=42mm,minimum height=6.5mm,inner sep=1pt] (s0) at (124,3) {socket de escucha, puerto 80};
+  \draw[flecha] (a.east) -- node[lbl,above=1.5pt,sloped] {de 198.51.100.7:\textbf{51000} a 192.0.2.10:\textbf{80}} (s1.west);
+  \draw[flecha] (b.east) -- node[lbl,below=1.5pt,sloped] {de 203.0.113.20:\textbf{51000} a 192.0.2.10:\textbf{80}} (s2.west);
+\end{tikzpicture}
+
+\piefig{Dos clientes con el mismo puerto de origen. Qué mirar: el servidor los separa por la IP de origen; el puerto
+80 es el mismo para los tres sockets.}
+\end{center}
+
+\begin{trampa}[Error típico: «un puerto, un socket»]
+En TCP es \textbf{falso}. Un servidor web con 3 clientes conectados tiene \textbf{4 sockets, todos en el puerto 80}:
+uno de escucha y uno por conexión. Lo tomaron tal cual en \ev{parcial2-2025-06-10}{1}.
+\end{trampa}
+
+\begin{nota}[Para ubicarse]
+El puerto es un número de \textbf{16 bits} (0 a 65535). Del 0 al 1023 son los \textbf{bien conocidos}: 22 SSH, 25 SMTP,
+53 DNS, 80 HTTP, 443 HTTPS \fte{T07}{8}.
+\end{nota}
+
+\chapter{UDP}
+\section{Qué es y cuándo conviene}
+UDP agrega a IP \textbf{lo mínimo}: puertos para llegar al proceso y un checksum para detectar errores. No hay
+conexión, no hay retransmisiones, no hay orden. A cambio \fte{T07}{12} \fte{KR}{198}:
+\begin{itemize}
+  \item \textbf{No espera:} sin \emph{handshake} no hay retardo inicial. Por eso lo usa \textbf{DNS}.
+  \item \textbf{No frena:} sin control de congestión, la aplicación manda al ritmo que quiere. Sirve para voz y video
+        en vivo, que toleran pérdidas pero no demoras.
+  \item \textbf{Cabecera chica:} 8 bytes contra los 20 de TCP.
+\end{itemize}
+
+\section{El segmento}
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm,every node/.style={outer sep=0pt}]
+  \foreach \x/\y/\t in {0/14/Puerto de origen, 44/14/Puerto de destino, 0/7/Longitud, 44/7/Checksum}
+    \node[draw,minimum width=44mm,minimum height=7mm,anchor=south west,font=\sffamily\small\bfseries] at (\x,\y) {\t};
+  \node[draw,fill=g10,minimum width=88mm,minimum height=7mm,anchor=south west,font=\sffamily\small] at (0,0) {Datos de la aplicación};
+  \draw[<->] (0,24) -- node[lbl,fill=white,inner sep=2pt] {32 bits} (88,24);
+  \draw[decorate,decoration={brace,amplitude=4pt}] (91,21) -- (91,7) node[midway,right=5pt,lbl,align=left] {cabecera:\\\textbf{8 bytes}};
+\end{tikzpicture}
+
+\piefig{Segmento UDP \fte{T07}{13}. Cada campo ocupa 16 bits; \textbf{Longitud} cuenta cabecera más datos, en bytes.}
+\end{center}
+
+\section{El checksum}
+\begin{enumerate}
+  \item El emisor trata el segmento como una fila de \textbf{palabras de 16 bits} y las suma.
+  \item Si la suma se pasa de 16 bits, el acarreo \textbf{se vuelve a sumar} al resultado (acarreo circular).
+  \item El checksum es el \textbf{complemento a uno} de esa suma: se invierte cada bit.
+  \item El receptor suma todas las palabras, checksum incluido. Si no hubo errores da \textbf{todos unos}.
+\end{enumerate}
+Está resuelto paso a paso en la solución de \ev{parcial2-2024-06-11}{1}, página \textbf{\pageref{sol:parcial2-2024-06-11:1}}.
+
+\begin{trampa}[Detecta, no corrige]
+Si el checksum no da, UDP \textbf{descarta} el segmento o lo entrega con una advertencia: no pide retransmisión. Y no
+detecta todo: dos bits que cambian en sentidos opuestos en la misma posición de dos palabras se compensan \fte{KR}{203}.
+\end{trampa}
+
+\begin{autoeval}
+\begin{enumerate}
+  \item ¿Por qué DNS usa UDP y no TCP?
+  \item Un segmento UDP lleva 20 bytes de datos. ¿Cuánto vale el campo Longitud?
+  \item ¿Puede una aplicación tener entrega confiable usando UDP? ¿Cómo?
+\end{enumerate}
+\end{autoeval}
+
+\chapter{Transferencia confiable de datos}
+\section{Las piezas}
+El canal de abajo puede \textbf{alterar bits} y \textbf{perder paquetes}. Cada problema se arregla con una pieza, y
+TCP las usa todas \fte{T07}{18}:
+\begin{center}\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textbf{Pieza} & \textbf{Para qué está} \\
+\midrule
+\textbf{Checksum} & Detectar bits alterados \\
+\textbf{ACK} & Que el receptor avise qué llegó bien \\
+\textbf{Número de secuencia} & Distinguir un paquete nuevo de una retransmisión, y ordenar \\
+\textbf{Temporizador} & Detectar que algo se perdió (el paquete o su ACK) \\
+\textbf{Ventana} & Mandar varios paquetes sin esperar el ACK de cada uno \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Por qué no alcanza con parada y espera}
+Mandar un paquete y esperar su ACK antes del siguiente funciona, pero desperdicia el enlace. Con paquetes de $L$ bits,
+un enlace de $R$ bits por segundo y un tiempo de ida y vuelta $RTT$, la fracción del tiempo que el emisor está
+transmitiendo es:
+\[ U = \frac{L/R}{RTT + L/R} \]
+
+\begin{ejemplo}[Ejemplo de la cátedra \fte{T07}{24}]
+Paquetes de $L = 8000$ bits, enlace de $R = 1$ Gbps, $RTT = 30$ ms. Transmitir un paquete lleva
+$L/R = 0{,}008$ ms, así que $U = 0{,}008 / 30{,}008 = \mathbf{0{,}00027}$: el emisor usa el \textbf{0,027\,\%} del
+enlace. La solución es mandar varios paquetes seguidos (\emph{pipelining}).
+\end{ejemplo}
+
+\section{Go-Back-N y repetición selectiva}
+Los dos protocolos mandan hasta $N$ paquetes sin confirmar. Se diferencian en \textbf{qué hace el receptor} con lo
+que llega fuera de orden y en \textbf{qué reenvía el emisor} \fte{T07}{27} \fte{KR}{218}:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+ & \textbf{Go-Back-N (GBN)} & \textbf{Repetición selectiva (SR)} \\
+\midrule
+\textbf{ACK} & \textbf{Acumulativo:} ACK $n$ confirma todo hasta $n$ & \textbf{Individual:} uno por paquete \\
+\textbf{Fuera de orden} & El receptor lo \textbf{descarta} y repite el último ACK & El receptor lo \textbf{guarda} y lo confirma \\
+\textbf{Temporizador} & Uno solo, para el paquete más viejo sin confirmar & Uno por paquete \\
+\textbf{Si vence} & Reenvía \textbf{todos} los enviados sin confirmar & Reenvía \textbf{solo ese} \\
+\textbf{Ventana máxima} & Hasta $2^k - 1$, con $k$ bits de número de secuencia & Hasta $2^{k-1}$: la mitad \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=-1mm]
+  \draw[thick] (0,-2) -- (0,58);  \draw[thick] (74,-2) -- (74,58);
+  \node[above,font=\sffamily\small\bfseries] at (0,-2) {Emisor, $N = 4$};
+  \node[above,font=\sffamily\small\bfseries] at (74,-2) {Receptor};
+  \foreach \t/\n/\r in {0/0/entrega · ACK0, 5/1/entrega · ACK1, 15/3/\textbf{descarta} · repite ACK1} {
+    \draw[->] (0,\t) -- (74,\t+9);
+    \node[lbl,left=2pt] at (0,\t) {pkt\n};
+    \node[lbl,right=2pt] at (74,\t+9) {\r};
+  }
+  \draw (0,10) -- (37,14.5);
+  \node[font=\sffamily\bfseries\large] at (39.5,14.8) {×};
+  \node[lbl,left=2pt] at (0,10) {pkt2};
+  \node[lbl,right,fill=white,inner sep=1.5pt] at (42.5,14.6) {se pierde};
+  \foreach \t in {9,14,24} \draw[->,densely dashed] (74,\t) -- (0,\t+9);
+  \draw[decorate,decoration={brace,amplitude=4pt}] (-11,40) -- (-11,10)
+    node[midway,left=5pt,lbl,align=right] {temporizador\\de pkt2};
+  \foreach \t/\n/\r in {40/2/entrega · ACK2, 45/3/entrega · ACK3} {
+    \draw[->,very thick] (0,\t) -- (74,\t+9);
+    \node[lbl,left=2pt] at (0,\t) {\textbf{pkt\n}};
+    \node[lbl,right=2pt] at (74,\t+9) {\r};
+  }
+\end{tikzpicture}
+
+\piefig{Go-Back-N con una pérdida \fte{T07}{29}. Qué mirar: pkt3 llegó bien y se tira igual; al vencer el temporizador
+se reenvían el 2 \textbf{y el 3}. Las líneas de guiones son los ACK.}
+\end{center}
+
+\begin{trampa}[En SR la ventana no puede pasar de la mitad]
+Con $k$ bits hay $2^k$ números de secuencia y la ventana de SR tiene que ser \textbf{a lo sumo $2^{k-1}$}. Si es más
+grande, cuando los números dan la vuelta el receptor \textbf{no distingue una retransmisión de un paquete nuevo}
+\fte{T07}{33}. Cayó como verdadero o falso en \ev{recu2-2025-07-01}{4}.
+\end{trampa}
+
+\begin{autoeval}
+\begin{enumerate}
+  \item En GBN llega ACK3 pero nunca llegó ACK2. ¿El emisor tiene que reenviar el paquete 2?
+  \item ¿Qué protocolo conviene en un enlace con muchas pérdidas y por qué?
+\end{enumerate}
+\end{autoeval}
+
+\chapter{TCP}
+\section{El segmento}
+La cabecera mide \textbf{20 bytes} si no lleva opciones. De todos sus campos, lo que se pregunta \fte{T08}{7}:
+\begin{itemize}
+  \item \textbf{Número de secuencia y número de ACK} (32 bits cada uno): la base de la entrega confiable.
+  \item \textbf{Ventana de recepción} (16 bits): cuántos bytes más acepta el receptor. Es el control de flujo.
+  \item \textbf{Banderas:} \kw{SYN} y \kw{FIN} abren y cierran la conexión; \kw{ACK} indica que el número de ACK vale;
+        \kw{RST} la corta de golpe.
+\end{itemize}
+\figura[0.6\linewidth]{img/diapo-tcp.png}{Diapositiva de la cátedra: los campos de la cabecera TCP \fte{T08}{6}.
+Las letras son las banderas: \textbf{A} de ACK, \textbf{S} de SYN, \textbf{F} de FIN.}
+
+\section{Números de secuencia y ACK}
+TCP no numera segmentos: \textbf{numera bytes}. Ve los datos de la aplicación como una fila de bytes y cada segmento
+dice dónde empieza su parte.
+
+\begin{clave}
+\begin{itemize}
+  \item \textbf{Número de secuencia:} el número del \textbf{primer byte} de datos que lleva el segmento.
+  \item \textbf{Número de ACK:} el número del \textbf{próximo byte que espero}. Es acumulativo: confirma todo lo
+        anterior \fte{T08}{9} \fte{KR}{234}.
+\end{itemize}
+\end{clave}
+
+\begin{ejemplo}[Ejemplo de la cátedra, textual \fte{T08}{10}]
+A le manda a B dos segmentos: el primero con \textbf{secuencia 92} y 8 bytes; el segundo con 20 bytes.
+\begin{center}\small
+\begin{tabular}{@{}l c c l@{}}
+\toprule
+\textbf{Segmento} & \textbf{Secuencia} & \textbf{Bytes que lleva} & \textbf{ACK que manda B al recibirlo} \\
+\midrule
+Primero & 92 & 92 a 99 & \textbf{100}: «espero el byte 100» \\
+Segundo & 100 & 100 a 119 & \textbf{120} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Si el primero se pierde y llega solo el segundo, B responde \textbf{ACK 92}: sigue esperando ese byte.
+\end{ejemplo}
+
+\begin{trampa}[Los dos errores que más descuentan]
+\begin{itemize}
+  \item Poner como ACK \textbf{el último byte recibido} en vez del próximo esperado (99 en lugar de 100)
+        \ev{recu2-2025-07-01}{1}.
+  \item Olvidar que \kw{SYN} y \kw{FIN} \textbf{consumen un número de secuencia} aunque no lleven datos: por eso el
+        ACK del \kw{SYN} es $x + 1$.
+\end{itemize}
+\end{trampa}
+
+\section{Abrir y cerrar la conexión}
+\begin{center}
+\begin{minipage}[c]{0.53\linewidth}
+\begin{tikzpicture}[x=1mm,y=-1mm]
+  \draw[thick] (0,-2) -- (0,33);  \draw[thick] (62,-2) -- (62,33);
+  \node[above,font=\sffamily\small\bfseries] at (0,-2) {Cliente};
+  \node[above,font=\sffamily\small\bfseries] at (62,-2) {Servidor};
+  \draw[->] (0,2) -- node[lbl,above,sloped] {\textbf{SYN}, seq = $x$} (62,9);
+  \draw[->] (62,12) -- node[lbl,above,sloped] {\textbf{SYN + ACK}, seq = $y$, ack = $x + 1$} (0,19);
+  \draw[->] (0,22) -- node[lbl,above,sloped] {\textbf{ACK}, ack = $y + 1$} (62,29);
+\end{tikzpicture}
+
+\piefig{Saludo de tres vías \fte{T08}{13}.}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\linewidth}\raggedright
+\begin{enumerate}
+  \item El cliente elige un número inicial $x$ y manda \kw{SYN}.
+  \item El servidor reserva recursos, elige $y$ y responde \kw{SYN} + \kw{ACK}.
+  \item El cliente confirma. Este tercer segmento \textbf{ya puede llevar datos}.
+\end{enumerate}
+\textbf{Cierre:} cada lado manda su \kw{FIN} y recibe su \kw{ACK}. Son \textbf{cuatro segmentos}, porque cada
+sentido se cierra por separado.
+\end{minipage}
+\end{center}
+
+\figura[0.86\linewidth]{img/captura.png}{Captura de la práctica 5 \fte{P5}{4}: el saludo y el primer pedido HTTP.
+Qué mirar: el \kw{GET} sale con Seq=1 porque el \kw{SYN} consumió el 0.}
+
+\section{El temporizador de retransmisión}
+Si el temporizador es muy corto, TCP retransmite de más; si es muy largo, tarda en reaccionar. Por eso lo calcula con
+las muestras de $RTT$ que va midiendo \fte{T08}{17} \fte{KR}{239}:
+\begin{align*}
+  EstimatedRTT &= (1 - \alpha)\cdot EstimatedRTT + \alpha \cdot SampleRTT & \alpha &= 0{,}125 \\
+  DevRTT &= (1 - \beta)\cdot DevRTT + \beta \cdot |SampleRTT - EstimatedRTT| & \beta &= 0{,}25 \\
+  \mathbf{Temporizador} &= EstimatedRTT + 4 \cdot DevRTT
+\end{align*}
+El promedio le da \textbf{más peso a las muestras nuevas}; el margen de $4 \cdot DevRTT$ crece cuando el retardo
+varía mucho. Cuenta resuelta en \ev{recu2-2025-07-01}{3}, página \textbf{\pageref{sol:recu2-2025-07-01:3}}.
+
+\section{Control de flujo}
+El receptor guarda lo que llega en un buffer hasta que la aplicación lo lee. Si la aplicación lee lento, el buffer se
+llena. Para que no desborde, el receptor \textbf{avisa en cada segmento cuánto lugar le queda} \fte{T08}{20}:
+\[ rwnd = RcvBuffer - (LastByteRcvd - LastByteRead) \]
+y el emisor se compromete a no tener más que eso en vuelo: $LastByteSent - LastByteAcked \leq rwnd$.
+
+\section{Control de congestión}
+Acá el problema no es el receptor sino \textbf{la red}. Nadie le avisa al emisor cuánto puede mandar: lo deduce de
+las pérdidas. Lleva una \textbf{ventana de congestión} ($cwnd$) y manda, como mucho, $\min(cwnd,\ rwnd)$.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+\textbf{Fase o evento} & \textbf{Qué pasa con cwnd} & \textbf{Hasta cuándo} \\
+\midrule
+\textbf{Arranque lento} & Empieza en 1 MSS y \textbf{se duplica} en cada ronda & Hasta llegar a $ssthresh$ \\
+\textbf{Evitación de congestión} & Sube \textbf{1 MSS} por ronda & Hasta que hay una pérdida \\
+\textbf{3 ACK duplicados} & El umbral baja a la mitad: $ssthresh = cwnd / 2$. Reno sigue lineal desde ahí & Pérdida leve \\
+\textbf{Vence el temporizador} & El umbral baja a la mitad y $cwnd$ \textbf{vuelve a 1 MSS}: arranque lento & Pérdida grave \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=7.4mm,y=2.75mm]
+  \foreach \y in {2,4,...,16} \draw[g20,line width=0.3pt] (0.5,\y) -- (15.6,\y);
+  \draw[thick] (0.5,0) -- (15.6,0);  \draw[thick] (0.5,0) -- (0.5,16.8);
+  \foreach \x in {1,...,15} \node[lbl,below=2pt] at (\x,0) {\x};
+  \foreach \y in {0,4,8,12,16} \node[lbl,left=2pt] at (0.5,\y) {\y};
+  \node[lbl,below] at (8,-1.9) {ronda de transmisión};
+  \node[lbl,rotate=90] at (-0.75,8.4) {cwnd, en MSS};
+  \draw[densely dotted,line width=0.9pt] (0.5,8) -- (8.5,8);
+  \node[lbl,below,fill=white,inner sep=1.5pt] at (6.7,7.6) {ssthresh = 8};
+  \draw[densely dotted,line width=0.9pt] (8.5,6) -- (15.6,6);
+  \node[lbl,right] at (15.6,6) {ssthresh = 6};
+  % Tahoe
+  \draw[line width=1pt,dashed] (8,12)--(9,1)--(10,2)--(11,4)--(12,6)--(13,7)--(14,8)--(15,9);
+  \foreach \x/\y in {9/1,10/2,11/4,12/6,13/7,14/8,15/9} \draw[fill=white,line width=0.8pt] (\x,\y) ++(-1.5pt,-1.5pt) rectangle ++(3pt,3pt);
+  % tramo común y Reno
+  \draw[line width=1.4pt] (1,1)--(2,2)--(3,4)--(4,8)--(5,9)--(6,10)--(7,11)--(8,12)--(9,9)--(10,10)--(11,11)--(12,12)--(13,13)--(14,14)--(15,15);
+  \foreach \x/\y in {1/1,2/2,3/4,4/8,5/9,6/10,7/11,8/12,9/9,10/10,11/11,12/12,13/13,14/14,15/15} \fill (\x,\y) circle (1.9pt);
+  \node[lbl,right] at (15.25,15) {\textbf{Reno}};
+  \node[lbl,right] at (15.25,9) {\textbf{Tahoe}};
+  \node[lbl,align=center,fill=white,inner sep=1.5pt] at (2.1,12.6) {arranque\\lento};
+  \draw[->,line width=0.5pt] (2.3,10.5) -- (3.3,6.2);
+  \node[lbl,align=center,fill=white,inner sep=1.5pt] at (5.6,14.7) {evitación de\\congestión};
+  \draw[->,line width=0.5pt] (5.9,12.8) -- (6.3,10.9);
+  \node[lbl,align=center,fill=white,inner sep=1.5pt] at (9.4,15.2) {\textbf{3 ACK duplicados}};
+  \draw[->,line width=0.5pt] (9.1,14.3) -- (8.2,12.5);
+\end{tikzpicture}
+
+\piefig{La ventana de congestión ronda por ronda \fte{T08}{29} \fte{KR}{272}. Qué mirar: ante la misma pérdida,
+\textbf{Tahoe vuelve a 1} y \textbf{Reno baja a la mitad} (más 3 MSS por los ACK duplicados: 9).}
+\end{center}
+
+\begin{trampa}[Flujo y congestión no son lo mismo]
+\begin{center}\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+ & \textbf{Control de flujo} & \textbf{Control de congestión} \\
+\midrule
+\textbf{A quién protege} & Al \textbf{receptor} & A la \textbf{red} \\
+\textbf{Ventana} & La \textbf{anuncia el receptor} en la cabecera ($rwnd$) & La \textbf{calcula el emisor} ($cwnd$) \\
+\textbf{Se entera por} & El campo ventana de recepción & Pérdidas: temporizador o 3 ACK duplicados \\
+\bottomrule
+\end{tabular}
+\end{center}
+Apareció en dos de los tres exámenes: \ev{recu2-2025-07-01}{2} y \ev{parcial2-2024-06-11}{3}.
+\end{trampa}
+
+\begin{autoeval}
+\begin{enumerate}
+  \item A manda un segmento con secuencia 300 y 150 bytes. ¿Qué ACK espera recibir?
+  \item ¿Por qué 3 ACK duplicados son una señal más suave que el vencimiento del temporizador?
+  \item Si $rwnd = 4000$ bytes y $cwnd = 2500$ bytes, ¿cuánto puede tener en vuelo el emisor?
+\end{enumerate}
+\end{autoeval}
+
+\chapter{Evaluaciones anteriores}
+Están las \textbf{10 preguntas} de capa de transporte de los tres exámenes. Resolvé primero y mirá la solución
+después: cada enunciado dice en qué página está.
+
+\begin{enunciado}{parcial2-2025-06-10}{1}[Sockets · opción múltiple]
+Un servidor web atiende al mismo tiempo a 3 clientes por HTTP sobre TCP. ¿Cuántos sockets tiene abiertos el proceso
+servidor y en qué puertos? Justifique.
+\begin{enumerate}[label=\textbf{\alph*)},itemsep=0pt]
+  \item 1 socket, en el puerto 80.
+  \item 3 sockets, cada uno en un puerto distinto.
+  \item 4 sockets, todos en el puerto 80.
+  \item 4 sockets, cada uno en un puerto distinto.
+\end{enumerate}
+\end{enunciado}
+
+\begin{enunciado}{parcial2-2025-06-10}{2}[Go-Back-N · ejercicio]
+Un emisor Go-Back-N con ventana $N = 4$ tiene que enviar los paquetes 0 a 5. El paquete 2 se pierde la primera vez que
+se envía; no hay otras pérdidas. \textbf{a)} Indique qué ACK envía el receptor ante cada paquete que le llega.
+\textbf{b)} ¿Cuántos paquetes transmite en total el emisor?
+\end{enunciado}
+
+\begin{enunciado}{parcial2-2025-06-10}{4}[Secuencia y ACK · ejercicio]
+El host A envía a B dos segmentos TCP seguidos. El primero tiene número de secuencia 500 y 300 bytes de datos; el
+segundo, 200 bytes. \textbf{a)} ¿Qué número de secuencia lleva el segundo? \textbf{b)} Si llegan en orden, ¿qué ACK
+envía B por cada uno? \textbf{c)} Si el primero se pierde y el segundo llega, ¿qué ACK envía B?
+\end{enunciado}
+
+\begin{enunciado}{recu2-2025-07-01}{1}[Secuencia y ACK · opción múltiple]
+Un segmento TCP con número de secuencia 2000 lleva 500 bytes de datos. ¿Qué número de ACK confirma que llegó bien?
+Justifique. \quad \textbf{a)} 2000 \quad \textbf{b)} 2499 \quad \textbf{c)} 2500 \quad \textbf{d)} 2501
+\end{enunciado}
+
+\begin{enunciado}{recu2-2025-07-01}{2}[Control de flujo · verdadero o falso]
+Verdadero o falso, justificando: «el control de flujo de TCP evita que la red se congestione».
+\end{enunciado}
+
+\begin{enunciado}{recu2-2025-07-01}{3}[Temporizador · ejercicio]
+Una conexión TCP tiene $EstimatedRTT = 100$ ms y $DevRTT = 5$ ms. Llega una muestra $SampleRTT = 120$ ms. Calcule el
+nuevo valor del temporizador de retransmisión, con $\alpha = 0{,}125$ y $\beta = 0{,}25$.
+\end{enunciado}
+
+\begin{enunciado}{recu2-2025-07-01}{4}[Repetición selectiva · verdadero o falso]
+Verdadero o falso, justificando: «en repetición selectiva con números de secuencia de 3 bits, la ventana puede ser
+de 7 paquetes».
+\end{enunciado}
+
+\begin{enunciado}{parcial2-2024-06-11}{1}[Checksum · ejercicio]
+Calcule el checksum de UDP para un segmento formado por las palabras \texttt{1110011001100110} y
+\texttt{1101010101010101}. Muestre la suma.
+\end{enunciado}
+
+\begin{enunciado}{parcial2-2024-06-11}{3}[Control de congestión · ejercicio]
+Una conexión TCP Reno está en evitación de congestión con $cwnd = 16$ MSS. \textbf{a)} Llegan 3 ACK duplicados:
+¿cuánto valen $ssthresh$ y $cwnd$ después? \textbf{b)} ¿Y si, en cambio, vence el temporizador?
+\end{enunciado}
+
+\begin{enunciado}{parcial2-2024-06-11}{5}[UDP y TCP · desarrollo]
+Compare UDP y TCP. Mencione dos aplicaciones que usen cada uno y justifique por qué.
+\end{enunciado}
+
+\chapter{Soluciones}
+Cada solución dice \textbf{quién la resolvió}. Las de la cátedra pesan más que cualquier otra: ante una diferencia,
+vale la de la cátedra.
+
+\begin{solucion}{parcial2-2025-06-10}{1}{catedra}
+\resp{c) 4 sockets, todos en el puerto 80}
+Uno de \textbf{escucha} más uno \textbf{por cada conexión aceptada} \fte{P5}{2}. Todos tienen el puerto local 80: el
+sistema operativo los distingue por la IP y el puerto \textbf{de origen} de cada segmento \fte{T07}{9}.
+\textbf{Por qué no las otras:} \emph{a)} confunde puerto con socket; \emph{b)} y \emph{d)} suponen que el servidor
+cambia de puerto, y los que cambian son los puertos de los clientes.
+\end{solucion}
+
+\begin{solucion}{parcial2-2025-06-10}{2}{catedra}
+El emisor manda 0, 1, 2 y 3. Con ACK0 y ACK1 la ventana avanza y salen 4 y 5 \fte{P5}{5}.
+\begin{center}\small
+\begin{tabular}{@{}l l c@{}}
+\toprule
+\textbf{Le llega al receptor} & \textbf{Qué hace} & \textbf{ACK que envía} \\
+\midrule
+Paquetes 0 y 1 & Los entrega & ACK0, ACK1 \\
+Paquetes 3, 4 y 5 & Los \textbf{descarta}: esperaba el 2 & \textbf{ACK1} las tres veces \\
+Paquetes 2 a 5, retransmitidos & Los entrega & ACK2, ACK3, ACK4, ACK5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Al vencer el temporizador de pkt2, el emisor reenvía \textbf{todo lo que mandó sin confirmar}: 2, 3, 4 y 5.
+\resp{b) 10 transmisiones: 6 originales y 4 retransmisiones}
+\end{solucion}
+
+\begin{solucion}{parcial2-2025-06-10}{4}{docente}
+El primer segmento lleva los bytes 500 a 799; el segundo, del 800 al 999.
+\resp{a) 800 \quad b) ACK 800 y ACK 1000 \quad c) ACK 500}
+En \emph{c)} B sigue esperando el byte 500: el ACK es \textbf{acumulativo} y no puede confirmar el segundo segmento sin
+el primero \fte{T08}{9}. \textbf{Qué se corrigió:} el examen corregido descuenta la mitad del punto a quien responde
+1000 en \emph{c)}.
+\end{solucion}
+
+\begin{solucion}{recu2-2025-07-01}{1}{catedra}
+\resp{c) 2500}
+El segmento lleva los bytes 2000 a 2499. El ACK es el \textbf{próximo byte esperado}: $2000 + 500 = 2500$
+\fte{P5}{6}. La opción \emph{b)} es la trampa: 2499 es el último byte recibido.
+\end{solucion}
+
+\begin{solucion}{recu2-2025-07-01}{2}{propia}
+\resp{Falso}
+El control de flujo evita desbordar \textbf{el buffer del receptor}: usa la ventana $rwnd$ que el receptor anuncia.
+De la red se ocupa el control de \textbf{congestión}, con la ventana $cwnd$ que calcula el emisor \fte{T08}{20}
+\fte{T08}{26}. No hay resolución de la cátedra para esta pregunta: se resolvió con la teoría citada.
+\end{solucion}
+
+\begin{solucion}{recu2-2025-07-01}{3}{catedra}
+Se aplican las tres fórmulas en orden, cada una con el resultado de la anterior \fte{P5}{7}:
+\begin{align*}
+  EstimatedRTT &= 0{,}875 \cdot 100 + 0{,}125 \cdot 120 = 87{,}5 + 15 = \mathbf{102{,}5\ ms} \\
+  DevRTT &= 0{,}75 \cdot 5 + 0{,}25 \cdot |120 - 102{,}5| = 3{,}75 + 4{,}375 = \mathbf{8{,}125\ ms} \\
+  Temporizador &= 102{,}5 + 4 \cdot 8{,}125 = 102{,}5 + 32{,}5
+\end{align*}
+\resp{135 ms}
+\textbf{Ojo con el orden:} la cátedra calcula la desviación con el $EstimatedRTT$ \textbf{ya actualizado}. El
+estándar (RFC 6298) usa el valor \textbf{anterior}: daría $DevRTT = 8{,}75$ ms y un temporizador de 137,5 ms. En el
+examen, seguí el criterio de la cátedra y aclaralo en una línea. \dudosa
+\end{solucion}
+
+\begin{solucion}{recu2-2025-07-01}{4}{propia}
+\resp{Falso}
+Con 3 bits hay $2^3 = 8$ números de secuencia. En repetición selectiva la ventana no puede superar la mitad:
+$2^{3-1} = \mathbf{4}$ \fte{T07}{33}. Con 7, cuando la numeración da la vuelta el receptor toma una retransmisión por
+un paquete nuevo. (En Go-Back-N sí se puede: hasta $2^3 - 1 = 7$.)
+\end{solucion}
+
+\begin{solucion}{parcial2-2024-06-11}{1}{propia}
+\begin{codigo}
+    1110 0110 0110 0110
+  + 1101 0101 0101 0101
+  ---------------------
+  1 1011 1011 1011 1011      sobra un acarreo
+  +                   1      se suma al final
+  ---------------------
+    1011 1011 1011 1100      suma
+    0100 0100 0100 0011      se invierte cada bit
+\end{codigo}
+\resp{0100 0100 0100 0011}
+\textbf{Verificación:} el receptor suma las dos palabras y el checksum, y obtiene \mbox{\texttt{1111 1111 1111 1111}}
+\fte{T07}{15}.
+\end{solucion}
+
+\begin{solucion}{parcial2-2024-06-11}{3}{companero}
+En los dos casos el umbral baja a la mitad: $ssthresh = 16 / 2 = 8$ MSS \fte{T08}{31}.
+\resp{a) ssthresh = 8, cwnd = 8 MSS \quad b) ssthresh = 8, cwnd = 1 MSS}
+En \emph{a)} Reno sigue en evitación de congestión desde 8; en \emph{b)} vuelve a arranque lento hasta llegar a 8.
+\textbf{Ojo:} el libro suma 3 MSS mientras dura la recuperación rápida ($cwnd = 11$) \fte{KR}{271}; la teoría de la
+cátedra lo simplifica a $cwnd = ssthresh$.
+\end{solucion}
+
+\begin{solucion}{parcial2-2024-06-11}{5}{sinverificar}
+\textbf{UDP:} sin conexión, sin garantías, cabecera de 8 bytes. Lo usan \textbf{DNS} (una consulta corta: abrir una
+conexión costaría más que la consulta) y la \textbf{voz o el video en vivo} (un dato que llega tarde ya no sirve).
+\textbf{TCP:} con conexión, confiable y ordenado, con control de flujo y de congestión. Lo usan \textbf{HTTP} y el
+\textbf{correo}, que no toleran perder datos. Respuesta sacada de un apunte de otro año: las aplicaciones coinciden
+con \fte{T07}{12}, pero la redacción no está cotejada con una corrección.
+\end{solucion}
+
+\section{Respuestas a las preguntas de repaso}
+\textbf{Capítulo 3.} \textbf{1.} Porque la consulta y la respuesta entran en un segmento y el \emph{handshake} la
+demoraría. \textbf{2.} 28: 8 de cabecera más 20 de datos. \textbf{3.} Sí: la aplicación agrega sus propios ACK y
+retransmisiones.
+
+\textbf{Capítulo 4.} \textbf{1.} No: el ACK es acumulativo, ACK3 confirma también el 2. \textbf{2.} Repetición
+selectiva: reenvía solo lo perdido.
+
+\textbf{Capítulo 5.} \textbf{1.} 450. \textbf{2.} Porque si llegan ACK duplicados es que los segmentos siguientes
+están llegando: la red todavía entrega. \textbf{3.} 2500 bytes: el mínimo de las dos ventanas.
+
+\chapter{Para la última hora}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Si te preguntan…} & \textbf{Acordate de…} \\
+\midrule
+\textbf{Cuántos sockets} tiene un servidor TCP & Uno de escucha \textbf{más uno por conexión}, todos en el mismo puerto \\
+\textbf{Qué ACK} manda el receptor & El \textbf{próximo byte que espera}: secuencia más cantidad de bytes \\
+\textbf{Se perdió un segmento} y llegó el siguiente & El ACK \textbf{se repite}: sigue pidiendo el byte que falta \\
+\textbf{GBN o SR} & GBN descarta y reenvía todo; SR guarda y reenvía solo lo perdido \\
+\textbf{Ventana máxima} con $k$ bits & GBN: $2^k - 1$. SR: $2^{k-1}$ \\
+\textbf{Temporizador} & Promedio más cuatro desvíos: $EstimatedRTT + 4 \cdot DevRTT$ \\
+\textbf{Flujo o congestión} & Flujo: receptor, $rwnd$. Congestión: red, $cwnd$. Se manda $\min(cwnd,\ rwnd)$ \\
+\textbf{Pérdida en Reno} & 3 ACK duplicados: mitad y lineal. Temporizador: a 1 MSS y arranque lento \\
+\textbf{Checksum} & Sumar de a 16 bits, sumar el acarreo, invertir los bits \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{trampa}[Lo que ya descontaron en los exámenes]
+\begin{itemize}
+  \item Decir que \textbf{un puerto es un socket} \ev{parcial2-2025-06-10}{1}.
+  \item Poner como ACK \textbf{el último byte recibido} y no el próximo esperado \ev{recu2-2025-07-01}{1}
+        \ev{parcial2-2025-06-10}{4}.
+  \item Mezclar \textbf{control de flujo} con \textbf{control de congestión} \ev{recu2-2025-07-01}{2}.
+  \item Dejar una opción múltiple \textbf{sin justificar}: vale cero.
+\end{itemize}
+\end{trampa}

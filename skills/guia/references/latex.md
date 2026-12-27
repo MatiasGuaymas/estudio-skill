@@ -11,6 +11,7 @@ guias/<nombre>/
 ├── preambulo.tex     copia de $P/latex/preambulo.tex (copiala; no la edites salvo necesidad)
 ├── materia.tex       macros y estilos propios de esta materia, si hacen falta
 ├── capNN-<tema>.tex  un archivo por capítulo
+├── img/              imágenes del material que se muestran en la guía (ver «Imágenes del material»)
 ├── alcance.tsv       las preguntas del banco que esta guía cubre
 └── auditoria/        salidas de la revisión
 ```
@@ -26,13 +27,8 @@ guias/<nombre>/
 \input{materia}                                   % si existe
 \defexamen{parcial1-2025-05-12}{Parcial 1 · 12/05/2025}   % una línea por evaluación del alcance
 \begin{document}
-\frontmatter
 \portada
-\renewcommand{\contentsname}{Contenido}
-\begingroup\footnotesize\setcounter{tocdepth}{1}\setlength{\columnsep}{7mm}
-\begin{multicols}{2}\tableofcontents\end{multicols}\endgroup
-\cleardoublepage
-\mainmatter
+\indice                                           % página 2: el índice en un recuadro; el primer capítulo sigue debajo
 \input{cap01-examen}
 ...
 \end{document}
@@ -41,14 +37,19 @@ Todo lo que está antes de `\begin{document}` lo reutiliza `desbordes.sh` para c
 las definiciones y nada de contenido.
 
 ## Salida: papel o pantalla
-- **Papel** (por defecto): blanco y negro, doble faz, margen ancho del lado del anillado. La portada queda en la
-  página 1 (derecha) y el índice en su dorso.
-- **Pantalla** (`\SalidaPantalla`): una cara, márgenes parejos, enlaces y títulos con color de acento. Las
-  referencias cruzadas (enunciado ↔ solución, índice) son enlaces.
-- `\FuentesTeX`: no usa las tipografías del sistema, sino las TeX Gyre que trae cualquier instalación. Usalo si el
-  PDF se va a compilar en otra máquina o si `compilar.sh` avisa que faltan caracteres.
+- **Papel** (por defecto): doble faz, margen ancho del lado del anillado. La portada queda en la página 1
+  (derecha) y el índice en su dorso; va sin el bloque negro, para no gastar tóner.
+- **Pantalla** (`\SalidaPantalla`): una cara, márgenes parejos, portada con el bloque lleno. Las referencias
+  cruzadas (enunciado ↔ solución, índice) son enlaces.
+- `\Acento` (opcional, solo pantalla): un color en hexadecimal para las piezas llenas (etiquetas, celda del número de capítulo, portada). Sin
+  esto todo es negro y grises, que es lo normal.
 
-Los diagramas se diseñan en grises en los dos casos, así la versión de pantalla también se puede imprimir.
+**El diseño no depende del color.** Cada pieza se reconoce por el marco, el relleno y la etiqueta, así que impresa
+en blanco y negro se lee igual. Los diagramas también se diseñan en grises. Lo único que puede traer color son las
+imágenes del material.
+
+Tipografía: IBM Plex Sans para el texto y IBM Plex Mono para el código y las etiquetas. En las fórmulas, las letras
+y los números salen de la misma tipografía del texto y los símbolos son los de siempre (`amsmath`, `amssymb`).
 
 ## Compilar
 ```bash
@@ -71,11 +72,13 @@ bash "$P/scripts/desbordes.sh" guias/<nombre>/guia.tex guias/<nombre>/cap*.tex
 | Citar una pregunta de evaluación | `\ev{parcial1-2024-05-14}{3}`; toda la evaluación: `\ev{parcial1-2024-05-14}{}` |
 | Enunciado de una evaluación | `\begin{enunciado}{examen}{n}[tema] … \end{enunciado}` |
 | Solución | `\begin{solucion}{examen}{n}{origen} … \end{solucion}` con origen `catedra`, `docente`, `propia`, `companero` o `sinverificar` |
-| Resultado o respuesta destacada | `\resp{…}` |
+| Resultado o respuesta destacada (ocupa su propio renglón) | `\resp{…}` |
 | Bloque de código o texto literal | `\begin{codigo} … \end{codigo}` (funciona dentro de cajas, enunciados y soluciones) |
 | Demostración | `\begin{proof} … \end{proof}` |
 | Respuesta discutible | `\dudosa` |
-| Cajas | `defi` (definición), `clave` (idea clave), `trampa` (error típico), `ejemplo`, `nota`, `autoeval` (preguntas para probarse); todas aceptan título opcional: `\begin{trampa}[Error típico en los parciales]` |
+| Cajas | `defi` (definición), `clave` (idea clave), `trampa` (error típico), `ejemplo`, `nota`, `autoeval` (preguntas de repaso); el argumento opcional es el rótulo: `\begin{trampa}[Error típico en los parciales]`. En `defi` es el término definido: `\begin{defi}[Búsqueda binaria]` |
+| Imagen del material | `\figura[ancho]{img/archivo.png}{pie con su \fte}` (marco, pie numerado «FIG. n») |
+| Pie numerado para un `tikzpicture` | `\piefig{qué mirar}` debajo del dibujo, dentro del `center` |
 | Achicar algo solo si no entra | `\encaja{…}` |
 | Estilos TikZ generales | `caja`, `cajag`, `flecha`, `lbl`; grises `g05`…`g80`; color `acento` |
 
@@ -90,9 +93,10 @@ puede copiar. No las metas en `preambulo.tex`.
 Con Tectonic no falta nada: los descarga solo. Con una instalación mínima de TeX Live, instalá en el árbol de
 usuario (no pide permisos de administrador):
 ```bash
-tlmgr init-usertree; tlmgr --usermode install tcolorbox titlesec enumitem multirow tex-gyre
+tlmgr init-usertree; tlmgr --usermode install tcolorbox titlesec enumitem multirow tex-gyre plex mathastext
 ```
-Comprobá con `kpsewhich tcolorbox.sty`.
+Comprobá con `kpsewhich tcolorbox.sty` y `kpsewhich IBMPlexSans-Regular.otf`. Si IBM Plex no está, el preámbulo
+compila igual con TeX Gyre Heros y Cursor: cambia la letra, no el diseño. Avisale al usuario.
 
 ## Problemas que aparecieron y su solución
 | Síntoma | Causa | Solución |
@@ -113,11 +117,28 @@ Comprobá con `kpsewhich tcolorbox.sty`.
 | figura deformada después de «mover» coordenadas | se desplazaron con buscar y reemplazar también los `++(dx,dy)` relativos | reescribir el bloque a mano |
 | aparece el identificador crudo (`parcial1-2024-05-14`) en vez de la fecha | falta su `\defexamen` | agregarlo antes de `\begin{document}` |
 | no aparece «solución en p. …» | falta una pasada, o el `examen`/`n` no coincide entre enunciado y solución | recompilar; comparar con `cobertura.py` |
-| letras o símbolos en blanco en el PDF | la tipografía no tiene ese carácter (`compilar.sh` los lista) | escribirlo en modo matemático o definir `\FuentesTeX` |
+| letras o símbolos en blanco en el PDF | la tipografía no tiene ese carácter (`compilar.sh` los lista) | escribirlo en modo matemático (`$\rightarrow$`, `$\checkmark$`), no pegado como carácter Unicode |
+| versalitas (`\textsc`) que salen como texto común | IBM Plex no tiene versalitas | usar `\MakeUppercase` o negrita |
 | código con `_`, `#`, `%`, `&` o `{` que da error | caracteres especiales fuera de un entorno literal | en línea, `\texttt{}` con escapes (`\_`); en bloque, `\begin{codigo}…\end{codigo}` (no dentro del argumento de una macro como `\encaja{}` o `\resp{}`) |
 
+## Imágenes del material
+Para lo que no conviene redibujar (un diagrama de la cátedra con mucho detalle, la figura de un enunciado, una hoja
+corregida a mano), sacá la imagen de la fuente y mostrala con `\figura`:
+```bash
+python3 "$P/scripts/recorte.py" "<fuente.pdf>" 13 guias/<nombre>/img/t04-p13.png            # la página entera
+python3 "$P/scripts/recorte.py" "<fuente.pdf>" 13 guias/<nombre>/img/t04-p13-arbol.png --zona 10,25,90,80
+```
+La página es la **física** del PDF (la de las marcas `=== p N ===`). `--zona` va en porcentajes desde arriba a la
+izquierda: mirá la página con Read, estimá el rectángulo y revisá el recorte antes de usarlo. Las fotos (`.jpg`,
+`.png`) se copian a `img/` tal cual; las `.heic` se convierten antes (en macOS, `sips -s format png`).
+```latex
+\figura[0.6\linewidth]{img/t04-p13-arbol.png}{Árbol de la búsqueda, tal como está en la teoría \fte{T04}{13}}
+```
+Dos imágenes lado a lado: cada una en un `minipage` con `\figura[\linewidth]{…}{…}`. Revisá que se lea impresa en
+gris (`--gris` te muestra cómo queda): si la imagen distingue cosas solo por color, aclaralo en el pie.
+
 ## Diagramas TikZ: cómo evitar superposiciones
-- Medí antes de ubicar: el ancho útil es de unos 17 cm. En filas de cajas, separación mayor o igual al ancho de la caja.
+- Medí antes de ubicar: el ancho útil es de unos 17,5 cm. En filas de cajas, separación mayor o igual al ancho de la caja.
 - Etiquetas de nodos vecinos: no las pongas todas a la misma altura si los nodos están pegados; alterná arriba y
   abajo o acortalas.
 - Etiquetas largas: nodos con `text width` y `align=left`, o debajo en vez de al costado.

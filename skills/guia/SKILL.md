@@ -60,7 +60,8 @@ Partes de una guía completa (sacá o achicá según el pedido y el formato):
 1. **El examen**: qué se toma y cómo (formato, puntaje, duración, qué entra), con la evidencia; qué temas pesan
    más; cómo conviene encararlo según el formato.
 2. **Teoría, tema por tema**: explicación desde cero, definiciones citadas, ejemplos de la cátedra textuales,
-   diagramas, errores típicos, cómo se toma ese tema, y preguntas para probarse al final de cada uno.
+   diagramas propios e imágenes del material, errores típicos, cómo se toma ese tema, y preguntas para probarse al
+   final de cada uno.
 3. **Evaluaciones anteriores**: los enunciados completos, con fecha e instancia, agrupados por tema o por examen.
 4. **Soluciones**: cada una con quién la resolvió, el desarrollo y la cita. Por defecto en una parte separada, para
    resolver primero y corregirse después; debajo de cada enunciado si el usuario lo prefiere así.
