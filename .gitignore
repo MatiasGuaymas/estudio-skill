@@ -10,3 +10,4 @@ venv/
 *.salida
 *.synctex.gz
 latex/*.pdf
+latex/**/*.pdf
