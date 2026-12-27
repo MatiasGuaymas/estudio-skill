@@ -129,6 +129,10 @@ docs/           la muestra compilada y las imágenes de este README
 
 [Matías Guaymas](https://www.linkedin.com/in/matiasguaymas/)
 
+## Licencia
+
+[MIT](LICENSE): podés usarlo, modificarlo y compartirlo, manteniendo el aviso de copyright.
+
 ## Créditos
 
 Basado en [final-boss-skill](https://github.com/fededobal/final-boss-skill) de fededobal, que hacía guías para

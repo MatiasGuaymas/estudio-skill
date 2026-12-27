@@ -15,5 +15,6 @@
     "pdf"
   ],
   "homepage": "https://github.com/MatiasGuaymas/estudio-skill",
-  "repository": "https://github.com/MatiasGuaymas/estudio-skill"
+  "repository": "https://github.com/MatiasGuaymas/estudio-skill",
+  "license": "MIT"
 }
