@@ -5,7 +5,7 @@ finales y orales, de cualquier materia y con cualquier forma de evaluación.
 
 La idea es una sola: **estudiar con lo que tu cátedra enseña y con lo que tu cátedra toma**. El plugin arma una vez
 el contexto de cada materia a partir de tu material (teorías, prácticas, bibliografía, parciales y finales
-anteriores) y sobre eso hace todo lo demás.
+anteriores, y las clases grabadas) y sobre eso hace todo lo demás.
 
 ## Cómo se ve una guía
 
@@ -29,6 +29,7 @@ reconoce por el marco y la etiqueta, así que impresa en blanco y negro se lee i
 | Skill | Para qué | Pedidos típicos |
 |---|---|---|
 | `materia` | Arma el contexto de una materia: inventario del material, texto para buscar y citar, evaluaciones anteriores transcriptas y una ficha de cómo se evalúa | «prepará Redes», «agregué material nuevo» |
+| `clases` | Suma las clases grabadas: transcribe lo que dice el docente con el minuto de cada frase, saca lo que se ve (diapositivas, pizarrón, gráficos) y deja una ficha por clase | «analizá esta playlist», «qué dijo el profe sobre el parcial» |
 | `guia` | Escribe la guía de estudio en PDF para una evaluación concreta | «haceme la guía para el primer parcial» |
 | `practica` | Te acompaña en un trabajo práctico: pistas, corrección o resolución explicada | «ayudame con la práctica 3» |
 | `simulacro` | Te toma examen con el formato real (escrito, práctico, opción múltiple u oral) y te corrige | «tomame un parcial», «tomame oral» |
@@ -47,6 +48,25 @@ reconoce por el marco y la etiqueta, así que impresa en blanco y negro se lee i
 - Se adapta al **formato de la evaluación**: no es lo mismo preparar un práctico de ejercicios que un oral.
 - Para leer en **pantalla** o para **imprimir** (blanco y negro, doble faz, anillado).
 - Se **revisa sola** antes de entregarse: que no falte ninguna pregunta y que cada cita respalde lo que dice.
+
+### Las clases grabadas
+
+Lo que el docente dice en clase no está en ningún PDF: qué toma, en qué insiste, qué corrige de sus propias
+diapositivas. Le pasás los videos o audios de tu carpeta, o el enlace de un video o de **la lista entera** de
+YouTube, y:
+
+- **Transcribe cada clase** con el minuto de cada frase. Usa los subtítulos si los tiene; si no, transcribe en tu
+  máquina con Whisper (nada se sube a ningún lado).
+- **Saca lo que se ve**: un cuadro por cada cambio de diapositiva o de pizarrón, con su último estado, para leer lo
+  que no está en ningún PDF (un ejercicio resuelto a mano, un gráfico, una demostración).
+- **Busca dónde se habló del examen**: «esto se toma», «esto no entra», «ojo con este error», fechas y avisos.
+- **Deja una ficha por clase** con lo que agrega a lo escrito: qué dijo de la evaluación, los ejemplos y ejercicios
+  que resolvió, las correcciones al material. Un ejercicio que resolvió el docente cuenta como resolución de la
+  cátedra.
+- Todo queda **citado por minuto** (`[V05 · 41:05]`), y las guías, las dudas y los simulacros lo usan.
+
+Antes de procesar te muestra cuántas clases y cuántas horas son y te deja elegir hasta dónde: transcribir todo es
+barato; analizar a fondo se hace con las clases que más rinden.
 
 ### Cómo trabaja
 
@@ -84,12 +104,13 @@ Si lo modificás, `/reload-plugins` toma los cambios.
 Abrí Claude Code en la carpeta donde tenés tus materias y pedí lo que necesitás con tus palabras. Un recorrido típico:
 
 1. «Prepará Redes» → explora tus carpetas, te muestra qué encontró y arma la base de la materia.
-2. «Haceme la guía para el primer parcial» → te propone el temario, lo ajustás y escribe el PDF.
-3. Estudiás con el PDF y preguntás tus dudas en la misma carpeta.
-4. «Tomame un simulacro» → te toma examen y te dice qué reforzar.
+2. «Sumá las clases de esta lista: <enlace>» → te muestra cuántas son y cuánto duran, y las transcribe y analiza.
+3. «Haceme la guía para el primer parcial» → te propone el temario, lo ajustás y escribe el PDF.
+4. Estudiás con el PDF y preguntás tus dudas en la misma carpeta.
+5. «Tomame un simulacro» → te toma examen y te dice qué reforzar.
 
-También podés invocar cada skill por su nombre: `/estudio:materia`, `/estudio:guia`, `/estudio:practica`,
-`/estudio:simulacro`, `/estudio:dudas`, `/estudio:plan`.
+También podés invocar cada skill por su nombre: `/estudio:materia`, `/estudio:clases`, `/estudio:guia`,
+`/estudio:practica`, `/estudio:simulacro`, `/estudio:dudas`, `/estudio:plan`.
 
 ## Requisitos
 
@@ -99,20 +120,27 @@ También podés invocar cada skill por su nombre: `/estudio:materia`, `/estudio:
 | Compilar las guías a PDF | Un motor de LaTeX: Tectonic (liviano), o XeLaTeX de TeX Live / MacTeX |
 | Convertir pptx o docx a PDF (solo si tenés material así) | LibreOffice |
 | Bajar carpetas de Google Drive (opcional) | `uv` o `pipx` |
+| Clases grabadas (solo si tenés videos o audios de clases) | `ffmpeg`, y `uv` (o `pipx`) |
 
 `scripts/chequeo.sh` te dice qué tenés, qué falta y cómo instalarlo en tu sistema.
 
-Probado en macOS con Tectonic. Los scripts son Bash y Python, así que deberían andar igual en Linux y en Windows
-con WSL. Las guías usan IBM Plex Sans e IBM Plex Mono: Tectonic las baja solo y TeX Live las trae en el paquete
+Para las clases grabadas no hay que instalar nada más: con `uv`, el plugin ejecuta al vuelo `yt-dlp` (para leer
+enlaces y bajar subtítulos) y Whisper (para transcribir lo que no tiene subtítulos: `mlx-whisper` en Mac con Apple
+Silicon, `faster-whisper` en el resto). La primera transcripción con Whisper baja el modelo (1,6 GB el que usa por
+defecto) a la caché de Hugging Face. Para YouTube conviene tener además `deno` o `node`. Los videos que piden
+iniciar sesión no se leen desde el enlace: bajalos a la carpeta.
+
+Probado en macOS (Apple Silicon) con Tectonic. Los scripts son Bash y Python, así que deberían andar igual en
+Linux y en Windows con WSL. Las guías usan IBM Plex Sans e IBM Plex Mono: Tectonic las baja solo y TeX Live las trae en el paquete
 `plex`. Si no están, se compila igual con TeX Gyre, que viene con cualquier instalación de TeX.
 
 ## Qué hay adentro
 
 ```
-skills/         una carpeta por skill (materia, guia, practica, simulacro, dudas, plan)
+skills/         una carpeta por skill (materia, clases, guia, practica, simulacro, dudas, plan)
 comun/          lo que comparten todas: forma de la base, en qué confiar, formatos de evaluación, frenos, perfil
-scripts/        exploración, extracción de texto, recortes de imágenes, verificación de citas y de cobertura,
-                compilación, revisión, anillado
+scripts/        exploración, extracción de texto, clases grabadas (listar, transcribir, cuadros), recortes de
+                imágenes, verificación de citas y de cobertura, compilación, revisión, anillado
 latex/          plantilla de las guías, con un ejemplo corto que compila y una muestra larga (latex/muestra/)
                 para ver el estilo completo
 docs/           la muestra compilada y las imágenes de este README

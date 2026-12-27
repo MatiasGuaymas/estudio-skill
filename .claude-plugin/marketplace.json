@@ -6,7 +6,7 @@
     {
       "name": "estudio",
       "source": "./",
-      "description": "Compañero de estudio: contexto por materia, guías en PDF, prácticas, simulacros, dudas con cita y plan de estudio."
+      "description": "Compañero de estudio: contexto por materia (con las clases grabadas), guías en PDF, prácticas, simulacros, dudas con cita y plan de estudio."
     }
   ]
 }

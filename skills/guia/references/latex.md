@@ -134,6 +134,17 @@ izquierda: mirá la página con Read, estimá el rectángulo y revisá el recort
 ```latex
 \figura[0.6\linewidth]{img/t04-p13-arbol.png}{Árbol de la búsqueda, tal como está en la teoría \fte{T04}{13}}
 ```
+De una **clase grabada**, la imagen sale de los cuadros que ya están en `<base>/clases/<id>/`, o del instante
+exacto si hace falta otro:
+```bash
+python3 "$P/scripts/clases.py" cuadro <base>/clases/V05/c-0h58m12.jpg guias/<nombre>/img/v05-pizarron.png --zona 5,10,80,95
+python3 "$P/scripts/clases.py" cuadro "<video o enlace>" guias/<nombre>/img/v05-grafico.png --t 41:05
+```
+```latex
+\figura[0.7\linewidth]{img/v05-pizarron.png}{El ejercicio resuelto en clase \fte{V05}{52:10–58:12}}
+```
+Recortá para que quede solo la diapositiva o el pizarrón: ni la cámara del docente ni la lista de participantes.
+
 Dos imágenes lado a lado: cada una en un `minipage` con `\figura[\linewidth]{…}{…}`. Revisá que se lea impresa en
 gris (`--gris` te muestra cómo queda): si la imagen distingue cosas solo por color, aclaralo en el pie.
 

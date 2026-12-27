@@ -2,8 +2,9 @@
 """Explora carpetas de estudio SIN abrir el contenido de ningún archivo (solo nombres, tamaños y fechas).
 
 Sirve para entender una carpeta que puede estar ordenada de cualquier manera: muestra un resumen acotado por
-carpeta, separa el ruido (carpetas de compilación, binarios, control de versiones), avisa qué archivos están en la
-nube sin descargar y, si ya hay una base, qué cambió desde la última vez.
+carpeta, separa el ruido (carpetas de compilación, binarios, control de versiones), cuenta las grabaciones de clases
+(video o audio), avisa qué archivos están en la nube sin descargar y, si ya hay una base, qué cambió desde la última
+vez.
 
 Uso:
   explorar.py <carpeta> [<carpeta> ...] [--raiz DIR] [--prof N] [--tsv SALIDA.tsv] [--base DIR_ESTUDIO]
@@ -30,12 +31,14 @@ CATEGORIAS = {
     "office": {".ppt", ".pptx", ".pps", ".ppsx", ".doc", ".docx", ".odt", ".odp", ".ods", ".xls", ".xlsx", ".key",
                ".pages", ".numbers", ".rtf"},
     "imagen": {".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp", ".tif", ".tiff", ".gif", ".bmp"},
-    "texto": {".md", ".txt", ".tex", ".org", ".html", ".htm", ".ipynb"},
+    "texto": {".md", ".txt", ".tex", ".org", ".html", ".htm", ".ipynb", ".url", ".webloc"},
+    "grabacion": {".mp4", ".mkv", ".mov", ".webm", ".avi", ".m4v", ".wmv", ".flv", ".mpg", ".mpeg", ".3gp", ".ogv",
+                  ".mp3", ".m4a", ".wav", ".ogg", ".opus", ".aac", ".flac", ".wma", ".aiff", ".amr"},
     "codigo": {".py", ".java", ".c", ".h", ".cpp", ".hpp", ".cs", ".js", ".ts", ".jsx", ".tsx", ".go", ".rs", ".rb",
                ".php", ".sql", ".sh", ".pas", ".hs", ".pl", ".m", ".r", ".kt", ".swift", ".scala", ".asm", ".s",
                ".xml", ".json", ".yml", ".yaml", ".toml", ".properties", ".css"},
 }
-CANDIDATAS = ("pdf", "office", "imagen", "texto")      # lo que puede ser material de estudio
+CANDIDATAS = ("pdf", "office", "imagen", "texto", "grabacion")      # lo que puede ser material de estudio
 PISTAS = [
     ("eval", r"parcial|final(es)?\b|examen|recuperatorio|\brecu\b|promocion|coloquio|evaluacion|cuestionario|quiz|"
              r"\btest\b|\bexam|midterm"),
@@ -139,13 +142,15 @@ def main():
                     relf = os.path.join(rel, real) if rel != "." else real
                     texto = sin_acentos(relf)
                     pistas = "+".join(n for n, rx in PISTAS if rx.search(texto))
+                    if cat == "grabacion":              # una grabación es una clase, se llame como se llame
+                        pistas = "+".join(["clase"] + [n for n in pistas.split("+") if n and n != "teoria"])
                     anios = sorted(set(re.findall(r"(?<!\d)((?:19|20)\d{2})(?!\d)", relf)))
                     filas.append({"ruta": relf, "tam": st.st_size, "mtime": int(st.st_mtime),
                                   "nube": "si" if nube else "", "pista_tipo": pistas,
                                   "pista_anio": anios[-1] if anios else "", "cat": cat})
 
     # ---- resumen por carpeta ----
-    cols = ["pdf", "office", "imagen", "texto", "codigo", "otros"]
+    cols = ["pdf", "office", "imagen", "texto", "grabacion", "codigo", "otros"]
     print(f"Raíz: {raiz}\n")
     print(f"{'carpeta':<58} " + " ".join(f"{c[:6]:>6}" for c in cols) + f" {'tamaño':>9} {'en nube':>8}")
     tot = Counter()
@@ -163,6 +168,9 @@ def main():
     if tot["nube"]:
         print(f"\nEn la nube, sin descargar: {tot['nube']} archivos, {tam(tot['nube_bytes'])}. Leerlos los descarga: "
               "avisale al usuario el tamaño antes de leer en cantidad.")
+    if tot["grabacion"]:
+        print(f"\nGrabaciones (video o audio): {tot['grabacion']}. Cuánto duran y si traen subtítulos lo dice "
+              "`clases.py listar <carpeta>`, sin abrirlas.")
     cand = Counter(f["cat"] for f in filas)
     print(f"\nCandidatos a material de estudio: {len(filas)} "
           f"({', '.join(f'{v} {k}' for k, v in cand.most_common())})")
@@ -176,6 +184,7 @@ def main():
         print("Años en los nombres: " + ", ".join(f"{k} ({v})" for k, v in sorted(anios.items())))
 
     if a.tsv:
+        os.makedirs(os.path.dirname(os.path.abspath(a.tsv)), exist_ok=True)
         with open(a.tsv, "w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, ["ruta", "tam", "mtime", "nube", "pista_tipo", "pista_anio"], delimiter="\t",
                                extrasaction="ignore")
@@ -189,7 +198,8 @@ def main():
         if not os.path.exists(ftsv):
             print(f"\nNo hay {ftsv}: todavía no existe la base, todo es nuevo.")
             return
-        conocidas = {r["ruta"]: r for r in csv.DictReader(open(ftsv, encoding="utf-8"), delimiter="\t")}
+        conocidas = {r["ruta"]: r for r in csv.DictReader(open(ftsv, encoding="utf-8"), delimiter="\t")
+                     if not re.match(r"https?://", r["ruta"] or "", re.I)}       # los enlaces no están en la carpeta
         actuales = {f["ruta"]: f for f in filas}
         nuevos = sorted(set(actuales) - set(conocidas))
         faltan = sorted(set(conocidas) - set(actuales))

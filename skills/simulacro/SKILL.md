@@ -30,7 +30,9 @@ Leé `$P/comun/base.md` (en qué confiar) y `$P/comun/formatos.md` (cómo se pra
   no vio en simulacros anteriores (mirá el registro de `progreso.md`) y las de los temas flojos.
 - **Después, variantes nuevas** al estilo de la cátedra (mismos tipos de consigna, otros datos), cuando el banco no
   alcanza o ya las hizo todas. Avisá siempre que una pregunta es nueva y no de la cátedra.
-- Respetá la proporción real de temas y de tipos de consigna de esa instancia, salvo que pida enfocarse en algo.
+- Respetá la proporción real de temas y de tipos de consigna de esa instancia, salvo que pida enfocarse en algo. Si
+  el docente dijo en clase qué se toma o en qué insiste (`clases/indice.md`), dale lugar: es lo más parecido a
+  saber qué va a preguntar.
 - Tené lista la solución de cada pregunta **antes** de tomarla, con su origen: la de la cátedra si existe, la
   corrección docente, o la tuya verificada contra las fuentes.
 

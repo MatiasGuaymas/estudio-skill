@@ -23,8 +23,11 @@ No lo supongas ni copies el de otra materia. En este orden:
 1. **Evaluaciones anteriores de esa instancia**: son la mejor evidencia. Mirá cuántas consignas tiene, de qué tipo,
    cuánto vale cada una, si resta, cuánto dura, si pide justificar, si deja usar material.
 2. **Documentos de la cátedra**: programa, régimen de cursada, condiciones de aprobación, cronograma, avisos.
-3. **Página o aula virtual de la cátedra**, si el usuario pasa el enlace y hay herramientas web.
-4. **El usuario**: lo que dijo el docente en clase, lo que le contaron quienes ya rindieron.
+3. **Clases grabadas**, si están transcriptas: lo que el docente dijo sobre la evaluación, con su fecha
+   (`clases.py pistas`). Vale para la cursada en que lo dijo; contra una evaluación anterior que muestre otra cosa,
+   lo dicho este año gana sobre qué entra, y la evaluación sigue mostrando cómo se pregunta.
+4. **Página o aula virtual de la cátedra**, si el usuario pasa el enlace y hay herramientas web.
+5. **El usuario**: lo que dijo el docente en clase, lo que le contaron quienes ya rindieron.
 
 Anotá en `MATERIA.md` cada dato con su evidencia y su confianza. Si la evidencia es de varios años, preferí la más
 reciente y avisá si el formato cambió. Si no hay evidencia, preguntale al usuario con las opciones de abajo; si

@@ -27,7 +27,9 @@ Juntá, por cada evaluación en el horizonte:
 - **dónde está parado**: de `progreso.md` y de lo que cuente. Si no hay ningún dato y la fecha lo permite, ofrecé
   un **diagnóstico** corto (una tanda de preguntas del banco, repartidas por tema, con la skill `simulacro`): diez
   minutos que ordenan todo el plan;
-- **qué material tiene listo**: si ya hay guía, o hay que escribirla (y eso también lleva tiempo).
+- **qué material tiene listo**: si ya hay guía, o hay que escribirla (y eso también lleva tiempo). Si la materia
+  tiene clases grabadas que no vio, entran en el plan: `clases/indice.md` dice qué tema cubre cada una y cuánto
+  dura, y con la ficha hecha puede ir directo a los minutos que importan en vez de verla entera.
 
 ## 3. Armar el plan
 Criterios:

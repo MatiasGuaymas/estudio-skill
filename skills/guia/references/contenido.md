@@ -12,6 +12,9 @@ transcripciones de `evaluaciones/`, no sobre los originales.
   variantes, y qué se repite casi igual.
 - **Qué se corrige**: de las evaluaciones corregidas, qué se descontó y por qué. Es la mejor pista de lo que la
   cátedra exige, y va a la guía («en el parcial de mayo de 2024 se descontó por no justificar»).
+- **Qué se dijo en clase**, si hay clases grabadas: `clases/indice.md` junta lo que el docente dijo sobre las
+  evaluaciones y las correcciones al material; las fichas de los temas de esta guía dicen en qué insistió y qué
+  ejemplos y ejercicios resolvió.
 - **Temas flojos del alumno**, si `progreso.md` tiene algo.
 
 Si un tema entra en el temario pero nunca se tomó, se explica igual, más breve, y se dice que no hay antecedentes.
@@ -31,6 +34,8 @@ Corta y concreta, con evidencia:
 
 - Formato, duración, puntaje y cómo se aprueba, qué entra, qué material se puede usar. Cada dato con su fuente
   (`\ev{…}{}` o `\fte{…}{…}`) y, si la confianza es baja, dicho así.
+- **Lo que dijo el docente sobre esta evaluación**, textual cuando la transcripción es clara, con la clase, la
+  fecha y el minuto (`\fte{V05}{41:05}`). Si es de otra cursada, dicho así.
 - Qué temas pesan más (una tabla o un gráfico de barras en grises con las apariciones).
 - Cómo encararlo **según el formato** (ver `formatos.md`): tiempo por ejercicio en un práctico, qué no puede faltar
   en un desarrollo, cuándo arriesgar si resta, cómo abrir un oral. Solo las tácticas que el formato justifica.
@@ -46,12 +51,29 @@ Orden: el de la materia cuando un tema necesita al anterior; si no, del más tom
 4. **Ejemplos de la cátedra, textuales** (ver abajo), y un ejemplo propio si ayuda, marcado como propio.
 5. **Método paso a paso** cuando el tema se toma como ejercicio: los pasos numerados, y un ejercicio resuelto.
 6. **Diagramas** (ver abajo).
-7. **Caja `trampa`** con los errores típicos y las confusiones, citando la evaluación donde aparecieron.
+7. **Caja `trampa`** con los errores típicos y las confusiones, citando la evaluación donde aparecieron o la clase
+   donde el docente los marcó.
 8. **Cómo se toma**: una línea con las preguntas del banco sobre el tema (`\ev{…}{…}`), para ir a practicarlas.
 9. **Caja `autoeval`**: tres a cinco preguntas para contestar sin mirar. Las respuestas van al final de la guía.
 
 Si dos fuentes de verdad no coinciden, caja `nota` «Diferencia entre fuentes»: qué dice cada una, con cita, y qué
 conviene responder.
+
+### Lo que se dijo en clase
+Si el tema tiene clases con ficha, la guía lleva lo que la clase agrega a lo escrito, en el lugar que le toca y con
+su minuto (`\fte{V05}{14:20}`):
+
+- **En qué insistió el docente** y qué dijo que se toma: en la explicación y en «Cómo se toma», textual cuando se
+  puede («el docente lo marcó como pregunta fija de parcial»).
+- **Los ejemplos y los ejercicios que resolvió en clase**, completos, igual que los de las diapositivas: son
+  ejemplos de la cátedra.
+- **Las correcciones al material**: si el docente dijo que una diapositiva está mal, la guía lleva lo corregido y
+  una caja `nota` que lo avisa, con las dos citas.
+- **Las explicaciones que funcionan**: la analogía o el orden con que lo explicó el docente suele ser mejor punto
+  de partida que el de un libro.
+
+Lo que sale de una transcripción automática se verifica antes de escribirlo (términos, números, fechas). No llenes
+la guía de «el profesor dijo»: se usa donde suma algo que el material escrito no tiene.
 
 ### Negrita: que se vea dónde está lo importante
 Quien repasa lee primero lo que está en negrita. En cada párrafo marcá **lo que hay que llevarse**: el término que
@@ -107,7 +129,8 @@ figura de un libro, la foto de un pizarrón o de una hoja corregida. Usalas cuan
 
 - un diagrama de la cátedra con mucho detalle, o que el docente espera ver reproducido igual;
 - la figura de la que depende un enunciado (el circuito, el grafo, la captura), siempre junto al enunciado;
-- una corrección a mano que muestra qué se descontó.
+- una corrección a mano que muestra qué se descontó;
+- un cuadro de una clase grabada: el pizarrón con un ejercicio resuelto, un gráfico que el docente dibujó.
 
 Si el dibujo es simple, redibujalo: se lee mejor y se imprime mejor. Cada imagen lleva su pie con la cita
 (`\fte`) y una línea de qué mirar. Cómo se sacan y se insertan: «Imágenes del material» en `latex.md`.
@@ -130,7 +153,8 @@ Si el dibujo es simple, redibujalo: se lee mejor y se imprime mejor. Cada imagen
 Con `\begin{solucion}{examen}{n}{origen}`. El origen es obligatorio y dice quién resolvió (etiquetas en `base.md`):
 
 - **`catedra`**: la resolución oficial, completa y fiel. Podés agregar después una explicación tuya para quien no
-  la entiende, separada y marcada como aclaración.
+  la entiende, separada y marcada como aclaración. Si la resolvió el docente en una clase grabada, también es
+  `catedra`: va con la cita al minuto, y si alguna parte del pizarrón no se pudo leer, se dice cuál.
 - **`docente`**: lo que muestra el examen corregido: la respuesta que se dio por buena y **qué se corrigió** (qué
   descontó, qué faltó). Si la respuesta del alumno estaba mal, la solución correcta se arma con las fuentes y se
   dice que la corrección marca el error.
@@ -162,9 +186,10 @@ sin avisar.
 - **Repaso final**: una o dos páginas, una línea por concepto o por método, para la víspera.
 - **Respuestas discutibles**: tabla «dónde · cuál es el problema · qué conviene responder» con todo lo marcado
   `\dudosa` o `sinverificar`. Es lo primero que el usuario tiene que mirar.
-- **Leyenda de fuentes**: qué es cada `ID` citado (título, año, tipo), y qué material faltó.
+- **Leyenda de fuentes**: qué es cada `ID` citado (título, año, tipo), y qué material faltó. De cada clase grabada,
+  el título, la fecha y el enlace si está en línea, para poder ir a escuchar el minuto citado.
 
 ## 7. Citas
 Todo dato del material lleva su fuente: `\fte{ID}{página}` para teorías, libros y apuntes de la cátedra;
-`\ev{examen}{n}` para evaluaciones. La página es la que ve quien abre la fuente (ver «Citas» en `base.md`). Buscá
+`\fte{ID}{minuto}` para una clase grabada; `\ev{examen}{n}` para evaluaciones. La página es la que ve quien abre la fuente (ver «Citas» en `base.md`). Buscá
 en `texto/` antes de afirmar: no completes con conocimiento general sin decirlo.

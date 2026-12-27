@@ -1,6 +1,6 @@
 ---
 name: dudas
-description: Responde dudas sobre una materia que tiene su base armada, según el material de la cátedra y citando la fuente, y corrige la guía si la duda muestra un error. Usala cuando el usuario pregunte algo de una materia que está estudiando («no entiendo…», «explicame…», «por qué…», «qué diferencia hay entre…»), consulte por una página o un ejercicio de su guía en PDF, o pida que le expliquen un tema de otra forma.
+description: Responde dudas sobre una materia que tiene su base armada, según el material de la cátedra y lo que se dijo en clase, citando la fuente, y corrige la guía si la duda muestra un error. Usala cuando el usuario pregunte algo de una materia que está estudiando («no entiendo…», «explicame…», «por qué…», «qué diferencia hay entre…», «qué dijo el profe sobre…», «en qué clase se vio…»), consulte por una página o un ejercicio de su guía en PDF, o pida que le expliquen un tema de otra forma.
 ---
 
 # Dudas sobre una materia
@@ -15,15 +15,19 @@ está dos niveles arriba de este archivo. Las reglas sobre fuentes y citas está
 ## Cómo responder
 1. **Ubicá la materia** por `estudio/materias.md` y leé su `MATERIA.md` (si no lo leíste ya en esta sesión). Si no
    queda claro de qué materia habla, preguntalo.
-2. **Buscá antes de contestar**: `grep` del concepto en `<base>/texto/` y en `<base>/evaluaciones/`. Leé las páginas
-   que aparecen. Si la pregunta es sobre una página o un ejercicio de la guía, leé ese tramo de los `.tex` de
+2. **Buscá antes de contestar**: `grep` del concepto en `<base>/texto/`, en `<base>/evaluaciones/` y, si hay clases
+   grabadas, en `<base>/clases/`. Leé las páginas que aparecen. En `texto/` están también las transcripciones de
+   las clases, con el minuto al principio de cada renglón: leé el tramo, no la clase entera, y tené en cuenta que
+   una transcripción automática puede traer un término mal escrito (buscá también variantes). Si la pregunta es sobre una página o un ejercicio de la guía, leé ese tramo de los `.tex` de
    `guias/<nombre>/` (o del PDF con `pdftotext -f N -l N`).
 3. **Respondé de lo concreto a lo general**:
    - primero la respuesta directa a lo que preguntó;
    - después la explicación, apoyada en lo que dice la cátedra, con cita: `[T03 · 14]` para una fuente,
+     `[V05 · 41:05]` para algo dicho en una clase (con el enlace que abre en ese minuto, si la clase está en línea),
      `[parcial1-2024-05-14, n.º 3]` para una evaluación;
    - un ejemplo, preferentemente el de la cátedra; si usás uno propio, decilo;
-   - si el tema se tomó, cómo se tomó y qué se corrigió.
+   - si el tema se tomó, cómo se tomó y qué se corrigió; y si el docente dijo algo sobre eso en clase (que se
+     toma, que no entra, en qué se equivocan), eso también.
 4. **Distinguí siempre** lo que dice el material de lo que agregás vos. Si la cátedra no desarrolla algo, decilo:
    «esto no está en las teorías; por lo que sé…». Si lo que sabés contradice al material, mostrá las dos cosas y
    recomendá responder en el examen lo que dice la cátedra.

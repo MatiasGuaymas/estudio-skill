@@ -21,7 +21,8 @@ Leé `$P/comun/base.md` (en qué confiar y cómo se cita). Si vas a armar un PDF
   indique, pero ofrecé armarla (skill `materia`): con la base, las explicaciones salen de la cátedra y no de
   conocimiento general.
 - **Resoluciones existentes** de esa práctica (tipo `practica-res`): de la cátedra (nivel 1), o del usuario o de
-  compañeros (nivel 4).
+  compañeros (nivel 4). Si hay clases grabadas, fijate si alguna resolvió ejercicios de esta práctica
+  (`grep` en `<base>/clases/`): lo que el docente resolvió en clase es resolución de la cátedra, con su minuto.
 - **Qué teorías cubre**: buscá en `texto/` los conceptos de cada ejercicio.
 
 Listá los ejercicios con una línea cada uno (qué pide y qué tema toca) y preguntá por dónde quiere empezar, salvo que

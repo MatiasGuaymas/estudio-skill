@@ -13,14 +13,25 @@ solo lugar evita que se aplique dos veces (o ninguna) y se termine verificando c
 --lote recorre <dir-estudio>/fuentes.tsv y extrae cada fila que todavía no tiene <dir-estudio>/texto/<id>.txt o cuyo
 archivo cambió después. Las rutas de fuentes.tsv son relativas a --raiz (por defecto, el directorio actual).
 
+Las clases grabadas (tipo `clase`, o una ruta que es un enlace, un video o un audio) no se extraen acá: se
+transcriben con clases.py.
+
 Al final informa qué páginas quedaron sin texto: son escaneos o fotos y hay que leerlas como imagen.
 --layout conserva la disposición en columnas (útil para tablas; peor para prosa).
 Requisito para PDF: poppler (pdftotext).
 """
-import csv, os, shutil, subprocess, sys
+import csv, os, re, shutil, subprocess, sys
 
 MIN_CARACTERES = 20          # menos que esto en una página = sin texto (escaneo, foto, solo una figura)
 TEXTO_PLANO = {".txt", ".md", ".tex", ".org", ".html", ".htm", ".csv", ".tsv"}
+GRABACIONES = {".mp4", ".mkv", ".mov", ".webm", ".avi", ".m4v", ".wmv", ".flv", ".mpg", ".mpeg", ".3gp", ".ogv",
+               ".mp3", ".m4a", ".wav", ".ogg", ".opus", ".aac", ".flac", ".wma", ".aiff", ".amr"}
+
+
+def es_clase(fila):
+    ruta = (fila.get("ruta") or "").strip()
+    return ((fila.get("tipo") or "").strip() == "clase" or re.match(r"https?://", ruta, re.I) is not None
+            or os.path.splitext(ruta)[1].lower() in GRABACIONES)
 
 
 def paginas_de(fuente, layout):
@@ -80,10 +91,13 @@ def main():
         raiz = args[args.index("--raiz") + 1] if "--raiz" in args else "."
         ftsv = os.path.join(base, "fuentes.tsv")
         filas = list(csv.DictReader(open(ftsv, encoding="utf-8"), delimiter="\t"))
-        hechos = salteados = 0
+        hechos = salteados = clases = 0
         for r in filas:
             fid, ruta = (r.get("id") or "").strip(), (r.get("ruta") or "").strip()
             if not fid or not ruta:
+                continue
+            if es_clase(r):
+                clases += 1
                 continue
             origen, destino = os.path.join(raiz, ruta), os.path.join(base, "texto", fid + ".txt")
             if not os.path.exists(origen):
@@ -100,6 +114,8 @@ def main():
                 print(f"{fid}: NO SE EXTRAJO ({e})")
         print(f"== {hechos} extraídas, {salteados} ya estaban al día. "
               "Anotá en la columna `texto` de fuentes.tsv el valor informado (si / parcial / no).")
+        if clases:
+            print(f"== {clases} clases grabadas sin tocar: se transcriben con `clases.py transcribir --lote`.")
         return
     if len(args) != 2:
         sys.exit(__doc__)

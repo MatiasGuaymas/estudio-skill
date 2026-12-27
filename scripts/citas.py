@@ -11,12 +11,17 @@ Convención única (la misma en toda la base, no hay reglas que escribir a mano)
                        Puede ser una, un rango o una lista: 14 · 28–32 · 14, 16. Se revisan hasta 3 páginas.
   desfase              columna de fuentes.tsv: página del PDF menos página impresa. Es el único lugar donde vive.
                        La marca que se busca es `=== p (lugar + desfase) ===`.
+  \\fte{V03}{12:34}    si la fuente es una clase grabada (su texto tiene renglones `[12:34] ...`, los escribe
+                       clases.py), `lugar` es el minuto: uno, un tramo o una lista: 12:34 · 12:34–15:10 · 1:02:15.
+                       Se muestra lo que se dijo desde un poco antes hasta un minuto después.
   \\ev{examen}{n}       referencia a una pregunta de una evaluación: se comprueba que exista en
                        <dir-estudio>/evaluaciones/banco.tsv (columnas `examen` y `n`).
 
 Deja <dir-salida>/<capitulo>.md (uno por .tex con citas) y <dir-salida>/RESUMEN.md con:
-  - errores seguros: ID que no está en fuentes.tsv, página que no existe, evaluación o pregunta que no existe;
-  - citas no verificables por script: fuentes sin texto (escaneos) o citas sin número de página;
+  - errores seguros: ID que no está en fuentes.tsv, página o minuto que no existe, evaluación o pregunta que no
+    existe;
+  - citas no verificables por script: fuentes sin texto (escaneos, clases sin transcribir) o citas sin número de
+    página o sin minuto;
   - cuántas veces se cita cada fuente (sirve para armar la leyenda de fuentes de la guía).
 """
 import csv, os, re, sys
@@ -55,6 +60,45 @@ def paginas(p):
             b = int(str(a)[:-len(m[2])] + m[2])           # "247-9" -> 249
         return list(range(a, min(b, a + 2) + 1))
     return [int(x) for x in re.findall(r"\d+", p)][:3]
+
+
+RX_MINUTO = r"\d+(?::\d\d){1,2}"
+
+
+def a_seg(t):
+    s = 0
+    for parte in t.split(":"):
+        s = s * 60 + int(parte)
+    return s
+
+
+def hms(s):
+    h, r = divmod(int(s), 3600)
+    return f"{h}:{r // 60:02d}:{r % 60:02d}" if h else f"{r // 60}:{r % 60:02d}"
+
+
+def tiempos(lugar):
+    """Minutos de una cita a una clase: «12:34», «12:34–15:10», «5:10, 1:02:15» -> [(inicio, fin)] en segundos."""
+    return [(a_seg(a), a_seg(b) if b else a_seg(a))
+            for a, b in re.findall(rf"({RX_MINUTO})(?:\s*[–-]\s*({RX_MINUTO}))?", lugar)]
+
+
+_clases = {}
+
+
+def renglones_clase(archivo):
+    """([(segundos, texto)], duración) si el texto es de una clase grabada (renglones `[12:34] ...`); si no, None."""
+    if archivo not in _clases:
+        lineas, dur = [], 0
+        with open(archivo, encoding="utf-8", errors="replace") as f:
+            for linea in f:
+                m = re.match(rf"\[({RX_MINUTO})\]\s?(.*)", linea)
+                if m:
+                    lineas.append((a_seg(m[1]), m[2].rstrip()))
+                elif linea.startswith("# duracion:") and re.search(RX_MINUTO, linea):
+                    dur = a_seg(re.search(RX_MINUTO, linea)[0])
+        _clases[archivo] = (lineas, dur or lineas[-1][0] + 30) if lineas else None
+    return _clases[archivo]
 
 
 _cache = {}
@@ -101,7 +145,7 @@ def main():
 
     for t in tex:
         lineas = open(t, encoding="utf-8").read().split("\n")
-        por_pagina = defaultdict(list)                    # (id, página física) -> [(línea, contexto, lugar)]
+        por_pagina = defaultdict(list)       # (id, "p", página física, ·) o (id, "t", desde, hasta) -> [(línea, contexto, lugar)]
         for n, linea in enumerate(lineas, 1):
             if linea.lstrip().startswith("%"):
                 continue
@@ -125,8 +169,27 @@ def main():
                     continue
                 archivo = os.path.join(base, "texto", fid + ".txt")
                 if not os.path.exists(archivo):
-                    no_verif.append(f"{donde} \\fte{{{fid}}}{{{lugar}}}: la fuente no tiene texto extraído "
-                                    f"(texto={f.get('texto', '?')}); mirá la página como imagen")
+                    if (f.get("tipo") or "").strip() == "clase" or tiempos(lugar):
+                        no_verif.append(f"{donde} \\fte{{{fid}}}{{{lugar}}}: la clase no está transcripta "
+                                        "(clases.py transcribir); no se puede comprobar qué se dijo")
+                    else:
+                        no_verif.append(f"{donde} \\fte{{{fid}}}{{{lugar}}}: la fuente no tiene texto extraído "
+                                        f"(texto={f.get('texto', '?')}); mirá la página como imagen")
+                    continue
+                clase, minutos = renglones_clase(archivo), tiempos(lugar)
+                if clase is not None:                     # clase grabada: se cita por minuto
+                    if not minutos:
+                        no_verif.append(f"{donde} \\fte{{{fid}}}{{{lugar}}}: la cita a una clase no dice el minuto")
+                    for ini, fin in minutos[:3]:
+                        if max(ini, fin) > clase[1] + 5:
+                            errores.append(f"{donde} \\fte{{{fid}}}{{{lugar}}}: no existe el minuto {hms(max(ini, fin))}; "
+                                           f"{fid} dura {hms(clase[1])}")
+                        else:
+                            por_pagina[(fid, "t", ini, fin)].append((n, ctx, lugar))
+                    continue
+                if minutos:
+                    errores.append(f"{donde} \\fte{{{fid}}}{{{lugar}}}: «{lugar}» es un minuto, pero {fid} no es una "
+                                   "clase grabada")
                     continue
                 pags = paginas(lugar)
                 if not pags:
@@ -145,7 +208,7 @@ def main():
                                        + (f" (física {fisica}, desfase {desfase})" if desfase else "")
                                        + f"; {fid} tiene {ultima} páginas")
                     else:
-                        por_pagina[(fid, fisica)].append((n, ctx, lugar))
+                        por_pagina[(fid, "p", fisica, fisica)].append((n, ctx, lugar))
                         if not "".join(b[fisica]).strip():
                             no_verif.append(f"{donde} \\fte{{{fid}}}{{{lugar}}}: la p. {p} no tiene texto "
                                             "(escaneo o figura); mirala como imagen")
@@ -154,10 +217,17 @@ def main():
         nombre = os.path.splitext(os.path.basename(t))[0]
         with open(os.path.join(out, nombre + ".md"), "w", encoding="utf-8") as fh:
             fh.write(f"# Citas de {os.path.basename(t)}\n\nPor cada página citada: su texto y las líneas que la citan.\n")
-            for (fid, fisica), usos in sorted(por_pagina.items(), key=lambda kv: kv[1][0][0]):
-                texto = "\n".join(bloques(os.path.join(base, "texto", fid + ".txt"))[fisica])[:maxc]
-                vacia = "" if texto.strip() else "  (página sin texto: es una imagen, mirala con Read)"
-                fh.write(f"\n## {fid} · p. física {fisica}{vacia}\n```\n{texto}\n```\n")
+            for (fid, clase, desde, hasta), usos in sorted(por_pagina.items(), key=lambda kv: kv[1][0][0]):
+                archivo = os.path.join(base, "texto", fid + ".txt")
+                if clase == "t":                          # lo dicho desde un poco antes hasta un minuto después
+                    texto = "\n".join(f"[{hms(seg)}] {t}" for seg, t in renglones_clase(archivo)[0]
+                                      if desde - 25 <= seg <= hasta + 60)[:maxc]
+                    tramo = hms(desde) + (f"–{hms(hasta)}" if hasta != desde else "")
+                    fh.write(f"\n## {fid} · minuto {tramo}\n```\n{texto}\n```\n")
+                else:
+                    texto = "\n".join(bloques(archivo)[desde])[:maxc]
+                    vacia = "" if texto.strip() else "  (página sin texto: es una imagen, mirala con Read)"
+                    fh.write(f"\n## {fid} · p. física {desde}{vacia}\n```\n{texto}\n```\n")
                 for n, ctx, lugar in usos:
                     fh.write(f"- L{n} [{fid} · {lugar}]: {ctx}\n")
     with open(os.path.join(out, "RESUMEN.md"), "w", encoding="utf-8") as fh:

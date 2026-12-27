@@ -42,7 +42,8 @@ python3 "$P/scripts/citas.py" <base> <guia>/auditoria/citas <guia>/cap*.tex
 ```
 Deja un archivo por capítulo con el texto de cada página citada y las líneas de la guía que la citan, y un
 `RESUMEN.md` con los errores seguros (fuente que no existe, página que no existe, evaluación que no existe) y las
-citas que el script no puede verificar (páginas escaneadas).
+citas que el script no puede verificar (páginas escaneadas). De una clase grabada muestra lo que se dijo alrededor
+del minuto citado.
 
 1. **Errores seguros**: se corrigen sin más.
 2. **Lectura**, capítulo por capítulo, con el paquete de citas al lado:
@@ -53,7 +54,10 @@ citas que el script no puede verificar (páginas escaneadas).
      cuando existen; si la teoría la respalda; si la misma pregunta tiene respuestas distintas en dos lugares; si
      la justificación de verdad justifica; si los cálculos dan (rehacelos);
    - ejemplos de la teoría solo mencionados y no reproducidos;
-   - diferencias entre fuentes que la guía no muestra.
+   - diferencias entre fuentes que la guía no muestra;
+   - citas a clases: que lo que la guía pone entre comillas esté dicho así, que quien lo dice sea el docente y no
+     un alumno, y que los términos, números y fechas tomados de la transcripción coincidan con el material escrito
+     o con el cuadro de ese minuto.
 3. **Páginas no verificables por script**: mirá la página como imagen.
 4. **Corregir**. Cada problema se anota con: archivo y línea, fragmento exacto, reemplazo, evidencia (fuente,
    página, cita breve) y confianza. Los de confianza alta se aplican con ediciones chicas y puntuales, nunca

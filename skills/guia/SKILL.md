@@ -24,6 +24,8 @@ Buscá la materia en `estudio/materias.md` y leé su `MATERIA.md`, `estado.md` y
 
 - **Si no hay base**, o no cubre lo que hace falta (no están transcriptas las evaluaciones de esta instancia), armala
   o completala siguiendo la skill `materia` (`$P/skills/materia/SKILL.md`). La guía se escribe desde la base.
+- **Si hay clases grabadas** (`clases/indice.md`), fijate cuáles tocan los temas de esta guía y si tienen ficha. Las
+  que no la tienen se pueden analizar antes de escribir (skill `clases`): decilo en el freno F3, con cuántas son.
 - **Si hay una guía en curso** para lo mismo en `estado.md`, ofrecé retomarla.
 - Corré `bash "$P/scripts/chequeo.sh"`. Si no hay motor de LaTeX, decilo ya (freno F0): se puede escribir todo y
   compilar cuando esté instalado, pero el usuario tiene que saberlo antes.
@@ -48,6 +50,7 @@ Antes de escribir, mostrá:
 
 - el **temario en orden**, con cuántas veces se tomó cada tema en esta instancia y cuánto lugar le vas a dar;
 - las **partes** (ver abajo) y las páginas estimadas de cada una;
+- qué **clases grabadas** se van a usar, y cuáles tocan estos temas pero todavía no tienen ficha;
 - cuántas **evaluaciones y preguntas** entran, de qué años, y cuántas tienen resolución de la cátedra, corrección
   docente o ninguna;
 - lo que **no se puede hacer bien** con el material que hay (temas sin teoría, evaluaciones ilegibles) y qué habría
@@ -57,11 +60,11 @@ El usuario aprueba o ajusta. Anotá las decisiones en `estado.md`.
 
 Partes de una guía completa (sacá o achicá según el pedido y el formato):
 
-1. **El examen**: qué se toma y cómo (formato, puntaje, duración, qué entra), con la evidencia; qué temas pesan
-   más; cómo conviene encararlo según el formato.
-2. **Teoría, tema por tema**: explicación desde cero, definiciones citadas, ejemplos de la cátedra textuales,
-   diagramas propios e imágenes del material, errores típicos, cómo se toma ese tema, y preguntas para probarse al
-   final de cada uno.
+1. **El examen**: qué se toma y cómo (formato, puntaje, duración, qué entra), con la evidencia, incluido lo que el
+   docente dijo en clase; qué temas pesan más; cómo conviene encararlo según el formato.
+2. **Teoría, tema por tema**: explicación desde cero, definiciones citadas, ejemplos de la cátedra textuales (los
+   escritos y los que se dieron en clase), diagramas propios e imágenes del material, errores típicos, en qué
+   insistió el docente, cómo se toma ese tema, y preguntas para probarse al final de cada uno.
 3. **Evaluaciones anteriores**: los enunciados completos, con fecha e instancia, agrupados por tema o por examen.
 4. **Soluciones**: cada una con quién la resolvió, el desarrollo y la cita. Por defecto en una parte separada, para
    resolver primero y corregirse después; debajo de cada enunciado si el usuario lo prefiere así.
@@ -80,7 +83,8 @@ Después escribí el resto. Actualizá `estado.md` al terminar cada capítulo.
 Reglas que no se negocian, porque el usuario va a estudiar de esto:
 
 - **Lo de la cátedra manda.** Si la cátedra resolvió o corrigió algo, va eso, completo, con su fecha y su etiqueta.
-  Tu resolución solo aparece donde no hay una de la cátedra, verificada contra las fuentes y dicho así.
+  Un ejercicio resuelto por el docente en una clase grabada también es de la cátedra. Tu resolución solo aparece
+  donde no hay una de la cátedra, verificada contra las fuentes y dicho así.
 - **Nada sin fuente.** Lo que sale del material se cita. Lo que agregás para explicar y no está en el material se
   nota («la cátedra no lo desarrolla»).
 - **Ejemplos y enunciados textuales**, no «ver la diapositiva 14»: el usuario estudia con la guía, no con la carpeta.
