@@ -1,7 +1,12 @@
 .DS_Store
 __pycache__/
 venv/
+# salidas de LaTeX
 *.aux
 *.log
 *.out
 *.toc
+*.xdv
+*.salida
+*.synctex.gz
+latex/*.pdf

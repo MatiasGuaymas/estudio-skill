@@ -1,0 +1,243 @@
+% =====================================================================
+%  Preámbulo de las guías de estudio y de las resoluciones de práctica.
+%
+%  ANTES de \input{preambulo}, el archivo principal define:
+%    \newcommand{\MateriaCorta}{RyC}                         % sigla, va en el pie de página
+%    \newcommand{\MateriaLarga}{Redes y Comunicaciones}
+%    \newcommand{\TituloGuia}{Guía para el primer parcial}   % qué es este documento
+%  y, si hacen falta (todas opcionales):
+%    \newcommand{\FechaExamen}{14 de mayo de 2027}
+%    \newcommand{\Institucion}{Universidad · Facultad}        % renglón chico arriba del título de la portada
+%    \newcommand{\NotaPortada}{Armada con ... Fuentes: ...}   % pie de la portada
+%    \newcommand{\SalidaPantalla}{}   % para leer en pantalla: una cara, márgenes parejos, enlaces en color
+%    \newcommand{\FuentesTeX}{}       % no usar tipografías del sistema: mismo resultado en cualquier máquina
+%
+%  Sin \SalidaPantalla sale para papel: blanco y negro, doble faz, margen ancho del lado del anillado.
+%  Motores: XeLaTeX o Tectonic (también LuaLaTeX).
+% =====================================================================
+\ifdefined\SalidaPantalla
+  \documentclass[10pt,a4paper,oneside,openany]{book}
+  \usepackage[a4paper,top=17mm,bottom=19mm,left=18mm,right=18mm,headsep=5mm,footskip=9mm]{geometry}
+\else
+  \documentclass[10pt,a4paper,twoside,openany]{book}
+  \usepackage[a4paper,top=17mm,bottom=19mm,inner=23mm,outer=14mm,headsep=5mm,footskip=9mm]{geometry}
+\fi
+\providecommand{\MateriaCorta}{Materia}
+\providecommand{\MateriaLarga}{Materia}
+\providecommand{\TituloGuia}{Guía de estudio}
+\providecommand{\FechaExamen}{}
+\providecommand{\Institucion}{}
+\providecommand{\NotaPortada}{}
+
+\usepackage{etoolbox}
+\usepackage{fontspec}
+% Tipografías. Si existen, usa las del sistema (las de macOS); si no, las TeX Gyre, que vienen con cualquier TeX,
+% buscadas por nombre de archivo para que funcionen igual en Linux, Windows y Tectonic.
+\newcommand{\estudioGyre}[3]{#1{#2}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,#3]}
+\newif\ifestudioSistema \estudioSistematrue
+\ifdefined\FuentesTeX \estudioSistemafalse \fi
+\ifestudioSistema
+  \IfFontExistsTF{Charter}{\setmainfont{Charter}}{\estudioGyre{\setmainfont}{texgyreschola}{Scale=0.96}}
+  \IfFontExistsTF{Avenir Next}{\setsansfont{Avenir Next}[Scale=0.95]}{\estudioGyre{\setsansfont}{texgyreheros}{Scale=0.92}}
+  \IfFontExistsTF{Menlo}{\setmonofont{Menlo}[Scale=0.82]}{\estudioGyre{\setmonofont}{texgyrecursor}{Scale=0.88}}
+\else
+  \estudioGyre{\setmainfont}{texgyreschola}{Scale=0.96}
+  \estudioGyre{\setsansfont}{texgyreheros}{Scale=0.92}
+  \estudioGyre{\setmonofont}{texgyrecursor}{Scale=0.88}
+\fi
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,positioning,calc,fit,
+                backgrounds,patterns,decorations.pathreplacing,matrix,shadows}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs,tabularx,array,multirow,longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{fancyvrb}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{refcount}
+
+% ---------- Paleta ----------
+% En papel todo es escala de grises. En pantalla solo cambia el color de acento (títulos, enlaces).
+\definecolor{g05}{gray}{0.96}
+\definecolor{g10}{gray}{0.91}
+\definecolor{g20}{gray}{0.82}
+\definecolor{g40}{gray}{0.60}
+\definecolor{g60}{gray}{0.40}
+\definecolor{g80}{gray}{0.22}
+\ifdefined\SalidaPantalla
+  \definecolor{acento}{HTML}{1F4E79}
+  \hypersetup{colorlinks=true,allcolors=acento}
+\else
+  \colorlet{acento}{black}
+\fi
+
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em} % evita desbordes por \texttt largos
+\setlength{\parskip}{3pt plus 1pt}
+\linespread{1.06}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.3em}
+\setlist[itemize,1]{label=\textbullet}
+\setlist[itemize,2]{label=--}
+\renewcommand{\arraystretch}{1.18}
+\captionsetup{font={small,sf},labelfont=bf,skip=4pt}
+
+% ---------- Títulos ----------
+% Los capítulos no fuerzan página nueva (ahorra papel). Para empezar una parte en página nueva: \clearpage.
+\titleclass{\chapter}{straight}
+\titleformat{\chapter}[hang]
+  {\sffamily\bfseries\LARGE\raggedright}
+  {\colorbox{acento}{\color{white}\,\thechapter\,}}{0.5em}{}[\vspace{-2pt}{\color{acento}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{14pt plus 4pt}{8pt}
+\titleformat{\section}{\sffamily\large\bfseries}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\sffamily\small\bfseries}{}{0em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt}{2pt}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 2pt}{1pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% ---------- Encabezados ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter.\ #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\fancyhead[LE]{\sffamily\small\leftmark}
+\fancyhead[RO]{\sffamily\small\rightmark}
+\fancyfoot[LE,RO]{\sffamily\small\thepage}
+\fancyfoot[RE,LO]{\sffamily\scriptsize\color{g60}\MateriaCorta{} · \TituloGuia}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[LE,RO]{\sffamily\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- Portada ----------
+% \portada ocupa la página 1 (lado derecho al abrir el anillado); el índice va en su dorso.
+\newcommand{\portada}{%
+  \begin{titlepage}\sffamily\raggedright
+  \vspace*{30mm}
+  \expandafter\ifblank\expandafter{\Institucion}{}{{\small\bfseries\color{g60}\MakeUppercase{\Institucion}\par}\vspace{7mm}}
+  {\fontsize{34}{39}\selectfont\bfseries \MateriaLarga\par}
+  \vspace{5mm}{\color{acento}\rule{30mm}{1.6pt}}\par\vspace{6mm}
+  {\LARGE \TituloGuia\par}
+  \expandafter\ifblank\expandafter{\FechaExamen}{}{\vspace{4mm}{\large\color{g60}\FechaExamen\par}}
+  \vfill
+  \expandafter\ifblank\expandafter{\NotaPortada}{}{{\small\color{g60}\NotaPortada\par}}
+  \end{titlepage}}
+
+% ---------- Citas a las fuentes ----------
+% \fte{ID}{lugar}: ID es la clave de la fuente en fuentes.tsv (T03, L1...). `lugar` es la página o diapositiva tal
+% como la ve quien abre la fuente (en un libro, la página impresa). La guía lleva una leyenda con qué es cada ID.
+\newcommand{\fte}[2]{{\sffamily\footnotesize[\textbf{#1}\ifblank{#2}{}{\,·\,#2}]}}
+\makeatletter
+% Registro de evaluaciones: \defexamen{parcial1-2024-05-14}{Parcial 1 · 14/05/2024} se define UNA vez (antes de
+% \begin{document}) y fija el nombre visible y la fecha de esa evaluación en toda la guía.
+\newcommand{\defexamen}[2]{\expandafter\gdef\csname estudio@ex@#1\endcsname{#2}}
+\newcommand{\nombreexamen}[1]{\ifcsname estudio@ex@#1\endcsname\csname estudio@ex@#1\endcsname\else #1\fi}
+% \ev{examen}{n}: referencia a una pregunta de una evaluación anterior.
+\newcommand{\ev}[2]{{\sffamily\footnotesize[\nombreexamen{#1}\ifblank{#2}{}{, n.º\,#2}]}}
+
+% ---------- Quién resolvió ----------
+% \origen{catedra|docente|propia|companero|sinverificar}: de dónde sale una resolución. Siempre visible.
+\@namedef{estudio@or@catedra}{RESUELTO POR LA CÁTEDRA}
+\@namedef{estudio@or@docente}{SEGÚN CORRECCIÓN DOCENTE}
+\@namedef{estudio@or@propia}{RESOLUCIÓN PROPIA, VERIFICADA}
+\@namedef{estudio@or@companero}{RESOLUCIÓN DE UN COMPAÑERO, VERIFICADA}
+\@namedef{estudio@or@sinverificar}{SIN VERIFICAR}
+\newcommand{\origen}[1]{{\sffamily\bfseries\scriptsize\fboxsep=1.5pt\fbox{\ifcsname estudio@or@#1\endcsname\csname estudio@or@#1\endcsname\else\MakeUppercase{#1}\fi}}}
+\newcommand{\dudosa}{{\sffamily\bfseries\footnotesize\ [DISCUTIBLE]}}
+\newcommand{\ok}{\checkmark}
+\newcommand{\no}{$\times$}
+
+% ---------- Cajas ----------
+\tcbset{enhanced,breakable,boxrule=0.6pt,arc=1.5mm,left=1.8mm,right=1.8mm,
+        top=1.4mm,bottom=1.4mm,fonttitle=\sffamily\bfseries\small,
+        before skip=4pt,after skip=4pt}
+\newtcolorbox{defi}[1][]{colback=white,colframe=black,top=3.2mm,
+  title={#1},coltitle=black,colbacktitle=g10,
+  attach boxed title to top left={xshift=3mm,yshift=-2.2mm},
+  boxed title style={boxrule=0.6pt,arc=1mm,colframe=black}}
+\newtcolorbox{clave}[1][Idea clave]{colback=g05,colframe=black,boxrule=1pt,
+  title={\large$\blacktriangleright$\ #1},coltitle=black,colbacktitle=g05,
+  titlerule=0pt,toptitle=0.6mm,bottomtitle=0mm}
+\newtcolorbox{trampa}[1][Cuidado]{colback=g10,colframe=black,boxrule=1.4pt,
+  sharp corners,borderline west={3.5pt}{0pt}{black},
+  title={\large\textbf{!}\ \ #1},coltitle=black,colbacktitle=g10,titlerule=0pt,
+  toptitle=0.6mm,bottomtitle=0mm}
+\newtcolorbox{ejemplo}[1][Ejemplo]{colback=white,colframe=g40,boxrule=0.6pt,
+  borderline={0.6pt}{0pt}{g40,dashed},
+  title={#1},coltitle=black,colbacktitle=white,titlerule=0pt,
+  attach boxed title to top left={xshift=3mm,yshift=-2.2mm},
+  boxed title style={boxrule=0pt,colback=white}}
+\newtcolorbox{nota}[1][Ojo]{colback=white,colframe=g40,boxrule=0.5pt,
+  title={#1},coltitle=black,colbacktitle=g20,fonttitle=\sffamily\bfseries\footnotesize}
+% Preguntas para contestar sin mirar, al final de cada tema. Las respuestas van al final de la guía.
+\newtcolorbox{autoeval}[1][Probate]{colback=white,colframe=black,boxrule=0.5pt,sharp corners,
+  borderline north={1.6pt}{0pt}{black},
+  title={#1},coltitle=black,colbacktitle=white,titlerule=0pt,fonttitle=\sffamily\bfseries\small}
+
+% ---------- Evaluaciones anteriores: enunciado y solución ----------
+% \begin{enunciado}{examen}{n}[tema] ... \end{enunciado}
+%   Consigna textual y completa de la pregunta n de esa evaluación. Si la solución está en otra página, lo indica.
+% \begin{solucion}{examen}{n}{origen} ... \end{solucion}
+%   Resolución de esa misma pregunta, con la etiqueta de quién la resolvió (ver \origen).
+% Los dos primeros argumentos tienen que coincidir con `examen` y `n` de banco.tsv: los usa cobertura.py.
+\newcommand{\estudio@otrapag}[3]{% #1 etiqueta destino, #2 etiqueta propia, #3 texto
+  \@ifundefined{r@#1}{}{\@ifundefined{r@#2}{}{%
+    \edef\estudio@a{\getpagerefnumber{#1}}\edef\estudio@b{\getpagerefnumber{#2}}%
+    \ifx\estudio@a\estudio@b\else #3\,\pageref{#1}\fi}}}
+\NewDocumentEnvironment{enunciado}{m m O{}}{%
+  \begin{tcolorbox}[colback=white,colframe=black,boxrule=0.5pt,sharp corners,
+     title={\nombreexamen{#1}\ifblank{#2}{}{\ · n.º\,#2}\ifblank{#3}{}{\ · #3}\hfill
+            {\normalfont\sffamily\scriptsize\estudio@otrapag{sol:#1:#2}{enu:#1:#2}{solución en p.}}},
+     coltitle=black,colbacktitle=g10,titlerule=0.5pt,fonttitle=\sffamily\bfseries\small,left=2mm,right=2mm]%
+  \phantomsection\label{enu:#1:#2}\small}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{solucion}{m m m}{%
+  \par\addvspace{5pt}\noindent\phantomsection\label{sol:#1:#2}%
+  {\sffamily\bfseries\small\nombreexamen{#1}\ifblank{#2}{}{\ · n.º\,#2}}\quad\origen{#3}\hfill
+  {\sffamily\scriptsize\estudio@otrapag{enu:#1:#2}{sol:#1:#2}{enunciado en p.}}\par\nobreak\vspace{1pt}\small}
+  {\par\addvspace{3pt}{\color{g40}\hrule height 0.3pt}\addvspace{4pt}}
+\makeatother
+% Respuesta corta destacada (opción correcta, resultado final de un ejercicio).
+\newcommand{\resp}[1]{\par\smallskip\noindent{\sffamily\bfseries Respuesta:\ }\fbox{\sffamily\bfseries #1}\ \ }
+
+% ---------- Utilidades de texto ----------
+\newcommand{\kw}[1]{\texttt{\textbf{#1}}}
+% Bloque de código o de texto literal (se puede usar dentro de las cajas, de enunciado y de solucion):
+%   \begin{codigo} ... \end{codigo}
+\DefineVerbatimEnvironment{codigo}{Verbatim}{fontsize=\footnotesize,xleftmargin=3mm,frame=leftline,
+  framerule=1.2pt,rulecolor=\color{g40},framesep=2mm}
+
+% ---------- Estilos TikZ generales ----------
+% Los estilos de un área (bases de datos, redes, autómatas, UML...) van en latex/areas/ o en materia.tex.
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  every picture/.style={line width=0.6pt,font=\sffamily\small},
+  lbl/.style={font=\sffamily\footnotesize,inner sep=1pt},
+  caja/.style={draw,thick,rounded corners=1.5mm,fill=white,align=center,
+               inner sep=4pt,font=\sffamily\small},
+  cajag/.style={caja,fill=g10},
+  flecha/.style={->,thick},
+}
+
+% Achica un diagrama o una tabla solo si es más ancho que la línea
+\newcommand{\encaja}[1]{\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{#1}}
+
+% Índice: más espacio para números de capítulo de dos cifras
+\makeatletter
+\patchcmd{\l@chapter}{\setlength\@tempdima{1.5em}}{\setlength\@tempdima{2.1em}}{}{}
+\renewcommand*\l@section{\@dottedtocline{1}{1.2em}{2.5em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{3.7em}{3.0em}}
+\makeatother
+
+% Celda gris en tablas
+\usepackage{colortbl}
+\newcommand{\gcell}{\cellcolor{g10}}
+\arrayrulecolor{black}
+\hypersetup{pdftitle={\TituloGuia{} · \MateriaLarga},pdfsubject={\MateriaLarga}}

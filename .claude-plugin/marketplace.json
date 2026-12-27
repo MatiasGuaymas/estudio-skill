@@ -1,14 +1,12 @@
 {
-  "name": "final-boss-skill",
-  "owner": {
-    "name": "fededobal"
-  },
-  "description": "Skills de Claude Code para preparar finales universitarios.",
+  "name": "estudio-skill",
+  "owner": { "name": "MatiasGuaymas" },
+  "description": "Skills de Claude Code para estudiar materias universitarias.",
   "plugins": [
     {
-      "name": "final-boss",
+      "name": "estudio",
       "source": "./",
-      "description": "Guías de estudio en PDF para finales universitarios, con los finales resueltos y revisadas contra las fuentes."
+      "description": "Compañero de estudio: contexto por materia, guías en PDF, prácticas, simulacros, dudas con cita y plan de estudio."
     }
   ]
 }

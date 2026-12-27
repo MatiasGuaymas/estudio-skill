@@ -1,0 +1,142 @@
+# Cómo escribir el contenido de una guía
+
+La guía tiene dos trabajos que no se reemplazan entre sí: **enseñar** (lectura para entender, pensada para quien
+arranca de cero) y **entrenar** (práctica con lo que esa cátedra tomó). Las dos cosas salen del mismo material.
+
+## 1. Antes de escribir: mirar las evaluaciones
+Las evaluaciones anteriores deciden cuánto lugar lleva cada tema y cómo se explica. Trabajá sobre `banco.tsv` y las
+transcripciones de `evaluaciones/`, no sobre los originales.
+
+- **Frecuencia por tema en esta instancia**: cuántas veces se tomó cada uno. Es la base del reparto de páginas.
+- **Cómo se pregunta cada tema**: qué tipo de consigna (definir, comparar, calcular, programar, demostrar), con qué
+  variantes, y qué se repite casi igual.
+- **Qué se corrige**: de las evaluaciones corregidas, qué se descontó y por qué. Es la mejor pista de lo que la
+  cátedra exige, y va a la guía («en el parcial de mayo de 2024 se descontó por no justificar»).
+- **Temas flojos del alumno**, si `progreso.md` tiene algo.
+
+Si un tema entra en el temario pero nunca se tomó, se explica igual, más breve, y se dice que no hay antecedentes.
+
+## 2. Repartir el lugar
+No hay un largo fijo. Proponé un reparto en el freno F3 con este criterio y dejá que el usuario lo ajuste:
+
+- Más páginas a lo que **más se toma** y a lo que **más cuesta** (conceptos abstractos, mecanismos con varios pasos,
+  pares que se confunden, lo que el alumno tiene flojo).
+- La teoría se explica completa: si el usuario parte de cero, recortar explicación no ahorra nada.
+- Si hay tope de páginas y no entra todo: primero se compacta el formato (tablas, dos columnas, letra más chica en
+  enunciados), después se abrevian los temas menos tomados, y **nunca** se sacan evaluaciones resueltas, ejemplos de
+  la cátedra ni diagramas de los temas difíciles. Si ni así entra, decilo y que el usuario elija.
+
+## 3. Primera parte: el examen
+Corta y concreta, con evidencia:
+
+- Formato, duración, puntaje y cómo se aprueba, qué entra, qué material se puede usar. Cada dato con su fuente
+  (`\ev{…}{}` o `\fte{…}{…}`) y, si la confianza es baja, dicho así.
+- Qué temas pesan más (una tabla o un gráfico de barras en grises con las apariciones).
+- Cómo encararlo **según el formato** (ver `formatos.md`): tiempo por ejercicio en un práctico, qué no puede faltar
+  en un desarrollo, cuándo arriesgar si resta, cómo abrir un oral. Solo las tácticas que el formato justifica.
+
+## 4. Teoría, tema por tema
+Orden: el de la materia cuando un tema necesita al anterior; si no, del más tomado al menos tomado. Cada tema:
+
+1. **De cero**: qué problema resuelve o para qué existe, en dos o tres oraciones, antes de cualquier definición. Si
+   usa algo de otra materia o de un tema anterior, recordalo en una línea.
+2. **Definiciones** en caja `defi`, casi textuales de la fuente principal de la cátedra, con cita. El vocabulario y
+   la notación son los de la cátedra, aunque el libro use otros.
+3. **Explicación**: cómo funciona, por qué, cómo se relaciona con lo demás. Prosa clara, no listas de frases sueltas.
+4. **Ejemplos de la cátedra, textuales** (ver abajo), y un ejemplo propio si ayuda, marcado como propio.
+5. **Método paso a paso** cuando el tema se toma como ejercicio: los pasos numerados, y un ejercicio resuelto.
+6. **Diagramas** (ver abajo).
+7. **Caja `trampa`** con los errores típicos y las confusiones, citando la evaluación donde aparecieron.
+8. **Cómo se toma**: una línea con las preguntas del banco sobre el tema (`\ev{…}{…}`), para ir a practicarlas.
+9. **Caja `autoeval`**: tres a cinco preguntas para contestar sin mirar. Las respuestas van al final de la guía.
+
+Si dos fuentes de verdad no coinciden, caja `nota` «Diferencia entre fuentes»: qué dice cada una, con cita, y qué
+conviene responder.
+
+### Ejemplos de la teoría: textuales, nunca solo citados
+El usuario estudia con la guía: no va a abrir la diapositiva para ver «el ejemplo de la teoría». Cada vez que la
+guía use o mencione un ejemplo de la cátedra o del libro, va **entero**: el enunciado, los datos, el código o el
+desarrollo completo, el resultado y el diagrama si lo tiene. Para que no ocupe de más: letra chica, dos columnas,
+diagramas ajustados con `\encaja`. Si la teoría usa un ejemplo para un concepto que se toma, va aunque no lo hayas
+mencionado. Antes de compilar buscá en tus `.tex` «ver», «como en la teoría», «ejemplo de la clase»: lo que quedó
+solo citado hay que traerlo.
+
+### Diagramas y gráficos
+Un buen diagrama se entiende de un vistazo y se recuerda mejor que un párrafo. Poné más donde el tema cuesta, no
+parejo: cada concepto difícil merece al menos uno propio, y a veces dos (la estructura y el mecanismo).
+
+| Qué hay que entender | Diagrama |
+|---|---|
+| Estructura (qué partes hay y cómo se relacionan) | Cajas y líneas con todos los participantes y sus nombres |
+| Mecanismo o flujo (quién hace qué, en qué orden) | Flechas numeradas o secuencia, con un verbo sobre cada flecha |
+| Algo que cambia en el tiempo | Línea de tiempo, estados y transiciones, o el mismo dibujo en varios pasos |
+| Dos conceptos que se confunden | Los dos dibujados igual, lado a lado, más una tabla de diferencias |
+| Antes y después de una transformación | «Antes», flecha con el nombre de la transformación, «después» |
+| Un procedimiento de cálculo | La tabla o la traza paso por paso, con lo que cambia resaltado |
+| Jerarquías, capas, niveles | Bloques apilados o anidados, con qué vive en cada uno |
+| Datos sobre las evaluaciones | Barras horizontales |
+
+- Una idea por diagrama. Si necesita una leyenda larga, partilo.
+- Tiene que entenderse impreso en blanco y negro aunque la versión sea de pantalla: diferenciá con forma, trazo y
+  relleno gris, no con color.
+- Texto legible (nada más chico que `\scriptsize`) y etiquetas cortas.
+- Debajo, una línea que diga **qué mirar** y la cita de la fuente del diagrama.
+- Con los nombres y los ejemplos de la cátedra, no con ejemplos genéricos inventados.
+- Si una consigna de examen pide un diagrama, la solución lo dibuja.
+
+## 5. Evaluaciones anteriores y soluciones
+**Todas las preguntas del alcance, no una selección.** Esta parte tiene que reemplazar a la carpeta de exámenes.
+
+### Enunciados
+- Uno por pregunta, con `\begin{enunciado}{examen}{n}[tema]`: el encabezado muestra la evaluación con su **fecha**,
+  el número y el tema. Las evaluaciones se registran una vez con `\defexamen` (ver `latex.md`).
+- **Textual y completo**: todos los incisos, opciones, datos, código, tablas y figuras. Si la transcripción tiene
+  una duda de lectura, se nota en el enunciado.
+- Preguntas idénticas en varias fechas: una sola vez, nombrando todas las fechas. Variantes de una misma pregunta:
+  juntas, porque suele cambiar una palabra y cambia la respuesta.
+- **Orden**: por tema si el usuario estudia por temas (lo habitual); por examen completo si quiere usarlos como
+  simulacros. Preguntalo en F3 si no está claro. Con cualquiera de los dos, que se pueda ubicar por el otro (un
+  índice de evaluaciones por fecha, o el tema en cada encabezado).
+
+### Soluciones
+Con `\begin{solucion}{examen}{n}{origen}`. El origen es obligatorio y dice quién resolvió (etiquetas en `base.md`):
+
+- **`catedra`**: la resolución oficial, completa y fiel. Podés agregar después una explicación tuya para quien no
+  la entiende, separada y marcada como aclaración.
+- **`docente`**: lo que muestra el examen corregido: la respuesta que se dio por buena y **qué se corrigió** (qué
+  descontó, qué faltó). Si la respuesta del alumno estaba mal, la solución correcta se arma con las fuentes y se
+  dice que la corrección marca el error.
+- **`propia`**: no hay resolución de la cátedra. La resolvés vos, verificando contra fuentes de nivel 1 a 3, que se
+  citan. Si ayudó la resolución de un compañero, decilo (`companero`) y verificala igual.
+- **`sinverificar`**: solo si de verdad no hay con qué verificar; explicá por qué. Va a la lista de discutibles.
+
+Cómo se escribe cada solución depende del tipo de pregunta (`formatos.md`): en un ejercicio, el desarrollo paso a
+paso y el resultado con `\resp`; en un desarrollo, la respuesta como se escribiría más «qué no puede faltar»; en
+opción múltiple, la correcta y por qué falla cada una de las otras; en una demostración, cada paso justificado; en
+un oral, el guion y las repreguntas.
+
+Cuando una respuesta depende de una interpretación, o dos fuentes chocan, marcala `\dudosa`, explicá las lecturas y
+recomendá qué contestar.
+
+### Dónde van las soluciones
+Por defecto en una parte aparte («Soluciones»), en el mismo orden que los enunciados: el enunciado indica solo en
+qué página está su solución, y al revés. Así se puede resolver sin ver la respuesta. Si el usuario prefiere leer de
+corrido, cada solución va justo debajo de su enunciado. Los ejemplos resueltos dentro de la teoría son otra cosa:
+están para leer y van siempre con su resolución al lado.
+
+### Práctica extra
+Si el banco es chico para un tema importante, agregá ejercicios **nuevos** del mismo tipo, con otros datos,
+claramente marcados como nuevos (no son de la cátedra) y con solución `propia`. Nunca los mezcles con los reales
+sin avisar.
+
+## 6. Cierre
+- **Respuestas de las cajas `autoeval`**, por tema.
+- **Repaso final**: una o dos páginas, una línea por concepto o por método, para la víspera.
+- **Respuestas discutibles**: tabla «dónde · cuál es el problema · qué conviene responder» con todo lo marcado
+  `\dudosa` o `sinverificar`. Es lo primero que el usuario tiene que mirar.
+- **Leyenda de fuentes**: qué es cada `ID` citado (título, año, tipo), y qué material faltó.
+
+## 7. Citas
+Todo dato del material lleva su fuente: `\fte{ID}{página}` para teorías, libros y apuntes de la cátedra;
+`\ev{examen}{n}` para evaluaciones. La página es la que ve quien abre la fuente (ver «Citas» en `base.md`). Buscá
+en `texto/` antes de afirmar: no completes con conocimiento general sin decirlo.

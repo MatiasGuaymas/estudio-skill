@@ -2,16 +2,15 @@
 del lado derecho (página impar) y cada guía con la paridad con la que fue compilada.
 
 Uso:
-  python unir_anillado.py salida.pdf --blanca blanca.pdf \
-      --portada general.pdf --dorso-blanco \
-      --portada portada-materia1.pdf --cuerpo guia1.pdf --saltear 1 \
-      --portada portada-materia2.pdf --cuerpo guia2.pdf --saltear 1
+  python unir_anillado.py salida.pdf \
+      --portada guia1.pdf:1 --cuerpo guia1.pdf --saltear 1 \
+      --portada guia2.pdf:1 --cuerpo guia2.pdf --saltear 1
 
   --portada X      PDF de una página (o X.pdf:N para tomar la página N de un PDF de varias)
   --dorso-blanco   pone una página en blanco detrás de la última portada
   --cuerpo Y       guía compilada en doble faz; con --saltear K se omiten sus primeras K
                    páginas (p. ej. su portada original o una página i en blanco)
-  --blanca B       PDF de una página en blanco (se usa para rellenar)
+  --blanca B       PDF de una página en blanco para rellenar (opcional: si falta, se genera una A4)
 
 Reglas que aplica:
   * Cada portada debe caer en página impar: si no, inserta una blanca antes.
@@ -26,23 +25,41 @@ def paginas(pdf):
     out = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout
     return int([l for l in out.splitlines() if l.startswith("Pages:")][0].split()[1])
 
+def correr(cmd):
+    """Ejecuta una herramienta de poppler sin llenar la salida de avisos; si falla, muestra el error."""
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(f"{cmd[0]} falló: {r.stderr.strip()[-600:]}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("salida"); ap.add_argument("--blanca", required=True)
+    ap.add_argument("salida"); ap.add_argument("--blanca")
     args, resto = ap.parse_known_args()
     tmp = tempfile.mkdtemp()
     secuencia = []          # lista de rutas de PDFs de una página
 
     def separar(pdf):
         d = tempfile.mkdtemp(dir=tmp)
-        subprocess.run(["pdfseparate", pdf, os.path.join(d, "p-%04d.pdf")], check=True)
+        correr(["pdfseparate", pdf, os.path.join(d, "p-%04d.pdf")])
         return [os.path.join(d, f) for f in sorted(os.listdir(d))]
 
     def una_pagina(spec):
         pdf, _, n = spec.partition(":")
         return separar(pdf)[int(n) - 1 if n else 0]
 
-    args.blanca = una_pagina(args.blanca)    # admite "archivo.pdf:N"
+    if args.blanca:
+        args.blanca = una_pagina(args.blanca)    # admite "archivo.pdf:N"
+    else:                                        # sin --blanca: genera una página A4 en blanco
+        args.blanca = os.path.join(tmp, "blanca.pdf")
+        cuerpo = (b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n"
+                  b"2 0 obj\n<< /Type /Pages /Count 1 /Kids [3 0 R] >>\nendobj\n"
+                  b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] >>\nendobj\n")
+        o1, o2, o3 = cuerpo.index(b"1 0 obj"), cuerpo.index(b"2 0 obj"), cuerpo.index(b"3 0 obj")
+        xref = len(cuerpo)
+        cuerpo += (b"xref\n0 4\n0000000000 65535 f \n" + b"".join(b"%010d 00000 n \n" % o for o in (o1, o2, o3))
+                   + b"trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % xref)
+        open(args.blanca, "wb").write(cuerpo)
     i = 0
     while i < len(resto):
         tok = resto[i]
@@ -66,7 +83,7 @@ def main():
             secuencia.extend(pags)
         else:
             sys.exit(f"argumento desconocido: {tok}")
-    subprocess.run(["pdfunite", *secuencia, args.salida], check=True)
+    correr(["pdfunite", *secuencia, args.salida])
     print(f"{args.salida}: {paginas(args.salida)} páginas")
     for n, p in enumerate(secuencia, 1):
         if p == args.blanca:

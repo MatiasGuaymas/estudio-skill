@@ -1,0 +1,108 @@
+% EJEMPLO DE FORMATO. Muestra cómo se ve cada pieza de una guía; las fuentes (T04, L1) y las fechas son inventadas.
+
+\chapter{El examen}
+\section{Cómo es}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Formato} & Escrito, práctico: 3 ejercicios para desarrollar en papel \ev{parcial1-2025-05-12}{} \ev{parcial1-2024-05-13}{} \\
+\textbf{Duración} & 2 horas \\
+\textbf{Se aprueba con} & 2 de 3 ejercicios bien planteados; descuenta no justificar \ev{parcial1-2025-05-12}{2} \\
+\textbf{Evidencia} & Dos parciales anteriores con corrección docente. Confianza: alta \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\chapter{Búsqueda binaria}
+\section{De cero: qué problema resuelve}
+Buscar un valor en un arreglo mirando elemento por elemento cuesta, en el peor caso, tantas comparaciones como
+elementos haya. Si el arreglo está \textbf{ordenado}, se puede hacer mucho mejor: mirar el elemento del medio y
+descartar de un saque la mitad donde el valor no puede estar.
+
+\begin{defi}[Búsqueda binaria]
+Dado un arreglo ordenado, compara el valor buscado con el elemento central: si es igual, termina; si es menor,
+sigue en la mitad izquierda; si es mayor, en la derecha. Repite hasta encontrarlo o quedarse sin elementos
+\fte{T04}{12}.
+\end{defi}
+
+\begin{clave}
+Cada comparación descarta la mitad de lo que queda. Con $n$ elementos hacen falta a lo sumo
+$\lfloor \log_2 n \rfloor + 1$ comparaciones: el costo es $O(\log n)$ \fte{T04}{15} \fte{L1}{57}.
+\end{clave}
+
+\begin{ejemplo}[Ejemplo de la cátedra, textual \fte{T04}{13}]
+Buscar el 23 en \texttt{[2, 5, 8, 12, 16, 23, 38, 56, 72, 91]} (índices 0 a 9).
+\begin{center}\small
+\begin{tabular}{@{}cccc l@{}}
+\toprule
+paso & inf & sup & medio & comparación \\
+\midrule
+1 & 0 & 9 & 4 & $16 < 23$: sigue a la derecha \\
+2 & 5 & 9 & 7 & $56 > 23$: sigue a la izquierda \\
+3 & 5 & 6 & 5 & $23 = 23$: encontrado en el índice 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{ejemplo}
+
+\begin{center}
+\begin{tikzpicture}[x=9mm,y=7mm]
+  \foreach \v [count=\i from 0] in {2,5,8,12,16,23,38,56,72,91}
+    \node[draw,minimum width=9mm,minimum height=7mm,font=\sffamily\small] (c\i) at (\i,0) {\v};
+  \foreach \c/\t in {4/1.º, 7/2.º, 5/3.º} \node[lbl,below=1pt of c\c] {\t};
+  \draw[decorate,decoration={brace,amplitude=4pt}] (c5.north west) -- (c9.north east) node[midway,above=4pt,lbl] {queda después del paso 1};
+\end{tikzpicture}
+
+{\small\sffamily Debajo, el elemento del medio de cada paso. Qué mirar: el intervalo se achica a la mitad.}
+\end{center}
+
+\begin{trampa}[Error típico en los parciales]
+Aplicarla sobre un arreglo \textbf{desordenado}: el algoritmo termina, pero puede decir que el valor no está aunque
+esté. En \ev{parcial1-2024-05-13}{2} se descontó por no aclarar la precondición.
+\end{trampa}
+
+\begin{autoeval}
+\begin{enumerate}
+  \item ¿Cuántas comparaciones hacen falta, como máximo, para un arreglo de 1000 elementos?
+  \item ¿Qué pasa si el arreglo tiene valores repetidos?
+\end{enumerate}
+\end{autoeval}
+
+\chapter{Evaluaciones anteriores}
+Resolvé primero y mirá la solución después: cada enunciado dice en qué página está.
+
+\begin{enunciado}{parcial1-2025-05-12}{1}[Búsqueda binaria]
+Dado el arreglo \texttt{[3, 9, 14, 20, 27, 31, 45]}, mostrá paso a paso la búsqueda binaria del valor 31, indicando
+\texttt{inf}, \texttt{sup} y \texttt{medio} en cada iteración. ¿Cuántas comparaciones se hacen?
+\end{enunciado}
+
+\begin{enunciado}{parcial1-2024-05-13}{2}[Búsqueda binaria]
+Verdadero o falso, justificando: «la búsqueda binaria encuentra cualquier valor de un arreglo en $O(\log n)$».
+\end{enunciado}
+
+\clearpage
+\chapter{Soluciones}
+
+\begin{solucion}{parcial1-2025-05-12}{1}{docente}
+Índices 0 a 6. Paso 1: \texttt{inf}=0, \texttt{sup}=6, \texttt{medio}=3; $20 < 31$, sigue a la derecha.
+Paso 2: \texttt{inf}=4, \texttt{sup}=6, \texttt{medio}=5; $31 = 31$, encontrado.
+\resp{2 comparaciones, índice 5}
+En código, como lo pide la cátedra \fte{T04}{14}:
+\begin{codigo}
+inf = 0; sup = n - 1
+mientras inf <= sup:
+    medio = (inf + sup) / 2        # división entera
+    si a[medio] == x: devolver medio
+    si a[medio] < x:  inf = medio + 1
+    si no:            sup = medio - 1
+devolver -1                        # no está
+\end{codigo}
+\textbf{Qué se corrigió:} el examen corregido descuenta medio punto si no se muestran \texttt{inf} y \texttt{sup}
+en cada paso.
+\end{solucion}
+
+\begin{solucion}{parcial1-2024-05-13}{2}{propia}
+\resp{Falso}
+Solo si el arreglo está ordenado \fte{T04}{12}. La cota $O(\log n)$ vale con esa precondición \fte{T04}{15}.
+No hay resolución de la cátedra para esta pregunta: se resolvió con la teoría citada.
+\end{solucion}

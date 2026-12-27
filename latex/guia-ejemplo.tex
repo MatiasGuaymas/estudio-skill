@@ -1,0 +1,32 @@
+% =====================================================================
+%  EJEMPLO DE FORMATO de un archivo principal. Las fuentes, las fechas y la cátedra son inventadas:
+%  sirve para ver la estructura y las macros, no como contenido.
+%  Compilar: bash <plugin>/scripts/compilar.sh guia-ejemplo.tex
+% =====================================================================
+\newcommand{\MateriaCorta}{AyED}
+\newcommand{\MateriaLarga}{Algoritmos y Estructuras de Datos}
+\newcommand{\TituloGuia}{Guía para el primer parcial}
+\newcommand{\FechaExamen}{12 de mayo de 2027}
+\newcommand{\Institucion}{Universidad de Ejemplo · Facultad de Ejemplo}
+\newcommand{\NotaPortada}{Ejemplo de formato. Fuentes citadas: teorías de la cátedra (T), bibliografía (L) y
+  evaluaciones anteriores. Cada resolución indica quién la hizo.}
+% \newcommand{\SalidaPantalla}{}   % descomentá para la versión de pantalla
+% \newcommand{\FuentesTeX}{}       % descomentá para no depender de las tipografías del sistema
+\input{preambulo}
+% \input{areas/bd}                 % macros de un área, si la materia las necesita
+
+% Registro de evaluaciones: una línea por evaluación del alcance. El primer argumento es el `examen` de banco.tsv.
+\defexamen{parcial1-2025-05-12}{Parcial 1 · 12/05/2025}
+\defexamen{parcial1-2024-05-13}{Parcial 1 · 13/05/2024}
+
+\begin{document}
+\frontmatter
+\portada                                   % página 1
+\renewcommand{\contentsname}{Contenido}    % página 2: índice, en el dorso de la portada
+\begingroup\footnotesize\setcounter{tocdepth}{1}\setlength{\columnsep}{7mm}
+\begin{multicols}{2}\tableofcontents\end{multicols}
+\endgroup
+\cleardoublepage
+\mainmatter
+\input{cap-ejemplo}                        % un archivo por capítulo: cap01-examen.tex, cap02-<tema>.tex, ...
+\end{document}

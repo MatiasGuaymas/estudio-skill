@@ -1,72 +1,105 @@
-# Final Boss
-## _El jefe de los finales_, sí
+# Estudio
 
-Plugin de [Claude Code](https://claude.com/claude-code) para preparar finales universitarios. Su skill `guia-final`
-arma una **guía de estudio en PDF** (LaTeX, pensada para imprimir en blanco y negro, doble faz y anillada) a partir
-del material de la cátedra: teorías, libros y finales anteriores.
+Plugin de [Claude Code](https://claude.com/claude-code) para estudiar materias universitarias: prácticas, parciales,
+finales y orales, de cualquier materia y con cualquier forma de evaluación.
 
-La guía no resume la teoría sin más: se orienta a cómo se pregunta en los finales de esa cátedra.
+La idea es una sola: **estudiar con lo que tu cátedra enseña y con lo que tu cátedra toma**. El plugin arma una vez
+el contexto de cada materia a partir de tu material (teorías, prácticas, bibliografía, parciales y finales
+anteriores) y sobre eso hace todo lo demás.
 
-- Teoría por tema, en orden de prioridad, con citas a la diapositiva o la página del libro y muchos diagramas.
-- **Todos** los finales, parciales y cuestionarios anteriores resueltos, pregunta por pregunta, con el porqué y la cita.
-- Trampas que se repiten, preguntas regalo y una página de repaso de último momento.
-- Una revisión final: verifica que estén todas las evaluaciones y que nada contradiga las fuentes de verdad
-  (teorías, libros y finales con corrección docente).
-- Une varias guías en un solo anillado, con las portadas del lado derecho.
+## Qué hace
 
-Está escrita en castellano rioplatense y probada con materias de la Facultad de Informática de la UNLP, pero sirve
-para cualquier materia que tenga teorías y finales anteriores.
+| Skill | Para qué | Pedidos típicos |
+|---|---|---|
+| `materia` | Arma el contexto de una materia: inventario del material, texto para buscar y citar, evaluaciones anteriores transcriptas y una ficha de cómo se evalúa | «prepará Redes», «agregué material nuevo» |
+| `guia` | Escribe la guía de estudio en PDF para una evaluación concreta | «haceme la guía para el primer parcial» |
+| `practica` | Te acompaña en un trabajo práctico: pistas, corrección o resolución explicada | «ayudame con la práctica 3» |
+| `simulacro` | Te toma examen con el formato real (escrito, práctico, opción múltiple u oral) y te corrige | «tomame un parcial», «tomame oral» |
+| `dudas` | Responde dudas según el material de tu cátedra, citando dónde está | «no entiendo por qué…» |
+| `plan` | Arma el plan de estudio desde las fechas y lo que te falta | «armame un plan para los finales» |
+
+### La guía en PDF
+
+- **Explica desde cero**, tema por tema, con las definiciones y los ejemplos de la cátedra reproducidos enteros y
+  muchos diagramas.
+- **Todas las evaluaciones anteriores resueltas**, cada una con su fecha y con **quién la resolvió**: la cátedra, la
+  corrección de un docente, o una resolución propia verificada contra las fuentes. Lo que resolvió la cátedra manda.
+- **Para practicar**: los enunciados van primero y las soluciones aparte, con la página de cada una. Y preguntas
+  para probarte al final de cada tema.
+- **Todo citado** a la diapositiva, la página del libro o el examen de donde sale.
+- Se adapta al **formato de la evaluación**: no es lo mismo preparar un práctico de ejercicios que un oral.
+- Para leer en **pantalla** o para **imprimir** (blanco y negro, doble faz, anillado).
+- Se **revisa sola** antes de entregarse: que no falte ninguna pregunta y que cada cita respalde lo que dice.
+
+### Cómo trabaja
+
+- **No le importa cómo tengas ordenadas las carpetas.** Explora, clasifica y te pregunta lo que no pueda deducir. No
+  mueve ni renombra nada tuyo: solo agrega una carpeta `estudio/` con su trabajo.
+- **Distingue en qué confiar**: material de la cátedra, correcciones docentes, bibliografía y resoluciones de
+  alumnos no valen lo mismo, y siempre te dice de dónde sale cada cosa.
+- **Frena antes de lo caro.** Te muestra qué encontró y qué va a hacer antes de leer cientos de páginas o de
+  escribir una guía entera, y te deja ajustar. Si se corta una sesión, retoma donde quedó.
+- **Te conoce**: guarda cómo estudiás y cómo querés las cosas, para no preguntártelo cada vez.
 
 ## Instalación
 
 En Claude Code:
 
 ```
-/plugin marketplace add fededobal/final-boss-skill
-/plugin install final-boss@final-boss-skill
+/plugin marketplace add <usuario>/<repositorio>
+/plugin install estudio@estudio-skill
 ```
 
-Para actualizar a la última versión:
+Para usarlo desde una copia local (por ejemplo, para modificarlo), el origen es la carpeta:
 
 ```
-/plugin marketplace update final-boss-skill
+/plugin marketplace add /ruta/a/estudio-skill
+/plugin install estudio@estudio-skill
 ```
+
+Al instalar podés elegir el alcance: para todo tu usuario, o solo para un proyecto (la carpeta donde estudiás). Desde
+la terminal, estando en esa carpeta: `claude plugin install estudio@estudio-skill --scope project`.
+
+Si lo modificás, `/reload-plugins` toma los cambios.
 
 ## Uso
 
-Abrí Claude Code en la carpeta de la materia (donde tengas las teorías, los finales, etc.) y pedí:
+Abrí Claude Code en la carpeta donde tenés tus materias y pedí lo que necesitás con tus palabras. Un recorrido típico:
 
-> haceme la guía para el final
+1. «Prepará Redes» → explora tus carpetas, te muestra qué encontró y arma la base de la materia.
+2. «Haceme la guía para el primer parcial» → te propone el temario, lo ajustás y escribe el PDF.
+3. Estudiás con el PDF y preguntás tus dudas en la misma carpeta.
+4. «Tomame un simulacro» → te toma examen y te dice qué reforzar.
 
-La skill explora la carpeta y te hace un cuestionario corto con opciones: dónde está el material, la fecha del
-final, cuántas páginas querés y qué temas priorizar. Después lee todo, escribe la guía, la compila y la revisa.
-También podés invocarla directamente con `/final-boss:guia-final`.
-
-Otros pedidos que entiende:
-
-- «revisá la guía»: solo la revisión de una guía que ya existe (cobertura de finales y fidelidad a las fuentes).
-- «uní las guías de X e Y para imprimir»: un solo anillado con portadas.
+También podés invocar cada skill por su nombre: `/estudio:materia`, `/estudio:guia`, `/estudio:practica`,
+`/estudio:simulacro`, `/estudio:dudas`, `/estudio:plan`.
 
 ## Requisitos
 
 | Para | Necesitás |
 |---|---|
-| Compilar la guía | XeLaTeX (MacTeX o TeX Live) |
-| Leer y revisar PDF | poppler (`brew install poppler`) y Python 3 |
-| Convertir pptx/docx a PDF | LibreOffice (`brew install --cask libreoffice`) |
-| Bajar carpetas de Google Drive (opcional) | `pipx` (usa `gdown`) |
+| Armar la base, practicar, responder dudas | Python 3 y poppler |
+| Compilar las guías a PDF | Un motor de LaTeX: Tectonic (liviano), o XeLaTeX de TeX Live / MacTeX |
+| Convertir pptx o docx a PDF (solo si tenés material así) | LibreOffice |
+| Bajar carpetas de Google Drive (opcional) | `uv` o `pipx` |
 
-**Fuentes tipográficas:** el preámbulo usa Charter, Avenir Next y Menlo, que vienen con macOS. En Windows o Linux,
-cambiá las líneas `\setmainfont`, `\setsansfont` y `\setmonofont` de `skills/guia-final/assets/preambulo.tex` por
-fuentes que tengas instaladas (por ejemplo, TeX Gyre Schola, TeX Gyre Heros y DejaVu Sans Mono), o pedile a Claude
-que lo adapte.
+`scripts/chequeo.sh` te dice qué tenés, qué falta y cómo instalarlo en tu sistema.
+
+Probado en macOS con Tectonic. Los scripts son Bash y Python, así que deberían andar igual en Linux y en Windows
+con WSL. Las guías usan las tipografías de macOS si están y, si no, las TeX Gyre que trae cualquier instalación de
+TeX.
 
 ## Qué hay adentro
 
 ```
-skills/guia-final/
-├── SKILL.md          # el flujo completo: cuestionario → material → lectura → guía → revisión → anillado
-├── references/       # cuestionario, cómo escribir el contenido, LaTeX y revisión
-├── scripts/          # descarga y conversión, extracción de texto, chequeo de cobertura y citas, mosaicos, anillado
-└── assets/           # preámbulo LaTeX, portadas y capítulos de ejemplo
+skills/         una carpeta por skill (materia, guia, practica, simulacro, dudas, plan)
+comun/          lo que comparten todas: forma de la base, en qué confiar, formatos de evaluación, frenos, perfil
+scripts/        exploración, extracción de texto, verificación de citas y de cobertura, compilación, revisión, anillado
+latex/          plantilla de las guías, con un ejemplo que compila
 ```
+
+## Créditos
+
+Basado en [final-boss-skill](https://github.com/fededobal/final-boss-skill) de fededobal, que hacía guías para
+finales. De ahí vienen la idea de estudiar según cómo pregunta la cátedra, la regla de fuentes de verdad, la
+verificación con scripts antes que con el modelo y buena parte de la plantilla LaTeX.
