@@ -29,7 +29,7 @@ reconoce por el marco y la etiqueta, así que impresa en blanco y negro se lee i
 | Skill | Para qué | Pedidos típicos |
 |---|---|---|
 | `materia` | Arma el contexto de una materia: inventario del material, texto para buscar y citar, evaluaciones anteriores transcriptas y una ficha de cómo se evalúa | «prepará Redes», «agregué material nuevo» |
-| `clases` | Suma las clases grabadas: transcribe lo que dice el docente con el minuto de cada frase, saca lo que se ve (diapositivas, pizarrón, gráficos) y deja una ficha por clase | «analizá esta playlist», «qué dijo el profe sobre el parcial» |
+| `clases` | Analiza las clases grabadas completas: transcribe lo que dice el docente con el minuto de cada frase, saca lo que se ve (diapositivas, pizarrón, gráficos) y deja una ficha por clase que cruza lo dicho con lo visto | «analizá esta playlist», «qué dijo el profe sobre el parcial» |
 | `guia` | Escribe la guía de estudio en PDF para una evaluación concreta | «haceme la guía para el primer parcial» |
 | `practica` | Te acompaña en un trabajo práctico: pistas, corrección o resolución explicada | «ayudame con la práctica 3» |
 | `simulacro` | Te toma examen con el formato real (escrito, práctico, opción múltiple u oral) y te corrige | «tomame un parcial», «tomame oral» |
@@ -57,16 +57,17 @@ YouTube, y:
 
 - **Transcribe cada clase** con el minuto de cada frase. Usa los subtítulos si los tiene; si no, transcribe en tu
   máquina con Whisper (nada se sube a ningún lado).
-- **Saca lo que se ve**: un cuadro por cada cambio de diapositiva o de pizarrón, con su último estado, para leer lo
-  que no está en ningún PDF (un ejercicio resuelto a mano, un gráfico, una demostración).
+- **Saca lo que se ve**: un cuadro por cada cambio de diapositiva, de pizarrón o de pantalla, con su último
+  estado y el minuto en que estuvo, para saber qué había adelante mientras se explicaba cada cosa y leer lo que no
+  está en ningún PDF (un ejercicio resuelto a mano, un gráfico, una demostración).
 - **Busca dónde se habló del examen**: «esto se toma», «esto no entra», «ojo con este error», fechas y avisos.
-- **Deja una ficha por clase** con lo que agrega a lo escrito: qué dijo de la evaluación, los ejemplos y ejercicios
-  que resolvió, las correcciones al material. Un ejercicio que resolvió el docente cuenta como resolución de la
-  cátedra.
+- **Deja una ficha por clase** que cruza, tramo por tramo, lo que se dijo con lo que se veía en ese momento, y
+  marca lo que agrega a lo escrito: qué dijo de la evaluación, los ejemplos y ejercicios que resolvió, las
+  correcciones al material. Un ejercicio que resolvió el docente cuenta como resolución de la cátedra.
 - Todo queda **citado por minuto** (`[V05 · 41:05]`), y las guías, las dudas y los simulacros lo usan.
 
-Antes de procesar te muestra cuántas clases y cuántas horas son y te deja elegir hasta dónde: transcribir todo es
-barato; analizar a fondo se hace con las clases que más rinden.
+Por defecto analiza todas las clases completas. Antes de procesar te muestra cuántas clases y cuántas horas son, y
+si son muchas te propone el orden: primero las de la próxima evaluación y las de repaso, después el resto.
 
 ### Cómo trabaja
 

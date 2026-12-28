@@ -1,6 +1,6 @@
 ---
 name: clases
-description: Suma al contexto de una materia las clases grabadas de la cátedra, sean videos o audios de la carpeta, un enlace o una lista entera de YouTube u otro sitio. Transcribe lo que dice el docente con el minuto de cada frase, saca lo que se ve (diapositivas, pizarrón, gráficos, pantalla compartida) y deja una ficha por clase con lo que agrega a lo escrito, como qué dijo que se toma, en qué insistió, los ejemplos y ejercicios que resolvió, las correcciones al material y los avisos. Usala cuando el usuario pase videos, grabaciones o una playlist de la cursada, diga «analizá las clases», «sumá los videos», «qué dijo el profe sobre…», «en qué clase se vio…», o cuando otra skill del plugin necesite lo que se dijo en clase.
+description: Suma al contexto de una materia las clases grabadas de la cátedra, sean videos o audios de la carpeta, un enlace o una lista entera de YouTube u otro sitio. Analiza cada clase completa: transcribe lo que dice el docente con el minuto de cada frase, saca lo que se ve (diapositivas, pizarrón, gráficos, pantalla compartida) y deja una ficha por clase que cruza, tramo por tramo, lo que se dijo con lo que se veía en ese momento, y marca lo que agrega a lo escrito, como qué dijo que se toma, en qué insistió, los ejemplos y ejercicios que resolvió, las correcciones al material y los avisos. Usala cuando el usuario pase videos, grabaciones o una playlist de la cursada, diga «analizá las clases», «sumá los videos», «qué dijo el profe sobre…», «en qué clase se vio…», o cuando otra skill del plugin necesite lo que se dijo en clase.
 ---
 
 # Clases grabadas
@@ -8,10 +8,16 @@ description: Suma al contexto de una materia las clases grabadas de la cátedra,
 Lo que el docente dice en clase no está en ningún PDF: qué considera importante, qué toma y qué no, cómo explica lo
 difícil, qué errores ve todos los años, qué corrige de sus propias diapositivas. Convertís las grabaciones en
 **contexto de la materia**: el texto de lo dicho, para buscar y citar por minuto; las imágenes de lo que se mostró;
-y una ficha por clase con lo que esa clase agrega a lo escrito. Las demás skills trabajan sobre eso.
+y una ficha por clase que junta las dos cosas. Las demás skills trabajan sobre eso.
+
+**La intención es analizar la clase completa**: lo que se dijo y lo que se veía mientras se decía. Una explicación
+se entiende a medias sin la diapositiva, el pizarrón, la consola o el gráfico que el docente tenía adelante; y un
+cuadro suelto no dice qué se explicó sobre él. Por eso el análisis de una clase tiene tres pasos que van juntos
+(transcribir, sacar los cuadros, escribir la ficha cruzando los dos) y no se da por analizada hasta tener la ficha.
 
 Raíz del plugin: `${CLAUDE_PLUGIN_ROOT}` (en los ejemplos, `$P`). Si esa ruta aparece sin resolver, es la carpeta que
-está dos niveles arriba de este archivo.
+está dos niveles arriba de este archivo. La referencia propia de esta skill está en
+`${CLAUDE_SKILL_DIR}/references/ficha.md`.
 
 Leé `$P/comun/base.md` (la forma de la base, en qué confiar y cómo se cita) y `$P/comun/frenos.md`. Las clases son
 parte de la base de una materia: si la materia todavía no tiene base, lo mejor es armarla primero con la skill
@@ -27,8 +33,8 @@ agrega la clase a lo que ya está.
 <base>/fuentes.tsv            una fila por clase: id V05, tipo `clase`, y en `ruta` el archivo o el enlace
 <base>/texto/V05.txt          lo que se dijo: un renglón cada 6 a 20 segundos, `[12:34] …`
 <base>/clases/indice.md       todas las clases, qué se hizo con cada una y lo que la cátedra dijo de las evaluaciones
-<base>/clases/V05.md          la ficha de la clase
 <base>/clases/V05/            lo que se vio: cuadros (c-0h12m34.jpg), cuadros.tsv y mosaicos
+<base>/clases/V05.md          la ficha de la clase: lo dicho cruzado con lo visto, tramo por tramo
 ```
 
 Todo lo mecánico lo hace `$P/scripts/clases.py` (`--help` lista las opciones). El criterio lo ponés vos.
@@ -62,28 +68,38 @@ ninguno), y al final con qué se transcribiría el resto y si hay que bajar un m
 Si un enlace pide iniciar sesión, el script no entra. No uses las opciones de cookies del navegador salvo que el
 usuario lo pida expresamente: usan su sesión. La alternativa simple es que baje los videos a la carpeta.
 
-## 2. Freno: qué clases y hasta dónde
+## 2. Freno: qué clases y en qué orden
 Es el freno **F2** de `frenos.md`, para las clases. Antes de procesar nada, mostrale al usuario cuántas clases son,
 cuántas horas, cuántas tienen subtítulos, qué habría que bajar (el modelo de Whisper la primera vez; archivos que
-están en la nube) y proponé el alcance. Hay tres niveles, y no todas las clases necesitan los tres:
+están en la nube) y proponé el alcance. El análisis de una clase son tres pasos:
 
-| Nivel | Qué deja | Qué cuesta |
+| Paso | Qué deja | Qué cuesta |
 |---|---|---|
 | **1 · Transcripción** | Todo lo dicho, para buscar y citar por minuto | Con subtítulos, segundos por clase. Sin subtítulos, Whisper en esta máquina: medí la primera y decí cuánto falta |
-| **2 · Ficha** | Lo que la clase agrega a lo escrito, leído y ordenado | Leer la clase entera: es el trabajo grande, y es por clase |
-| **3 · Cuadros** | Lo que se vio y no está en ningún PDF: pizarrón, gráficos, demostraciones | Baja el video a una carpeta temporal y hay que mirar imágenes |
+| **2 · Cuadros** | Lo que se vio en cada tramo: diapositivas, pizarrón, consola, gráficos, demostraciones | Baja el video a una carpeta temporal, lo recorre y lo borra: medí el primero |
+| **3 · Ficha** | Lo dicho cruzado con lo visto, tramo por tramo, y lo que la clase agrega a lo escrito | Leer la clase entera y mirar sus cuadros: es el trabajo grande, y es por clase |
 
-Recomendación por defecto: **transcripción para todas** (deja toda la cursada buscable); **ficha** para las clases
-de los temas de la próxima evaluación y para las de repaso o consulta, que son las que más hablan del examen;
-**cuadros** solo donde lo que se ve no está ya en la base (clases de pizarrón, prácticas resueltas, demostraciones).
-Una sola pregunta, con esa opción como recomendada. Lo que quede afuera se anota en `estado.md` y se puede hacer
-después: nada se rehace. Si el usuario ya dijo qué quiere, o pidió trabajar de corrido, no preguntes: hacé lo que
-pidió o lo recomendado, y anotá en `estado.md` qué decidiste sin consultar.
+Recomendación por defecto: **el análisis completo de todas las clases**. Lo que se elige no es si una clase lleva
+ficha, sino **el orden**: los pasos 1 y 2 son mecánicos y se hacen de entrada para todas; las fichas, si son muchas
+horas, van por etapas, empezando por los temas de la próxima evaluación y por las clases de repaso o consulta, que
+son las que más hablan del examen. Los recortes son para cuando el usuario los pide o el tamaño lo obliga:
 
-Sobre la transcripción, decile la diferencia: los **subtítulos automáticos** son inmediatos, pero vienen sin
-puntuación y se equivocan en los términos técnicos; **Whisper** tarda (se mide) y sale mucho mejor. Para buscar
-alcanzan los automáticos; para una clase que va a tener ficha, si salieron malos conviene rehacerla con
-`--origen whisper --rehacer`.
+- **Solo transcripción** deja la cursada buscable, pero no cuenta como analizada: en `clases/indice.md` y en
+  `estado.md` esas clases figuran como pendientes.
+- **Una clase que es solo audio** no tiene cuadros: su ficha se escribe igual, y dice que no hay imagen.
+- **Si los cuadros de una clase no se pudieron sacar** (el enlace falla, pide sesión), la ficha se escribe con la
+  transcripción y lo dice arriba: lo que se nombra y no se ve queda marcado «según la transcripción».
+
+Una sola pregunta, con el análisis completo como opción recomendada y el costo medido o estimado de cada paso. Lo
+que quede afuera se anota en `estado.md` y se puede hacer después: nada se rehace. Si el usuario ya dijo qué quiere,
+o pidió trabajar de corrido, no preguntes: hacé lo que pidió o lo recomendado, y anotá en `estado.md` qué decidiste
+sin consultar.
+
+Sobre la transcripción, decile la diferencia: los **subtítulos automáticos** son inmediatos, pero pueden venir sin
+puntuación y con los términos técnicos mal; **Whisper** tarda (se mide) y sale mucho mejor. La ficha se escribe
+desde la transcripción, así que su calidad importa: antes de seguir, abrí dos o tres transcripciones hechas con
+subtítulos automáticos. Si no tienen puntos ni comas, o los términos de la materia salen irreconocibles, rehacelas
+con `--origen whisper --rehacer` antes de escribir fichas.
 
 ## 3. Registrar y transcribir
 Una fila por clase en `fuentes.tsv` (columnas en `base.md`): `id` con `V` y el número de la clase en el orden de la
@@ -121,55 +137,69 @@ python3 "$P/scripts/clases.py" pistas <base> [--solo V05,V06] [--patron "expresi
 ```
 Lista, de todas las transcripciones, los renglones donde se habla de la evaluación, de lo que se toma, de lo
 importante, de errores del material y de avisos, cada uno con su clase y su minuto. Sirve para dos cosas: armar
-rápido qué dijo la cátedra sobre las evaluaciones a lo largo de toda la cursada, y decidir qué clases merecen ficha.
+rápido qué dijo la cátedra sobre las evaluaciones a lo largo de toda la cursada, y decidir por qué clases empezar
+las fichas.
 Son pistas: confirmá cada una leyendo el tramo, y no supongas que una clase sin pistas no dijo nada importante.
 
-## 5. Cuadros, cuando hacen falta
+## 5. Cuadros: lo que se vio
 ```bash
-python3 "$P/scripts/clases.py" cuadros --lote <base> --raiz <raíz> --solo V05,V07
+python3 "$P/scripts/clases.py" cuadros --lote <base> --raiz <raíz> [--solo V05,V07]
 ```
+Se sacan de **todas las clases que tienen video**, no solo de las de pizarrón: aunque la clase recorra un PDF que
+ya está en la base, los cuadros dicen qué diapositiva estaba en pantalla en cada minuto, y eso es lo que permite
+cruzar lo dicho con lo visto. Saltea las que ya los tienen. Si son muchas, lanzalo en segundo plano; si algún
+enlace falla, volvé a correrlo: retoma las que faltan.
+
 Deja un cuadro por cada cambio grande de lo que se ve, tomado justo antes del cambio, que es el **estado más
 completo** de ese tramo (la diapositiva con todos sus puntos, el pizarrón con todo lo escrito), y mosaicos de doce
 con el minuto sobre cada cuadro. Es una aproximación: una diapositiva que se arma de a poco puede dejar dos cuadros
 (vale el último), y varios renglones seguidos de pizarrón pueden quedar en uno solo. No cuentes diapositivas por
 la cantidad de cuadros.
 
-- **Mirá primero los mosaicos**. Abrí en grande solo los cuadros que importan: el pizarrón de un ejercicio, un
-  gráfico, una diapositiva que no está en ningún PDF.
+- **Mirá todos los mosaicos de la clase**. Abrí en grande los cuadros donde haya que leer algo: el pizarrón de un
+  ejercicio, un comando y su salida, una captura, un gráfico, una tabla, una diapositiva que no está en ningún PDF.
 - **Si son las diapositivas de un PDF que ya está en la base**, no las transcribas de nuevo: anotá en la ficha qué
   fuente y qué diapositivas recorre la clase. Para reconocerlas alcanza con comparar el título y el texto que se
   lee en el mosaico con `texto/<id>.txt` de esa fuente, que ya tiene una marca por página: no hace falta volver a
   abrir el PDF. Interesa lo que **no** está en el PDF: anotaciones a mano encima, pizarrón, gráficos dibujados en el
   momento, código o programas en vivo.
 - `cuadros.tsv` dice desde y hasta qué minuto estuvo cada cuadro en pantalla: cruzalo con la transcripción para
-  saber qué se dijo mientras se veía eso.
+  saber qué se dijo mientras se veía eso. Ese cruce es el esqueleto de la ficha.
 - Si la clase es una **filmación** (alguien frente a un pizarrón), el script no puede seguir cambios y saca un
   cuadro por minuto: sirve solo si el pizarrón se lee. `--alto 1080` baja más resolución; `--exacto` no pierde
   cambios rápidos (tarda más); `--max` limita la cantidad.
 
 ## 6. La ficha de cada clase
-`clases/<id>.md`. Se escribe leyendo **la transcripción entera** (no solo las pistas) y los cuadros si los hay. La
-regla central: **la ficha no resume la clase; registra lo que la clase agrega a lo escrito** y dónde está cada cosa.
-Lo que ya dice la diapositiva se referencia, no se copia.
+`clases/<id>.md`. Se escribe leyendo **la transcripción entera** (no solo las pistas) y mirando **los cuadros**. La
+regla central: **la ficha registra, tramo por tramo, lo que se dijo junto con lo que se veía en ese momento, y marca
+lo que la clase agrega a lo escrito.** Tiene que poder estudiarse desde ahí sin volver a ver el video, y cada dato
+tiene que poder encontrarse en el video por su minuto. El texto de una diapositiva que ya está en la base no se
+copia: se dice qué fuente y qué página es; lo que se cuenta es la explicación.
 
 ```markdown
 # V05 · Clase 5: Control de congestión en TCP
 - fuente: V05 · fecha de la clase: 2026-04-14 · docente: (si se sabe) · duración: 1:32:10
 - tipo: teórica | práctica | consulta | repaso para el parcial 1
-- transcripción: subtítulos automáticos, calidad regular (términos técnicos mal) · cuadros: 48 (12 abiertos en grande)
+- transcripción: Whisper, calidad buena | subtítulos automáticos, regular (qué falla) · cuadros: 48 (12 abiertos en grande)
 - recorre: T05 (diapositivas 1 a 34) · práctica 3 (ejercicios 2 y 4)
 
 ## Recorrido
-| Minuto | Tema | En pantalla | Qué agrega a lo escrito |
+| Minuto | Tema | En pantalla | Qué se dijo |
 |---|---|---|---|
-| 0:00–8:30 | Repaso de control de flujo | T04 · 30–33 | Nada nuevo |
-| 8:30–25:10 | Arranque lento | T05 · 3–9 | Ejemplo numérico que no está en la diapositiva [V05 · 14:20] |
+| 0:00–8:30 | Repaso de control de flujo | T04 · p. 30–33 (`c-0h08m28.jpg`) | El receptor avisa cuánto lugar le queda en el buffer y el emisor no manda más que eso. Lo distingue de congestión: acá el que se protege es el receptor, no la red |
+| 8:30–25:10 | Arranque lento | T05 · p. 3–9 (`c-0h14m18.jpg`, `c-0h25m06.jpg`) | La ventana de congestión arranca en un segmento y se duplica en cada ronda hasta llegar al umbral. Hace la cuenta con umbral 8: 1, 2, 4, 8 y de ahí de a uno |
+
+## Qué agrega a lo escrito
+- [V05 · 14:20] Ejemplo numérico que no está en la diapositiva: con umbral 8, las rondas 1, 2, 4, 8, 9, 10.
+
+## Ejemplos y ejercicios resueltos en clase
+### Evolución de la ventana con una pérdida [V05 · 31:10–44:50]
+(enunciado, desarrollo paso a paso con lo escrito en pantalla más lo dicho, y resultado)
 
 ## Lo que dijo sobre la evaluación
 - [V05 · 41:05] «esta diferencia es pregunta fija de parcial»: control de flujo contra control de congestión.
 
 ## En qué insistió y qué errores marcó
-## Ejemplos y ejercicios resueltos en clase
 ## Correcciones al material escrito
 ## Avisos de la cursada
 ## Preguntas de alumnos que aclaran algo
@@ -177,24 +207,35 @@ Lo que ya dice la diapositiva se referencia, no se copia.
 ## Dudas de transcripción
 ```
 
-Cómo llenarla:
+Cómo llenarla (el detalle, y el instructivo para repartirlas, en `references/ficha.md`):
 
+- **«Recorrido» es el centro.** Una fila cada vez que cambia lo que se ve o el tema. «En pantalla» dice qué se
+  veía (la página de la fuente si es una diapositiva de la base, o qué es: pizarrón, consola, captura, gráfico) y
+  con qué archivo de cuadro. «Qué se dijo» cuenta la explicación con su contenido: definiciones, razones, valores,
+  pasos, comparaciones. No alcanza con nombrar el tema.
+- **«Qué agrega a lo escrito»** junta lo que no está en el material o lo precisa: ejemplos, analogías,
+  aclaraciones, casos límite, criterios prácticos, advertencias.
+- **«Lo que dijo sobre la evaluación» va siempre**; si no dijo nada, «Nada». Las demás secciones se omiten si
+  quedan vacías.
 - **Cada dato con su minuto**, `[V05 · 12:34]`, el del renglón de la transcripción donde empieza.
 - **Textual y entre comillas** lo que se dijo sobre la evaluación, cuando la transcripción es clara. Es lo que más
   pesa y lo que más conviene no parafrasear. Si la frase salió rara o ambigua, no la cites: contá lo que se
   entiende y mandala a «Dudas de transcripción».
 - **Los ejemplos y los ejercicios resueltos, completos**: enunciado, desarrollo paso a paso (lo escrito en el
-  pizarrón más lo dicho) y resultado. Si el ejercicio es de una práctica o de una evaluación de la base, decí cuál:
-  es la resolución de la cátedra. Si no es de ninguna, queda en la ficha y se lo referencia desde su tema en
-  `MATERIA.md`.
+  pizarrón o en la pantalla más lo dicho) y resultado. Los comandos y sus salidas, tal como se leen en el cuadro.
+  Si el ejercicio es de una práctica o de una evaluación de la base, decí cuál: es la resolución de la cátedra. Si
+  no es de ninguna, queda en la ficha y se lo referencia desde su tema en `MATERIA.md`.
 - **Correcciones al material**: cuando el docente dice que una diapositiva, un apunte o una guía está mal, anotá
   qué fuente y página, qué dice y qué corresponde.
 - **Corregí en la ficha los términos mal transcriptos**, con el vocabulario del material escrito («modelo o sea» es
   «modelo OSI»). El archivo de la transcripción no se toca.
 - **Verificar es comparar con algo escrito**: vos no escuchás el audio, leés lo que entendió un programa. Números,
-  fechas, fórmulas y nombres se comparan con el cuadro de ese minuto o con el material. Lo que no tiene respaldo
-  escrito va marcado «según la transcripción», y si importa (una fecha, qué entra) se lo decís al usuario para que
-  lo escuche: con el minuto lo encuentra en segundos.
+  fechas, fórmulas, comandos y nombres se comparan con el cuadro de ese minuto o con el material; **si el cuadro y
+  la transcripción no coinciden, vale el cuadro**. Lo que no tiene respaldo escrito va marcado «según la
+  transcripción», y si importa (una fecha, qué entra) se lo decís al usuario para que lo escuche: con el minuto lo
+  encuentra en segundos.
+- **No completes con lo que sabés del tema.** La ficha registra lo que dijo y mostró la cátedra. Si algo que se
+  dijo parece un error, no lo corrijas en silencio: va a «Dudas de transcripción» con lo que dice el material.
 - **La transcripción no dice quién habla.** Una pregunta de un alumno no es la cátedra: se nota por el contexto. Si
   no queda claro quién lo dijo, no lo atribuyas al docente.
 - **Los avisos tienen fecha de vencimiento**: fechas de parcial, entregas y cambios valen para esa cursada. Los que
@@ -215,10 +256,10 @@ Lo que queda solo en una ficha se usa poco. Al terminar las fichas de una tanda:
 - **Evaluaciones y prácticas**: si una clase resolvió una pregunta de una evaluación transcripta, agregá esa
   resolución a `evaluaciones/<examen>.md` con origen `catedra` y la cita al minuto, y actualizá `resuelto_por` en
   `banco.tsv`. Lo mismo con los ejercicios de práctica: anotalo en la `nota` de la fuente de esa práctica.
-- **`estado.md`**: qué clases tienen cada nivel y cuáles quedaron pendientes.
+- **`estado.md`**: qué clases quedaron analizadas (transcripción, cuadros y ficha) y a cuáles les falta qué.
 
 ## 8. Cerrar
-Contale al usuario, corto: cuántas clases quedaron con transcripción, ficha y cuadros; **lo que la cátedra dijo
+Contale al usuario, corto: cuántas clases quedaron analizadas y a cuántas les falta algún paso; **lo que la cátedra dijo
 sobre las evaluaciones** (es lo primero que quiere saber); las correcciones al material; qué no se pudo procesar o
 no se entendió; y qué queda pendiente. Si hay una guía hecha, decí qué habría que sumarle.
 
@@ -240,11 +281,18 @@ Las grabaciones son de la cátedra y quedan en la máquina del usuario: no las s
 recortes de la diapositiva o del pizarrón, no caras ni nombres de docentes o de compañeros.
 
 ## Economía
-- **Lo mecánico es barato; leer es lo caro.** Transcribir toda la cursada cuesta poco y deja todo buscable. Las
-  fichas se hacen donde rinden.
-- **Para contestar algo puntual no leas una clase entera**: `grep` en `texto/` y leé el tramo.
-- **Las fichas se pueden repartir**: una clase por subagente, con este archivo y `base.md` como instructivo, cada
-  uno dejando su ficha. Lo que devuelven se revisa: sobre todo las citas textuales y lo que dicen de la evaluación.
+- **Lo mecánico es barato; leer es lo caro.** Transcribir y sacar cuadros de toda la cursada cuesta poco. La ficha
+  es la parte cara, y es la que convierte la grabación en contexto: no se saltea, se ordena. Primero las clases de
+  la próxima evaluación y las de repaso.
+- **Para contestar algo puntual no leas una clase entera**: si tiene ficha, la ficha; si no, `grep` en `texto/` y
+  leé el tramo.
+- **Las fichas se reparten**: una clase larga por subagente, o una serie de videos cortos del mismo tema, con
+  `references/ficha.md` como instructivo y cada uno dejando sus fichas. Hacé primero **una de prueba**, revisala
+  contra la transcripción y los cuadros, corregí el instructivo si hace falta y recién ahí largá el resto. Para
+  este trabajo alcanza un modelo intermedio; reservá el principal para revisar.
+- **Lo que devuelven se revisa**: que cada cita tenga un renglón de la transcripción en ese minuto, que los
+  cuadros nombrados existan, que lo que está entre comillas esté tal cual en la transcripción, y sobre todo lo que
+  dicen de la evaluación, que se lee siempre en el tramo original antes de llevarlo a `MATERIA.md`.
 - **El video bajado se borra solo** al terminar; quedan los cuadros, que ocupan poco. Los modelos de Whisper quedan
   en la caché de Hugging Face (el script dice dónde) y se pueden borrar cuando no hagan falta.
 

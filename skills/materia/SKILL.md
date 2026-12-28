@@ -75,8 +75,9 @@ dejar los archivos en la carpeta del usuario preguntá dónde los quiere.
 Para los libros, calculá el `desfase` (página del PDF menos página impresa) mirando dos o tres páginas, y anotalo.
 
 **Si hay clases grabadas**, seguí la skill `clases` (`$P/skills/clases/SKILL.md`) para esa parte: tiene su propio
-freno (qué clases, y si solo transcripción, también ficha, también cuadros). Conviene transcribirlas acá, junto con
-el resto, y dejar las fichas para después de transcribir las evaluaciones: sabiendo qué se toma se lee cada clase
+freno (qué clases y en qué orden: por defecto se analizan todas completas, con transcripción, cuadros y ficha).
+Conviene transcribirlas y sacarles los cuadros acá, junto con el resto, y dejar las fichas para después de
+transcribir las evaluaciones: sabiendo qué se toma se lee cada clase
 buscando lo que importa.
 
 ## 5. Transcribir las evaluaciones

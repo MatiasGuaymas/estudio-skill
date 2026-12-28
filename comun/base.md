@@ -27,7 +27,7 @@ siempre: para escribir guías, resolver prácticas, tomar simulacros y responder
 ├── evaluaciones/<examen>.md      transcripción de cada evaluación anterior
 ├── evaluaciones/banco.tsv        una fila por pregunta de todas las evaluaciones
 ├── clases/indice.md              clases grabadas: cuáles hay y lo que la cátedra dijo de las evaluaciones  (skill clases)
-├── clases/<id>.md                ficha de una clase: lo que agrega a lo escrito, con el minuto
+├── clases/<id>.md                ficha de una clase: lo dicho cruzado con lo visto, tramo por tramo, con el minuto
 ├── clases/<id>/                  lo que se vio en esa clase: cuadros y mosaicos
 ├── progreso.md                   dudas, errores y resultados de práctica del alumno
 ├── estado.md                     qué se hizo, qué quedó a medias, qué sigue           (ver frenos.md)

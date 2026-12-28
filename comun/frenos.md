@@ -10,7 +10,7 @@ interrumpida se pueda retomar sin rehacer nada.
 |---|---|---|---|
 | **F0 · Entorno** | Antes de prometer algo que necesita una herramienta que falta | Salida de `chequeo.sh`: qué falta y qué bloquea | Instalarla, seguir sin eso o cambiar el pedido. Nunca instales sin preguntar |
 | **F1 · Inventario** | Después de explorar, antes de leer contenido | Qué encontraste por tipo y origen, qué no pudiste clasificar, qué falta, cuántas clases grabadas hay, y cuánto hay que descargar si está en la nube | Corregir la clasificación, sumar o sacar carpetas, pasar el enlace de las clases, autorizar la descarga |
-| **F2 · Lectura** | Antes de extraer y transcribir | Tamaño: cuántas fuentes y páginas con texto, cuántas evaluaciones y cuántas son escaneos. Si hay clases grabadas: cuántas horas, cuántas tienen subtítulos y qué habría que bajar | Todo, un recorte (una instancia, los últimos años) o por etapas. Para las clases: cuáles, y si solo transcripción, también ficha, también cuadros |
+| **F2 · Lectura** | Antes de extraer y transcribir | Tamaño: cuántas fuentes y páginas con texto, cuántas evaluaciones y cuántas son escaneos. Si hay clases grabadas: cuántas horas, cuántas tienen subtítulos y qué habría que bajar | Todo, un recorte (una instancia, los últimos años) o por etapas. Para las clases: el análisis completo de todas (transcripción, cuadros y ficha) o por etapas, y por cuáles empezar |
 | **F3 · Plan del documento** | Antes de escribir una guía o una resolución | Temario en orden, partes, páginas estimadas por parte, qué evaluaciones entran, qué queda afuera y qué no se pudo verificar | Aprobar o ajustar el temario, la profundidad y el largo |
 | **F4 · Muestra** | Con el primer capítulo compilado (la primera guía de una materia, o si cambió el estilo) | El PDF de ese capítulo | Si el nivel, el tono y el formato son los que quiere, antes de escribir el resto |
 | **F5 · Revisión** | Después de la primera ronda de revisión | Qué se encontró y se corrigió, qué queda dudoso | Otra ronda, o entregar así |
@@ -68,7 +68,8 @@ El objetivo es el mismo resultado con el menor trabajo posible. No depende de ni
   antes de darlo por bueno. Si el entorno no tiene subagentes, hacelo en serie: el resultado es el mismo.
 - **Archivos en la nube.** Si `explorar.py` avisa que hay archivos sin descargar, leerlos los baja. Avisá el tamaño
   en F1 y leé solo lo que haga falta.
-- **Clases grabadas.** Transcribir es mecánico y barato: se puede hacer con toda la cursada. Leer una clase entera
-  para escribir su ficha es lo caro: se hace con las que rinden (las de la próxima evaluación, las de repaso).
+- **Clases grabadas.** Transcribir y sacar los cuadros es mecánico y barato: se hace con toda la cursada. Leer una
+  clase entera y mirar sus cuadros para escribir la ficha es lo caro: se hacen todas, pero en orden (primero las de
+  la próxima evaluación y las de repaso) y repartidas entre subagentes.
   Antes de leer, `clases.py pistas` dice dónde se habló del examen. Las horas de transcripción con Whisper se miden
   con la primera clase, no se estiman a ojo.
