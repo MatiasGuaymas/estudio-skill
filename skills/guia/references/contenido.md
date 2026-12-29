@@ -1,13 +1,21 @@
 # Cómo escribir el contenido de una guía
 
-La guía tiene dos trabajos que no se reemplazan entre sí: **enseñar** (lectura para entender, pensada para quien
-arranca de cero) y **entrenar** (práctica con lo que esa cátedra tomó). Las dos cosas salen del mismo material.
+La guía tiene dos trabajos que no se reemplazan entre sí: **enseñar** (lectura para entender, o para repasar) y
+**entrenar** (práctica con lo que esa cátedra tomó). Las dos cosas salen del mismo material.
 
-**Es una explicación, no un resumen.** Quien la lee no vio el tema, no tiene al docente al lado y va a aprender de
-lo que diga la página. Un resumen apurado (frases sueltas, definiciones encadenadas, «se aplica la fórmula») le
-sirve a quien ya sabe; acá cada idea se construye: para qué existe, cómo funciona y por qué, un caso concreto
-seguido paso por paso, y recién entonces la definición formal y el método. Ante la duda entre explicar de más o de
-menos, explicá de más.
+**Explicada o resumen: se define antes de escribir** (paso 2 de la skill) y vale para toda la teoría, salvo los
+temas que el usuario pida distinto.
+
+- **Explicada**, para quien arranca de cero: no vio el tema, no tiene al docente al lado y va a aprender de lo que
+  diga la página. Cada idea se construye: para qué existe, cómo funciona y por qué, un caso concreto seguido paso
+  por paso, y recién entonces la definición formal y el método. Ante la duda entre explicar de más o de menos,
+  explicá de más.
+- **Resumen**, para quien ya estudió y quiere repasar: va lo que hay que saber y se saca el camino para llegar.
+  Ante la duda entre dejar o sacar una explicación, sacala; lo que no se saca nunca es algo que se toma.
+
+El error es el mismo en las dos direcciones: darle a uno lo que necesita el otro. Frases sueltas, definiciones
+encadenadas y «se aplica la fórmula» no le enseñan nada a quien arranca de cero; veinte páginas de desarrollo le
+hacen perder el tiempo a quien ya sabe. Qué cambia en cada parte: «Explicada o resumen», en la sección 4.
 
 **Directo al contenido.** La guía no habla de sí misma: nada de párrafos que cuentan qué trae una sección, cómo
 usarla, cómo está hecha o qué viene después («en este capítulo veremos…», «resolvé primero y mirá la solución
@@ -36,8 +44,10 @@ No hay un largo fijo. Proponé un reparto en el freno F3 con este criterio y dej
 
 - Más páginas a lo que **más se toma** y a lo que **más cuesta** (conceptos abstractos, mecanismos con varios pasos,
   pares que se confunden, lo que el alumno tiene flojo).
-- La teoría se explica completa y con todos los pasos: si el usuario parte de cero, recortar explicación no ahorra
-  nada. El largo sale de lo que hace falta para que se entienda, no de un tope.
+- En una guía explicada, la teoría va completa y con todos los pasos: si el usuario parte de cero, recortar
+  explicación no ahorra nada. El largo sale de lo que hace falta para que se entienda, no de un tope.
+- En un resumen, el largo de cada tema sale de cuánto se toma: de una a tres páginas los que se toman siempre, unas
+  líneas los que nunca se tomaron. No se saca ningún tema del temario.
 - Si hay tope de páginas y no entra todo: primero se compacta el formato (tablas, dos columnas, letra más chica en
   enunciados), después se abrevian los temas menos tomados, y **nunca** se sacan evaluaciones resueltas, ejemplos de
   la cátedra ni diagramas de los temas difíciles. Si ni así entra, decilo y que el usuario elija.
@@ -54,7 +64,8 @@ Corta y concreta, con evidencia:
   en un desarrollo, cuándo arriesgar si resta, cómo abrir un oral. Solo las tácticas que el formato justifica.
 
 ## 4. Teoría, tema por tema
-Orden: el de la materia cuando un tema necesita al anterior; si no, del más tomado al menos tomado. Cada tema:
+Orden: el de la materia cuando un tema necesita al anterior; si no, del más tomado al menos tomado. Cada tema, en
+una guía explicada (en un resumen quedan los mismos elementos, achicados como dice «Explicada o resumen»):
 
 1. **De cero**: qué problema resuelve o para qué existe, en dos o tres oraciones, antes de cualquier definición. Si
    usa algo de otra materia o de un tema anterior, recordalo en una línea.
@@ -75,8 +86,25 @@ Orden: el de la materia cuando un tema necesita al anterior; si no, del más tom
 Si dos fuentes de verdad no coinciden, caja `nota` «Diferencia entre fuentes»: qué dice cada una, con cita, y qué
 conviene responder.
 
+### Explicada o resumen
+| Parte | Explicada | Resumen |
+|---|---|---|
+| Arranque de cada tema | Qué problema resuelve, antes de cualquier definición | La definición, directo |
+| Definiciones | Caja `defi`, casi textual y citada | Igual |
+| Explicación | Prosa, con los porqués y todos los pasos | Lo justo para unir las definiciones: una o dos oraciones, una tabla |
+| Ejemplos de la cátedra | Todos, enteros | El que se toma o el que mejor muestra el tema, entero; los demás no van |
+| Método | Pasos numerados con su porqué y un ejercicio resuelto de punta a punta | Pasos numerados y un ejercicio tipo resuelto, compacto, con sus cuentas |
+| Diagramas | Donde el tema cuesta, a veces dos | El que resume el tema |
+| `trampa`, cómo se toma, `autoeval` | Sí | Sí: es lo que más rinde al repasar |
+| Evaluaciones anteriores | Todas, con solución | Todas, con solución |
+| Soluciones | Paso a paso, con el porqué de cada decisión | Los pasos y las cuentas; el porqué, donde está la trampa |
+
+Lo demás vale igual para las dos: lo de la cátedra manda, nada sin fuente, el vocabulario de la cátedra, directo al
+contenido y las reglas de maqueta. Un tema flojo en `progreso.md`, o que el usuario pida, va explicado aunque el
+resto sea resumen.
+
 ### Explicar de verdad
-Probá cada explicación contra un lector que nunca vio el tema:
+Vale para una guía explicada. Probá cada explicación contra un lector que nunca vio el tema:
 
 - **Antes del cómo, el para qué**: qué problema había y qué pasaría sin esto. Una comparación con algo conocido
   ayuda a entrar; después se la deja y se usan los términos de la cátedra.
@@ -93,6 +121,23 @@ Probá cada explicación contra un lector que nunca vio el tema:
 
 No se alarga con relleno: no repitas lo mismo con otras palabras ni agregues introducciones. Se alarga con pasos,
 casos y porqués.
+
+### Resumir de verdad
+Vale para un resumen, que no es la versión explicada hecha con menos ganas. Probalo contra alguien que ya estudió y
+abre la guía la semana del examen:
+
+- **Entra todo lo que se toma**: se saca desarrollo, no contenido. Si una pregunta del banco no se puede contestar
+  con lo que quedó, falta algo.
+- **Preciso**: las definiciones y las condiciones, con las palabras de la cátedra y completas. Una definición que
+  perdió una condición al acortarla no es un resumen, es un error.
+- **Formas que se leen rápido**: tablas de comparación, pasos numerados, un diagrama por tema, listas cortas. Prosa,
+  solo la que hace falta para unir.
+- **Cada método, con sus cuentas**: el ejercicio tipo resuelto una vez, compacto y sin saltear cuentas. Quien repasa
+  necesita volver a ver el procedimiento, no que se lo justifiquen de nuevo.
+- **Primero lo que se olvida y lo que se confunde**: fórmulas, valores, excepciones, pares parecidos, y lo que los
+  correctores descontaron.
+- **Sin telegrama**: oraciones completas y términos escritos enteros. Un resumen que hay que descifrar no ahorra
+  tiempo.
 
 ### Lo que se dijo en clase
 Si el tema tiene clases con ficha, la guía lleva lo que la clase agrega a lo escrito, en el lugar que le toca y con
@@ -207,7 +252,7 @@ Con `\begin{solucion}{examen}{n}{origen}`. El origen es obligatorio y dice quié
 - **`sinverificar`**: solo si de verdad no hay con qué verificar; explicá por qué. Va a la lista de discutibles.
 
 Las soluciones también enseñan: quien se equivocó tiene que poder ver **dónde** y **por qué**, no solo el
-resultado. Cómo se escribe cada una depende del tipo de pregunta (`formatos.md`): en un ejercicio, el desarrollo paso a
+resultado. En un resumen el desarrollo es más compacto, pero nunca queda en el resultado solo. Cómo se escribe cada una depende del tipo de pregunta (`formatos.md`): en un ejercicio, el desarrollo paso a
 paso, con las cuentas y el porqué de cada decisión, y el resultado con `\resp`; en un desarrollo, la respuesta como se escribiría más «qué no puede faltar»; en
 opción múltiple, la correcta y por qué falla cada una de las otras; en una demostración, cada paso justificado; en
 un oral, el guion y las repreguntas.

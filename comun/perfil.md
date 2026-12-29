@@ -22,6 +22,8 @@ Preguntá solo lo que no se pueda deducir de la carpeta o de lo que ya dijo. Opc
    (Muchas veces sale de los nombres de las carpetas: ofrecé lo que deducís para que lo confirme.)
 2. **De dónde parte normalmente**: «desde cero, necesito que me expliquen todo» · «fui a clase, necesito ordenar y
    practicar» · «ya estudié, necesito repasar y practicar». Puede cambiar por materia: esto es el valor por defecto.
+   De acá sale cómo se escriben las guías: **explicadas** paso a paso en los dos primeros casos, como **resumen**
+   en el tercero.
 3. **Cómo quiere los PDF**: para leer en pantalla (una cara, enlaces, color en los títulos) o para imprimir (blanco
    y negro, doble faz, anillado). Y qué largo prefiere: completo sin tope, o compacto.
 4. **Cómo quiere practicar**: soluciones al final para resolver primero y corregirse después (recomendado), o cada
@@ -46,6 +48,7 @@ Punto de partida habitual, tiempo disponible, qué le cuesta, qué le funciona.
 
 ## Cómo quiere las cosas
 - PDF: pantalla | papel · largo: completo | compacto
+- Guías: explicadas | resumen (por defecto; puede cambiar por materia)
 - Soluciones: al final | debajo de cada enunciado
 - Acompañamiento: pistas | corrección | resolución explicada
 - Frenos: en cada etapa | de corrido

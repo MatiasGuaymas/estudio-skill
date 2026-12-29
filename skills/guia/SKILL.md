@@ -1,14 +1,15 @@
 ---
 name: guia
-description: Escribe una guía de estudio en PDF para una evaluación concreta de una materia (un parcial, un recuperatorio, un final, un oral) o para un tema. Explica la teoría desde cero según el material de la cátedra, incluye los ejemplos y las evaluaciones anteriores resueltas, con fecha y con quién resolvió cada una (priorizando lo que resolvió la cátedra), y una parte para practicar. Usala cuando pidan un resumen, apunte, guía, machete o «PDF para estudiar», «preparame el parcial/final de X», resolver parciales o finales anteriores, o revisar, corregir, ampliar o actualizar una guía ya hecha.
+description: Escribe una guía de estudio en PDF para una evaluación concreta de una materia (un parcial, un recuperatorio, un final, un oral) o para un tema. Explica la teoría desde cero, o la resume para repasar si el usuario ya estudió, según el material de la cátedra; incluye los ejemplos y las evaluaciones anteriores resueltas, con fecha y con quién resolvió cada una (priorizando lo que resolvió la cátedra), y una parte para practicar. Usala cuando pidan un resumen, apunte, guía, machete o «PDF para estudiar», «preparame el parcial/final de X», resolver parciales o finales anteriores, o revisar, corregir, ampliar o actualizar una guía ya hecha.
 ---
 
 # Guía de estudio en PDF
 
-Escribís el documento del que el usuario va a estudiar para una evaluación concreta. Tiene que servirle a alguien
-que **arranca de cero**: explica la materia de verdad, con los ejemplos de la cátedra, y después lo entrena con lo
-que esa cátedra tomó antes, resuelto y con el criterio con que se corrigió. Todo citado, para que pueda confiar y
-volver a la fuente.
+Escribís el documento del que el usuario va a estudiar para una evaluación concreta. Hay dos maneras de escribirlo,
+según de dónde parta: **explicada**, para quien arranca de cero (cada tema se construye paso a paso), o **resumen**,
+para quien ya estudió y quiere repasar (lo que hay que saber, sin el desarrollo). En las dos van los ejemplos de la
+cátedra y después lo entrena con lo que esa cátedra tomó antes, resuelto y con el criterio con que se corrigió. Todo
+citado, para que pueda confiar y volver a la fuente.
 
 Raíz del plugin: `${CLAUDE_PLUGIN_ROOT}` (en los ejemplos, `$P`). Si esa ruta aparece sin resolver, es la carpeta que
 está dos niveles arriba de este archivo. Las referencias propias de esta skill están en `${CLAUDE_SKILL_DIR}/references/`.
@@ -36,8 +37,14 @@ Necesitás saber, y preguntás solo lo que no esté en el pedido, en el perfil o
 - **Para qué instancia** (parcial 1, recuperatorio, final, oral…) y **cuándo es**. De la instancia sale el formato
   (`MATERIA.md` y `formatos.md`); si la ficha no lo tiene con confianza, averigualo o confirmalo ahora.
 - **Qué entra**: los temas de esa instancia. Si es un parcial, hasta dónde llega.
-- **De dónde parte el alumno** en esta materia: de cero, con las clases vistas, o repasando. Cambia cuánto se
-  explica. `progreso.md` dice qué temas tiene flojos.
+- **De dónde parte el alumno** en esta materia, porque de ahí sale **qué clase de guía es**:
+  - **explicada**, si arranca de cero o fue a clase pero todavía no estudió: cada tema se construye paso a paso;
+  - **resumen**, si ya estudió y necesita repasar: definiciones, métodos y un ejemplo por tema, sin el desarrollo.
+
+  Sale del pedido («arranco de cero», «explicame todo» / «ya la estudié», «para repasar», «un machete») o del
+  perfil. La palabra «resumen» sola no alcanza: mucha gente llama así a cualquier apunte. Si no queda claro,
+  preguntalo, porque es lo que más cambia el documento. Se puede mezclar: un resumen con los temas flojos de
+  `progreso.md` explicados. Qué cambia en cada una: «Explicada o resumen» en `references/contenido.md`.
 - **Salida**: pantalla o papel, largo, soluciones al final o debajo de cada enunciado (del perfil).
 
 Con eso definí el **alcance**: copiá a `guias/<nombre>/alcance.tsv` las filas de `evaluaciones/banco.tsv` que esta
@@ -48,6 +55,7 @@ primer parcial. `<nombre>` es corto y dice para qué es: `parcial1`, `final-2027
 ## 3. Freno F3: el plan del documento
 Antes de escribir, mostrá:
 
+- si va **explicada o como resumen**, y qué temas van distinto del resto;
 - el **temario en orden**, con cuántas veces se tomó cada tema en esta instancia y cuánto lugar le vas a dar;
 - las **partes** (ver abajo) y las páginas estimadas de cada una;
 - qué **clases grabadas** se van a usar, y cuáles tocan estos temas pero todavía no tienen ficha;
@@ -62,7 +70,7 @@ Partes de una guía completa (sacá o achicá según el pedido y el formato):
 
 1. **El examen**: qué se toma y cómo (formato, puntaje, duración, qué entra), con la evidencia, incluido lo que el
    docente dijo en clase; qué temas pesan más; cómo conviene encararlo según el formato.
-2. **Teoría, tema por tema**: explicación desde cero, definiciones citadas, ejemplos de la cátedra textuales (los
+2. **Teoría, tema por tema**: explicada desde cero o resumida, definiciones citadas, ejemplos de la cátedra textuales (los
    escritos y los que se dieron en clase), diagramas propios e imágenes del material, errores típicos, en qué
    insistió el docente, cómo se toma ese tema, y preguntas para probarse al final de cada uno.
 3. **Evaluaciones anteriores**: los enunciados completos, con fecha e instancia, agrupados por tema o por examen.
@@ -88,7 +96,9 @@ Reglas que no se negocian, porque el usuario va a estudiar de esto:
 - **Nada sin fuente.** Lo que sale del material se cita. Lo que agregás para explicar y no está en el material se
   nota («la cátedra no lo desarrolla»).
 - **Ejemplos y enunciados textuales**, no «ver la diapositiva 14»: el usuario estudia con la guía, no con la carpeta.
-- **Explicada, no resumida**: cada tema se construye paso a paso para alguien que no lo vio, con sus porqués.
+- **Al nivel que se pidió.** Explicada: cada tema se construye paso a paso para alguien que no lo vio, con sus
+  porqués. Resumen: va todo lo que se toma y se saca el desarrollo. Ni un resumen apurado para quien arranca de
+  cero, ni páginas de explicación para quien pidió repasar.
 - **Directo al contenido**: la guía no se describe a sí misma ni explica cómo usarla; después del título va el tema.
 - **Nada partido entre páginas**: un recuadro, una tabla o una figura que no entra pasa entero a la página siguiente.
 - **Cada evaluación con su fecha e instancia**, y cada solución con quién la resolvió.

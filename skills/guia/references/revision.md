@@ -50,8 +50,10 @@ del minuto citado.
    - ¿la página citada respalda lo que se afirma? (dato, definición, ejemplo, resultado);
    - afirmaciones centrales **sin cita** (cajas `defi`, `clave`, `trampa`, métodos, tablas de decisión): buscalas en
      `<base>/texto/` con `grep` y agregá la cita, o marcá que ninguna fuente las respalda;
-   - **se entiende desde cero**: leé cada tema como alguien que no lo vio. Un término sin explicar, un paso
-     salteado, una regla sin su porqué o una fórmula antes de un caso concreto se completan;
+   - **está al nivel que se pidió**. Guía explicada: leé cada tema como alguien que no lo vio; un término sin
+     explicar, un paso salteado, una regla sin su porqué o una fórmula antes de un caso concreto se completan.
+     Resumen: que no falte nada de lo que se toma (cada pregunta del banco se contesta con lo que quedó), que
+     ninguna definición haya perdido una condición al acortarla y que no queden párrafos de desarrollo de más;
    - cada solución contra las fuentes: si coincide con la resolución de la cátedra o con la corrección docente
      cuando existen; si la teoría la respalda; si la misma pregunta tiene respuestas distintas en dos lugares; si
      la justificación de verdad justifica; si los cálculos dan (rehacelos);

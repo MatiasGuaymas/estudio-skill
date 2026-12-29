@@ -38,9 +38,11 @@ reconoce por el marco y la etiqueta, así que impresa en blanco y negro se lee i
 
 ### La guía en PDF
 
-- **Explica desde cero**, tema por tema y paso a paso, con los porqués: es una explicación, no un resumen. Con las
-  definiciones y los ejemplos de la cátedra reproducidos enteros, diagramas propios e imágenes recortadas del
-  material (una diapositiva, un pizarrón, una captura).
+- **Explicada o resumen, según de dónde partís.** Si arrancás de cero, explica tema por tema y paso a paso, con los
+  porqués. Si ya estudiaste, arma un resumen para repasar: definiciones, métodos y un ejemplo por tema, sin el
+  desarrollo. Se puede mezclar: resumen de todo y explicado lo que tenés flojo.
+- Con las **definiciones y los ejemplos de la cátedra** reproducidos enteros, diagramas propios e imágenes recortadas
+  del material (una diapositiva, un pizarrón, una captura).
 - **Todas las evaluaciones anteriores resueltas**, cada una con su fecha y con **quién la resolvió**: la cátedra, la
   corrección de un docente, o una resolución propia verificada contra las fuentes. Lo que resolvió la cátedra manda.
 - **Para practicar**: los enunciados van primero y las soluciones aparte, con la página de cada una. Y preguntas
