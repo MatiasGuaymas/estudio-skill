@@ -50,6 +50,8 @@ del minuto citado.
    - ¿la página citada respalda lo que se afirma? (dato, definición, ejemplo, resultado);
    - afirmaciones centrales **sin cita** (cajas `defi`, `clave`, `trampa`, métodos, tablas de decisión): buscalas en
      `<base>/texto/` con `grep` y agregá la cita, o marcá que ninguna fuente las respalda;
+   - **se entiende desde cero**: leé cada tema como alguien que no lo vio. Un término sin explicar, un paso
+     salteado, una regla sin su porqué o una fórmula antes de un caso concreto se completan;
    - cada solución contra las fuentes: si coincide con la resolución de la cátedra o con la corrección docente
      cuando existen; si la teoría la respalda; si la misma pregunta tiene respuestas distintas en dos lugares; si
      la justificación de verdad justifica; si los cálculos dan (rehacelos);
@@ -76,10 +78,16 @@ respuestas: proponen.
    faltantes.
 2. `bash "$P/scripts/desbordes.sh" <guia>/guia.tex <guia>/cap*.tex`: corregí los desbordes que lista.
 3. `bash "$P/scripts/revisar_pdf.sh" <guia>/guia.pdf <guia>/auditoria/paginas`: primero las páginas casi vacías;
-   después mirá los mosaicos. No entregues con diagramas superpuestos o fuera del margen, títulos solos al pie de
-   una página, páginas casi vacías o tablas cortadas.
+   después mirá los mosaicos. No entregues con diagramas superpuestos o fuera del margen (en papel, de cualquiera
+   de los dos lados), recuadros o tablas partidos entre dos páginas, piezas más altas que la página, títulos solos
+   al pie de una página ni páginas casi vacías o con un hueco grande al pie.
 4. Los diagramas de los temas difíciles, en grande.
 5. En la versión de pantalla, probá que los enlaces enunciado ↔ solución lleven a la página correcta.
+6. **Texto que habla de la guía**: buscá en los `.tex` y sacá lo que encuentres.
+   ```bash
+   grep -nEi 'en est[ae] (capítulo|sección|parte|guía|muestra)|est[ae] (capítulo|sección|parte) |a continuación|veremos|como (se )?vi(o|mos)|resolvé primero|cada (enunciado|solución) dice|son textuales|no hay resolución de la cátedra' <guia>/cap*.tex
+   ```
+   La lista no es completa: al leer, cualquier oración que describa el documento en vez de enseñar el tema se va.
 
 ## Rondas y cuándo parar
 - **Primera ronda**: completa, sobre toda la guía.

@@ -3,6 +3,18 @@
 La guía tiene dos trabajos que no se reemplazan entre sí: **enseñar** (lectura para entender, pensada para quien
 arranca de cero) y **entrenar** (práctica con lo que esa cátedra tomó). Las dos cosas salen del mismo material.
 
+**Es una explicación, no un resumen.** Quien la lee no vio el tema, no tiene al docente al lado y va a aprender de
+lo que diga la página. Un resumen apurado (frases sueltas, definiciones encadenadas, «se aplica la fórmula») le
+sirve a quien ya sabe; acá cada idea se construye: para qué existe, cómo funciona y por qué, un caso concreto
+seguido paso por paso, y recién entonces la definición formal y el método. Ante la duda entre explicar de más o de
+menos, explicá de más.
+
+**Directo al contenido.** La guía no habla de sí misma: nada de párrafos que cuentan qué trae una sección, cómo
+usarla, cómo está hecha o qué viene después («en este capítulo veremos…», «resolvé primero y mirá la solución
+después», «los enunciados son textuales», «cada solución dice quién la resolvió», «como se vio antes»). El título,
+el rótulo del recuadro y la etiqueta de origen ya lo dicen. Después de un título viene el contenido: la parte de
+evaluaciones empieza con el primer examen, la de soluciones con la primera solución.
+
 ## 1. Antes de escribir: mirar las evaluaciones
 Las evaluaciones anteriores deciden cuánto lugar lleva cada tema y cómo se explica. Trabajá sobre `banco.tsv` y las
 transcripciones de `evaluaciones/`, no sobre los originales.
@@ -24,7 +36,8 @@ No hay un largo fijo. Proponé un reparto en el freno F3 con este criterio y dej
 
 - Más páginas a lo que **más se toma** y a lo que **más cuesta** (conceptos abstractos, mecanismos con varios pasos,
   pares que se confunden, lo que el alumno tiene flojo).
-- La teoría se explica completa: si el usuario parte de cero, recortar explicación no ahorra nada.
+- La teoría se explica completa y con todos los pasos: si el usuario parte de cero, recortar explicación no ahorra
+  nada. El largo sale de lo que hace falta para que se entienda, no de un tope.
 - Si hay tope de páginas y no entra todo: primero se compacta el formato (tablas, dos columnas, letra más chica en
   enunciados), después se abrevian los temas menos tomados, y **nunca** se sacan evaluaciones resueltas, ejemplos de
   la cátedra ni diagramas de los temas difíciles. Si ni así entra, decilo y que el usuario elija.
@@ -47,9 +60,12 @@ Orden: el de la materia cuando un tema necesita al anterior; si no, del más tom
    usa algo de otra materia o de un tema anterior, recordalo en una línea.
 2. **Definiciones** en caja `defi`, casi textuales de la fuente principal de la cátedra, con cita. El vocabulario y
    la notación son los de la cátedra, aunque el libro use otros.
-3. **Explicación**: cómo funciona, por qué, cómo se relaciona con lo demás. Prosa clara, no listas de frases sueltas.
-4. **Ejemplos de la cátedra, textuales** (ver abajo), y un ejemplo propio si ayuda, marcado como propio.
-5. **Método paso a paso** cuando el tema se toma como ejercicio: los pasos numerados, y un ejercicio resuelto.
+3. **Explicación**: cómo funciona, por qué, cómo se relaciona con lo demás. Prosa clara, no listas de frases
+   sueltas. Ver «Explicar de verdad», abajo.
+4. **Ejemplos de la cátedra, textuales** (ver abajo), y un ejemplo propio si ayuda, marcado como propio en el
+   rótulo («Ejemplo propio»), sin una frase que lo explique.
+5. **Método paso a paso** cuando el tema se toma como ejercicio: los pasos numerados, cada uno con su porqué, y un
+   ejercicio resuelto de punta a punta, sin saltear cuentas.
 6. **Diagramas** (ver abajo).
 7. **Caja `trampa`** con los errores típicos y las confusiones, citando la evaluación donde aparecieron o la clase
    donde el docente los marcó.
@@ -58,6 +74,25 @@ Orden: el de la materia cuando un tema necesita al anterior; si no, del más tom
 
 Si dos fuentes de verdad no coinciden, caja `nota` «Diferencia entre fuentes»: qué dice cada una, con cita, y qué
 conviene responder.
+
+### Explicar de verdad
+Probá cada explicación contra un lector que nunca vio el tema:
+
+- **Antes del cómo, el para qué**: qué problema había y qué pasaría sin esto. Una comparación con algo conocido
+  ayuda a entrar; después se la deja y se usan los términos de la cátedra.
+- **De a una idea por vez**, en el orden en que se necesitan. Cada término nuevo se explica la primera vez que
+  aparece; nada se da por sabido porque «es de otra materia» sin recordarlo en una línea.
+- **Un caso concreto antes de la regla general**: con números, nombres y un dibujo. Primero se ve funcionar; la
+  fórmula o la definición llega después y ya se entiende de dónde sale.
+- **Los porqués, escritos**: por qué se resta 2, por qué se empieza por la red más grande, por qué ese campo y no
+  otro. Un paso sin porqué se memoriza y se olvida.
+- **Ningún salto**: en un desarrollo van todas las cuentas intermedias. «Se obtiene» sin mostrar cómo es un salto.
+- **La duda que va a aparecer**, contestada ahí: «¿y si…?», «¿por qué no…?». Las de los alumnos en las clases
+  grabadas son la mejor lista.
+- **Después de explicar, comprobar**: un ejemplo más, distinto, o una pregunta corta, antes de pasar a lo siguiente.
+
+No se alarga con relleno: no repitas lo mismo con otras palabras ni agregues introducciones. Se alarga con pasos,
+casos y porqués.
 
 ### Lo que se dijo en clase
 Si el tema tiene clases con ficha, la guía lleva lo que la clase agrega a lo escrito, en el lugar que le toca y con
@@ -89,8 +124,12 @@ Los números, los símbolos y el código literal quedan como son.
 ### Cajas: cada una para lo suyo
 El recuadro le dice al lector qué clase de cosa está leyendo, así que no se usan de adorno ni se anidan.
 `defi` para definiciones, `clave` para la idea que resume un tema (una por tema, a lo sumo dos), `trampa` para
-errores y confusiones, `ejemplo` para ejemplos, `nota` para aclaraciones y `autoeval` para las preguntas del final.
-La explicación corriente va fuera de las cajas.
+errores y confusiones, `ejemplo` para ejemplos, `nota` para diferencias entre fuentes y erratas, y `autoeval` para
+las preguntas del final. La explicación corriente va fuera de las cajas.
+
+**Cortas**: un recuadro no se parte entre páginas (si no entra, pasa entero a la siguiente), así que ocupa un tercio
+de página como mucho. De un ejemplo resuelto largo, en la caja va el enunciado con sus datos y el desarrollo sigue
+debajo como texto, en pasos («Cortes de página» en `latex.md`).
 
 ### Ejemplos de la teoría: textuales, nunca solo citados
 El usuario estudia con la guía: no va a abrir la diapositiva para ver «el ejemplo de la teoría». Cada vez que la
@@ -120,6 +159,8 @@ parejo: cada concepto difícil merece al menos uno propio, y a veces dos (la est
   relleno gris, no con color.
 - Texto legible (nada más chico que `\scriptsize`) y etiquetas cortas.
 - Debajo, una línea que diga **qué mirar** y la cita de la fuente del diagrama.
+- Entra entero en el ancho del texto, centrado: en papel el margen ancho alterna de lado y lo que se sale queda en
+  el anillado.
 - Con los nombres y los ejemplos de la cátedra, no con ejemplos genéricos inventados.
 - Si una consigna de examen pide un diagrama, la solución lo dibuja.
 
@@ -148,22 +189,26 @@ Si el dibujo es simple, redibujalo: se lee mejor y se imprime mejor. Cada imagen
 - **Orden**: por tema si el usuario estudia por temas (lo habitual); por examen completo si quiere usarlos como
   simulacros. Preguntalo en F3 si no está claro. Con cualquiera de los dos, que se pueda ubicar por el otro (un
   índice de evaluaciones por fecha, o el tema en cada encabezado).
+- **Sin presentación**: debajo del título va directamente la primera evaluación. Lo que la hoja trae antes de las
+  consignas (indicaciones generales, el dibujo que comparten varios ejercicios) sí va, porque es parte del examen.
 
 ### Soluciones
 Con `\begin{solucion}{examen}{n}{origen}`. El origen es obligatorio y dice quién resolvió (etiquetas en `base.md`):
 
 - **`catedra`**: la resolución oficial, completa y fiel. Podés agregar después una explicación tuya para quien no
-  la entiende, separada y marcada como aclaración. Si la resolvió el docente en una clase grabada, también es
+  la entiende, separada de la oficial. Si la resolvió el docente en una clase grabada, también es
   `catedra`: va con la cita al minuto, y si alguna parte del pizarrón no se pudo leer, se dice cuál.
 - **`docente`**: lo que muestra el examen corregido: la respuesta que se dio por buena y **qué se corrigió** (qué
   descontó, qué faltó). Si la respuesta del alumno estaba mal, la solución correcta se arma con las fuentes y se
   dice que la corrección marca el error.
 - **`propia`**: no hay resolución de la cátedra. La resolvés vos, verificando contra fuentes de nivel 1 a 3, que se
-  citan. Si ayudó la resolución de un compañero, decilo (`companero`) y verificala igual.
+  citan. Si ayudó la resolución de un compañero, decilo (`companero`) y verificala igual. La etiqueta ya dice que es
+  propia: no hace falta una frase que avise que la cátedra no la resolvió.
 - **`sinverificar`**: solo si de verdad no hay con qué verificar; explicá por qué. Va a la lista de discutibles.
 
-Cómo se escribe cada solución depende del tipo de pregunta (`formatos.md`): en un ejercicio, el desarrollo paso a
-paso y el resultado con `\resp`; en un desarrollo, la respuesta como se escribiría más «qué no puede faltar»; en
+Las soluciones también enseñan: quien se equivocó tiene que poder ver **dónde** y **por qué**, no solo el
+resultado. Cómo se escribe cada una depende del tipo de pregunta (`formatos.md`): en un ejercicio, el desarrollo paso a
+paso, con las cuentas y el porqué de cada decisión, y el resultado con `\resp`; en un desarrollo, la respuesta como se escribiría más «qué no puede faltar»; en
 opción múltiple, la correcta y por qué falla cada una de las otras; en una demostración, cada paso justificado; en
 un oral, el guion y las repreguntas.
 
@@ -171,8 +216,8 @@ Cuando una respuesta depende de una interpretación, o dos fuentes chocan, marca
 recomendá qué contestar.
 
 ### Dónde van las soluciones
-Por defecto en una parte aparte («Soluciones»), en el mismo orden que los enunciados: el enunciado indica solo en
-qué página está su solución, y al revés. Así se puede resolver sin ver la respuesta. Si el usuario prefiere leer de
+Por defecto en una parte aparte («Soluciones»), en el mismo orden que los enunciados: el encabezado del enunciado
+indica solo en qué página está su solución, y al revés (lo arma el preámbulo; no se explica con un párrafo). Así se puede resolver sin ver la respuesta. Si el usuario prefiere leer de
 corrido, cada solución va justo debajo de su enunciado. Los ejemplos resueltos dentro de la teoría son otra cosa:
 están para leer y van siempre con su resolución al lado.
 

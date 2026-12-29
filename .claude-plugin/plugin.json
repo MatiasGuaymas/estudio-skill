@@ -1,7 +1,7 @@
 {
   "name": "estudio",
   "description": "Compañero de estudio para cualquier materia: arma el contexto de la materia desde el material de la cátedra y sus clases grabadas (transcribe y analiza videos y listas enteras), escribe guías en PDF para parciales, finales y orales (teoría desde cero y evaluaciones anteriores resueltas, con fecha y con quién resolvió cada una), acompaña en las prácticas, toma simulacros, responde dudas con cita y planifica el estudio.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "Matías Guaymas",
     "url": "https://github.com/MatiasGuaymas"

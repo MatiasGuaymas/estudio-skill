@@ -38,7 +38,11 @@ las definiciones y nada de contenido.
 
 ## Salida: papel o pantalla
 - **Papel** (por defecto): doble faz, margen ancho del lado del anillado. La portada queda en la página 1
-  (derecha) y el índice en su dorso; va sin el bloque negro, para no gastar tóner.
+  (derecha) y el índice en su dorso; va sin el bloque negro, para no gastar tóner. El margen ancho **cambia de lado
+  en cada página** (a la izquierda en las impares, a la derecha en las pares), así que nada puede salirse del bloque
+  de texto hacia ninguno de los dos lados: una tabla o un diagrama que invade un margen queda, en una de cada dos
+  hojas, metido en el anillado. Los gráficos van centrados en el bloque y la compilación tiene que terminar sin
+  desbordes.
 - **Pantalla** (`\SalidaPantalla`): una cara, márgenes parejos, portada con el bloque lleno. Las referencias
   cruzadas (enunciado ↔ solución, índice) son enlaces.
 - `\Acento` (opcional, solo pantalla): un color en hexadecimal para las piezas llenas (etiquetas, celda del número de capítulo, portada). Sin
@@ -48,6 +52,23 @@ las definiciones y nada de contenido.
 en blanco y negro se lee igual. Los diagramas también se diseñan en grises. Lo único que puede traer color son las
 imágenes del material.
 
+## Cortes de página
+**Nada se parte entre dos páginas.** Un recuadro, un bloque de código, una tabla o una figura con su pie que no
+entra en lo que queda de la página pasa **entero** a la siguiente; el preámbulo ya lo hace solo. Lo que te toca a
+vos es que cada pieza pueda cumplirlo:
+
+- **Recuadros cortos**: un tercio de página como mucho, media si no hay otra. Nunca más de una página: no tiene a
+  dónde ir y `compilar.sh` lo marca como «pieza más alta que la página».
+- **Un ejemplo resuelto largo no va entero adentro de un recuadro.** En la caja `ejemplo` queda el enunciado con
+  sus datos (y su figura, si es chica); el desarrollo sigue debajo como texto corriente, en pasos numerados, y el
+  resultado se cierra con `\resp`. Así el texto se reparte entre las páginas sin dejar un recuadro abierto.
+- **Tablas**: una tabla que entra en una página no se parte. Solo una que de verdad no entra en una página va con
+  `longtable` y encabezado repetido; antes de eso, probá dividirla en dos tablas por un criterio natural.
+- **Código**: un listado de más de media página se divide en dos bloques `codigo`, por donde tenga sentido.
+- **Figura y pie**, **título y primer párrafo**, **encabezado de una solución y su primer renglón**: van juntos.
+- Si mover una pieza deja media página en blanco, reordená el texto de alrededor (subí un párrafo que venía
+  después, achicá la pieza) antes que partirla.
+
 Tipografía: IBM Plex Sans para el texto y IBM Plex Mono para el código y las etiquetas. En las fórmulas, las letras
 y los números salen de la misma tipografía del texto y los símbolos son los de siempre (`amsmath`, `amssymb`).
 
@@ -56,7 +77,8 @@ y los números salen de la misma tipografía del texto y los símbolos son los d
 bash "$P/scripts/compilar.sh" guias/<nombre>/guia.tex
 ```
 Usa el motor que haya (XeLaTeX, Tectonic o LuaLaTeX), repite las pasadas que hagan falta para el índice y las
-referencias, y resume: errores, referencias sin resolver, caracteres que la tipografía no tiene, desbordes y páginas.
+referencias, y resume: errores, referencias sin resolver, caracteres que la tipografía no tiene, desbordes, piezas
+más altas que la página y páginas.
 Con Tectonic la primera compilación tarda varios minutos porque descarga los paquetes; las siguientes, segundos.
 
 Para saber de qué capítulo viene cada desborde:
@@ -72,7 +94,7 @@ bash "$P/scripts/desbordes.sh" guias/<nombre>/guia.tex guias/<nombre>/cap*.tex
 | Citar una pregunta de evaluación | `\ev{parcial1-2024-05-14}{3}`; toda la evaluación: `\ev{parcial1-2024-05-14}{}` |
 | Enunciado de una evaluación | `\begin{enunciado}{examen}{n}[tema] … \end{enunciado}` |
 | Solución | `\begin{solucion}{examen}{n}{origen} … \end{solucion}` con origen `catedra`, `docente`, `propia`, `companero` o `sinverificar` |
-| Resultado o respuesta destacada (ocupa su propio renglón) | `\resp{…}` |
+| Resultado o respuesta destacada (ocupa su propio renglón) | `\resp{…}`; si no entra en un renglón, sale sola en un recuadro que corta renglón |
 | Bloque de código o texto literal | `\begin{codigo} … \end{codigo}` (funciona dentro de cajas, enunciados y soluciones) |
 | Demostración | `\begin{proof} … \end{proof}` |
 | Respuesta discutible | `\dudosa` |
@@ -108,7 +130,8 @@ compila igual con TeX Gyre Heros y Cursor: cambia la letra, no el diseño. Avisa
 | línea de `\texttt` que se sale del margen | el código no se corta | partir en dos `\texttt{}` con `\\`, o bloque aparte |
 | fórmula larga que se sale | `$…$` en el texto | pasarla a `\[ … \]` |
 | `longtable` mal partida | `longtable` dentro de `center` | sacar el `center`; usar `{\small … }` |
-| tabla de dos páginas desbordada (`Overfull \vbox`) | `tabularx` no se parte | `longtable` con `\endhead` |
+| `Overfull \vbox`, o «pieza más alta que la página» en `compilar.sh` | un recuadro, una tabla o una figura no entra en una página | recuadro: dejar adentro solo el enunciado y sacar el desarrollo como texto; tabla: dividirla en dos, o `longtable` con `\endhead` si no hay otra; figura: achicarla |
+| media página en blanco antes de un recuadro | el recuadro no entraba y pasó entero a la página siguiente | acortarlo, o subir antes un párrafo que venía después |
 | texto de un párrafo nuevo queda centrado | se escribió antes de `\end{center}` | cerrar `center` después de la figura |
 | `>{\raggedright}p{..}` rompe `\\` | última columna con `\raggedright` | agregar `\arraybackslash` |
 | `I do not know the key '/tcb/…'` | al definir una caja nueva, título con comas pasado como `title=#1` | `title={#1}`; y si un título lleva `]`, entre llaves: `\begin{defi}[{f[i]}]` |
@@ -163,5 +186,6 @@ gris (`--gris` te muestra cómo queda): si la imagen distingue cosas solo por co
 bash "$P/scripts/revisar_pdf.sh" guia.pdf auditoria/paginas 9 50
 ```
 Lista las páginas casi vacías y arma mosaicos con el número de cada página. Miralos como imagen. Buscá: diagramas
-superpuestos o fuera del margen, títulos solos al pie de una página, páginas casi vacías, tablas cortadas. Los
+superpuestos o fuera del margen (de los dos lados: en papel el margen ancho alterna), recuadros o tablas partidos
+entre dos páginas, títulos solos al pie de una página, páginas casi vacías o con un hueco grande al pie. Los
 diagramas de los temas difíciles, además, en grande: `pdftoppm -r 120 -f N -l N -png guia.pdf pagina`.

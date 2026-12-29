@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Compila un .tex con el motor que haya (xelatex, tectonic o lualatex) y resume lo que importa:
-# errores, referencias sin resolver, caracteres que la tipografía no tiene, desbordes y cantidad de páginas.
+# errores, referencias sin resolver, caracteres que la tipografía no tiene, desbordes, piezas más altas que la
+# página y cantidad de páginas.
 # Uso: compilar.sh <archivo.tex>
 # Variables opcionales:
 #   ESTUDIO_TEX=xelatex|tectonic|lualatex   fuerza el motor
@@ -40,6 +41,8 @@ falt=$(grep -c 'Missing character' "$log" 2>/dev/null); falt=${falt:-0}
 [ "$falt" != 0 ] && { echo "Caracteres que la tipografía no tiene ($falt): salen en blanco en el PDF"; grep 'Missing character' "$log" | sort | uniq -c | sort -rn | head -8; }
 desb=$(grep 'Overfull \\hbox' "$log" 2>/dev/null | awk '{gsub(/[()pt]/,"",$3); if ($3+0 > 3) n++} END{print n+0}')
 [ "$desb" != 0 ] && echo "Desbordes de más de 3 pt: $desb (ubicalos con desbordes.sh)"
+altos=$(grep -c 'Overfull \\vbox' "$log" 2>/dev/null); altos=${altos:-0}
+[ "$altos" != 0 ] && echo "Piezas más altas que la página: $altos (un recuadro, una tabla o una figura que no entra entera: achicala o dividila)"
 if [ -f "$b.pdf" ]; then
   if command -v pdfinfo >/dev/null 2>&1; then echo "PDF: $d/$b.pdf, $(pdfinfo "$b.pdf" 2>/dev/null | awk '/^Pages/{print $2}') páginas"
   else echo "PDF: $d/$b.pdf"; fi

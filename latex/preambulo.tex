@@ -219,8 +219,10 @@
 %   nota     marco fino gris
 %   autoeval marco de guiones: preguntas para contestar sin mirar
 \newlength{\estudio@izq}\setlength{\estudio@izq}{2.6mm}
-\tcbset{estudio/caja/.style={enhanced,breakable,sharp corners,colback=white,colframe=black,boxrule=0.8pt,boxsep=0pt,
-        left=\estudio@izq,right=2.6mm,top=0mm,bottom=1.9mm,pad at break=2mm,before skip=5pt,after skip=5pt,
+% Ningún recuadro se parte entre dos páginas: si no entra en lo que queda, pasa entero a la siguiente. Por eso un
+% recuadro tiene que ser corto (ver «Cortes de página» en latex.md); uno más alto que la página da `Overfull \vbox`.
+\tcbset{estudio/caja/.style={enhanced,sharp corners,colback=white,colframe=black,boxrule=0.8pt,boxsep=0pt,
+        left=\estudio@izq,right=2.6mm,top=0mm,bottom=1.9mm,before skip=5pt,after skip=5pt,
         after upper={\par\unskip}}}
 % Renglón de la etiqueta: #1 fondo, #2 color del texto, #3 rótulo, #4 lo que sigue en negrita (puede ir vacío)
 \newcommand{\estudio@cab}[4]{\noindent\hspace*{-\estudio@izq}\estudio@chipalto{#1}{#2}{\estudio@etq{#3}}%
@@ -263,27 +265,37 @@
   {\sffamily\bfseries\nombreexamen{#1}\ifblank{#2}{}{\ · n.º\,#2}}\hspace{2.5mm}\origen{#3}\hfill
   {\sffamily\footnotesize\estudio@otrapag{enu:#1:#2}{sol:#1:#2}{enunciado en p.}}\par\nobreak\vspace{1.5pt}}
   {\par\addvspace{5pt}}
-% Respuesta corta destacada (opción correcta, resultado final de un ejercicio). Ocupa su propio renglón.
+% Respuesta destacada (opción correcta, resultado final de un ejercicio). Ocupa su propio renglón; si no entra en
+% uno (el resultado son varias direcciones, varios valores), sale en un recuadro de ancho completo que corta renglón.
+\newsavebox{\estudio@respchip}
 \newcommand{\resp}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.8pt}%
-  \fcolorbox{acento}{white}{\colorbox{acento}{\rule[-1.3mm]{0pt}{4.6mm}\hspace{1.7mm}{\color{white}\estudio@etq{Respuesta}}\hspace{1.7mm}}%
-    \hspace{2.2mm}{\sffamily\bfseries #1}\hspace{2.2mm}}\endgroup\par}
+  \sbox{\estudio@respchip}{\colorbox{acento}{\rule[-1.3mm]{0pt}{4.6mm}\hspace{1.7mm}{\color{white}\estudio@etq{Respuesta}}\hspace{1.7mm}}}%
+  \settowidth{\dimen@}{\sffamily\bfseries #1}%
+  \ifdim\dimexpr\dimen@+\wd\estudio@respchip+4.4mm+1.6pt\relax>\linewidth
+    \begin{tcolorbox}[estudio/caja,before skip=0pt,after skip=0pt,
+      before upper={\estudio@cab{acento}{white}{Respuesta}{}\raggedright\bfseries}]#1\end{tcolorbox}%
+  \else
+    \fcolorbox{acento}{white}{\usebox{\estudio@respchip}\hspace{2.2mm}{\sffamily\bfseries #1}\hspace{2.2mm}}%
+  \fi\endgroup\par}
 \makeatother
 
 % ---------- Texto, código y figuras ----------
 \newcommand{\kw}[1]{\texttt{\textbf{#1}}}
 % Bloque de código o de texto literal (se puede usar dentro de las cajas, de enunciado y de solucion):
 %   \begin{codigo} ... \end{codigo}
+% Tampoco se parte entre páginas: un listado largo se divide en dos bloques, por donde tenga sentido.
 \newenvironment{codigo}
-  {\VerbatimEnvironment\begin{tcolorbox}[enhanced,breakable,sharp corners,colback=g05,colframe=black,boxrule=0.6pt,
+  {\VerbatimEnvironment\begin{tcolorbox}[enhanced,sharp corners,colback=g05,colframe=black,boxrule=0.6pt,
      boxsep=0pt,left=2.6mm,right=2mm,top=1.4mm,bottom=1.4mm,before skip=5pt,after skip=5pt]\begin{Verbatim}[fontsize=\footnotesize]}
   {\end{Verbatim}\end{tcolorbox}}
 % Imágenes del material (un recorte de una diapositiva, la foto de un pizarrón, una captura) y gráficos propios.
 %   \figura[ancho]{archivo}{pie}   la imagen con marco y su pie numerado
 %   \piefig{pie}                   solo el pie numerado, para ponerlo debajo de un tikzpicture
 \newcounter{estudiofig}
-\newcommand{\piefig}[1]{\refstepcounter{estudiofig}{\sffamily\footnotesize{\ttfamily\bfseries FIG.\,\theestudiofig}\enspace #1}}
+% El pie nunca queda en otra página que su figura.
+\newcommand{\piefig}[1]{\ifvmode\nobreak\fi\refstepcounter{estudiofig}{\sffamily\footnotesize{\ttfamily\bfseries FIG.\,\theestudiofig}\enspace #1}}
 \newcommand{\figura}[3][0.72\linewidth]{\begin{center}{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}%
-  \fbox{\includegraphics[width=\dimexpr#1-1.2pt\relax]{#2}}}\par\vspace{3pt}\piefig{#3}\end{center}}
+  \fbox{\includegraphics[width=\dimexpr#1-1.2pt\relax]{#2}}}\par\nobreak\vspace{3pt}\piefig{#3}\end{center}}
 
 % ---------- Estilos TikZ generales ----------
 % Los estilos de un área (bases de datos, redes, autómatas, UML...) van en latex/areas/ o en materia.tex.

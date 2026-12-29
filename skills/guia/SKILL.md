@@ -88,6 +88,9 @@ Reglas que no se negocian, porque el usuario va a estudiar de esto:
 - **Nada sin fuente.** Lo que sale del material se cita. Lo que agregás para explicar y no está en el material se
   nota («la cátedra no lo desarrolla»).
 - **Ejemplos y enunciados textuales**, no «ver la diapositiva 14»: el usuario estudia con la guía, no con la carpeta.
+- **Explicada, no resumida**: cada tema se construye paso a paso para alguien que no lo vio, con sus porqués.
+- **Directo al contenido**: la guía no se describe a sí misma ni explica cómo usarla; después del título va el tema.
+- **Nada partido entre páginas**: un recuadro, una tabla o una figura que no entra pasa entero a la página siguiente.
 - **Cada evaluación con su fecha e instancia**, y cada solución con quién la resolvió.
 - En el idioma y el registro del usuario, con el vocabulario de la cátedra.
 

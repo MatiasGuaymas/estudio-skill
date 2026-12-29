@@ -38,15 +38,19 @@ reconoce por el marco y la etiqueta, así que impresa en blanco y negro se lee i
 
 ### La guía en PDF
 
-- **Explica desde cero**, tema por tema, con las definiciones y los ejemplos de la cátedra reproducidos enteros,
-  diagramas propios e imágenes recortadas del material (una diapositiva, un pizarrón, una captura).
+- **Explica desde cero**, tema por tema y paso a paso, con los porqués: es una explicación, no un resumen. Con las
+  definiciones y los ejemplos de la cátedra reproducidos enteros, diagramas propios e imágenes recortadas del
+  material (una diapositiva, un pizarrón, una captura).
 - **Todas las evaluaciones anteriores resueltas**, cada una con su fecha y con **quién la resolvió**: la cátedra, la
   corrección de un docente, o una resolución propia verificada contra las fuentes. Lo que resolvió la cátedra manda.
 - **Para practicar**: los enunciados van primero y las soluciones aparte, con la página de cada una. Y preguntas
   de repaso al final de cada tema.
 - **Todo citado** a la diapositiva, la página del libro o el examen de donde sale.
 - Se adapta al **formato de la evaluación**: no es lo mismo preparar un práctico de ejercicios que un oral.
-- Para leer en **pantalla** o para **imprimir** (blanco y negro, doble faz, anillado).
+- Para leer en **pantalla** o para **imprimir** (blanco y negro, doble faz, anillado). Ningún recuadro, tabla ni
+  figura queda partido entre dos páginas.
+- **Va directo al contenido**: debajo de cada título está el tema o el examen, sin párrafos que expliquen el
+  documento.
 - Se **revisa sola** antes de entregarse: que no falte ninguna pregunta y que cada cita respalde lo que dice.
 
 ### Las clases grabadas

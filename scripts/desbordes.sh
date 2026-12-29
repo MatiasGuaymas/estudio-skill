@@ -18,9 +18,11 @@ for f in "$@"; do
   if [ -f "$log" ]; then
     e=$(grep -c '^!' "$log"); e=${e:-0}
     o=$(grep 'Overfull \\hbox' "$log" | awk '{gsub(/[()pt]/,"",$3); if ($3+0 > 3) print}')
-    if [ "$e" != 0 ] || [ -n "$o" ]; then
+    v=$(grep -c 'Overfull \\vbox' "$log"); v=${v:-0}
+    if [ "$e" != 0 ] || [ -n "$o" ] || [ "$v" != 0 ]; then
       echo "== $f: errores=$e"; grep -A2 '^!' "$log" | head -6
       [ -n "$o" ] && echo "$o" | sed 's/.*(\(.*\) too wide).*lines \(.*\)/   \1 de más en líneas \2/'
+      [ "$v" != 0 ] && echo "   $v pieza(s) más alta(s) que la página: un recuadro, una tabla o una figura que no entra entera"
     fi
   else
     echo "== $f: no se pudo compilar (¿falta el motor de LaTeX?)"
