@@ -20,7 +20,7 @@ hacen perder el tiempo a quien ya sabe. Qué cambia en cada parte: «Explicada o
 **Directo al contenido.** La guía no habla de sí misma: nada de párrafos que cuentan qué trae una sección, cómo
 usarla, cómo está hecha o qué viene después («en este capítulo veremos…», «resolvé primero y mirá la solución
 después», «los enunciados son textuales», «cada solución dice quién la resolvió», «como se vio antes»). El título,
-el rótulo del recuadro y la etiqueta de origen ya lo dicen. Después de un título viene el contenido: la parte de
+el rótulo del recuadro y el origen de cada solución ya lo dicen. Después de un título viene el contenido: la parte de
 evaluaciones empieza con el primer examen, la de soluciones con la primera solución.
 
 ## 1. Antes de escribir: mirar las evaluaciones
@@ -67,8 +67,9 @@ Corta y concreta, con evidencia:
 Orden: el de la materia cuando un tema necesita al anterior; si no, del más tomado al menos tomado. Cada tema, en
 una guía explicada (en un resumen quedan los mismos elementos, achicados como dice «Explicada o resumen»):
 
-1. **De cero**: qué problema resuelve o para qué existe, en dos o tres oraciones, antes de cualquier definición. Si
-   usa algo de otra materia o de un tema anterior, recordalo en una línea.
+1. **Para qué existe**: qué problema resuelve, en dos o tres oraciones, antes de cualquier definición. Si usa algo de
+   otra materia o de un tema anterior, recordalo en una línea. El título nombra el tema («Qué problema resuelve
+   DNS»), sin rótulos sobre el nivel de la guía como «De cero: …».
 2. **Definiciones** en caja `defi`, casi textuales de la fuente principal de la cátedra, con cita. El vocabulario y
    la notación son los de la cátedra, aunque el libro use otros.
 3. **Explicación**: cómo funciona, por qué, cómo se relaciona con lo demás. Prosa clara, no listas de frases
@@ -225,8 +226,8 @@ Si el dibujo es simple, redibujalo: se lee mejor y se imprime mejor. Cada imagen
 **Todas las preguntas del alcance, no una selección.** Esta parte tiene que reemplazar a la carpeta de exámenes.
 
 ### Enunciados
-- Uno por pregunta, con `\begin{enunciado}{examen}{n}[tema]`: el encabezado muestra la evaluación con su **fecha**,
-  el número y el tema. Las evaluaciones se registran una vez con `\defexamen` (ver `latex.md`).
+- Uno por pregunta, con `\begin{enunciado}{examen}{n}[tema]`: el rótulo, en negrita y sin recuadro, muestra la
+  evaluación con su **fecha**, el número y el tema. Las evaluaciones se registran una vez con `\defexamen` (ver `latex.md`).
 - **Textual y completo**: todos los incisos, opciones, datos, código, tablas y figuras. Si la transcripción tiene
   una duda de lectura, se nota en el enunciado.
 - Preguntas idénticas en varias fechas: una sola vez, nombrando todas las fechas. Variantes de una misma pregunta:
@@ -247,7 +248,7 @@ Con `\begin{solucion}{examen}{n}{origen}`. El origen es obligatorio y dice quié
   descontó, qué faltó). Si la respuesta del alumno estaba mal, la solución correcta se arma con las fuentes y se
   dice que la corrección marca el error.
 - **`propia`**: no hay resolución de la cátedra. La resolvés vos, verificando contra fuentes de nivel 1 a 3, que se
-  citan. Si ayudó la resolución de un compañero, decilo (`companero`) y verificala igual. La etiqueta ya dice que es
+  citan. Si ayudó la resolución de un compañero, decilo (`companero`) y verificala igual. El origen ya dice que es
   propia: no hace falta una frase que avise que la cátedra no la resolvió.
 - **`sinverificar`**: solo si de verdad no hay con qué verificar; explicá por qué. Va a la lista de discutibles.
 

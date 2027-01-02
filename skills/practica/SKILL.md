@@ -68,10 +68,14 @@ Al terminar la sesión (o cada tanto, si es larga):
 Mismo sistema que las guías (`$P/latex/`, ver `latex.md`), en `guias/practica-NN/`:
 
 - Portada simple con `\TituloGuia` «Práctica N: <título> · Resolución».
+- Antes de `\input{preambulo}`, `\newcommand{\RotuloEjercicio}{Ejercicio}`: cada enunciado sale como
+  «**Ejercicio n.**» seguido de la consigna, sin recuadro ni etiqueta, y la resolución sigue debajo sin título.
 - Cada ejercicio con su enunciado **textual** en `\begin{enunciado}{practica-NN}{n}` y su resolución en
   `\begin{solucion}{practica-NN}{n}{origen}` justo debajo: acá las soluciones van junto al enunciado.
 - El origen dice quién resolvió: `catedra` si es la oficial, `propia` si la hicieron ustedes y está verificada, y
-  con qué se verificó.
+  con qué se verificó. Solo lo que no es propio lleva insignia; no marques cada ejercicio como «resolución propia».
+- **Pocos recuadros y etiquetas** (ver «Las etiquetas llenas son pocas» en `latex.md`): la explicación va como
+  texto, y quedan en recuadro la definición, el error típico, alguna nota y la respuesta de cada ejercicio.
 - Antes de escribir, **freno F3** corto: qué ejercicios entran y cuáles quedaron sin resolver o sin verificar.
 - Compilá con `bash "$P/scripts/compilar.sh"` y revisá la maqueta con `bash "$P/scripts/revisar_pdf.sh"`.
 

@@ -45,7 +45,7 @@ Temporizador de retransmisión                & 1 de 3 & 1 & \peso{1} & 5 \\
 \end{center}
 
 \chapter{Qué hace la capa de transporte}
-\section{De cero: procesos, no máquinas}
+\section{Procesos, no máquinas}
 La capa de red lleva un paquete \textbf{de una máquina a otra}. Pero en cada máquina hay muchos programas usando la
 red a la vez: el navegador, el correo, una videollamada. La capa de transporte es la que entrega cada dato
 \textbf{al proceso correcto} y, según el protocolo, la que arregla lo que la red rompe: paquetes perdidos, duplicados
@@ -119,6 +119,7 @@ El puerto es un número de \textbf{16 bits} (0 a 65535). Del 0 al 1023 son los \
 
 \chapter{UDP}
 \section{Qué es y cuándo conviene}
+\begin{samepage}
 UDP agrega a IP \textbf{lo mínimo}: puertos para llegar al proceso y un checksum para detectar errores. No hay
 conexión, no hay retransmisiones, no hay orden. A cambio \fte{T07}{12} \fte{KR}{198}:
 \begin{itemize}
@@ -127,6 +128,7 @@ conexión, no hay retransmisiones, no hay orden. A cambio \fte{T07}{12} \fte{KR}
         en vivo, que toleran pérdidas pero no demoras.
   \item \textbf{Cabecera chica:} 8 bytes contra los 20 de TCP.
 \end{itemize}
+\end{samepage}
 
 \section{El segmento}
 \begin{center}
@@ -253,6 +255,7 @@ grande, cuando los números dan la vuelta el receptor \textbf{no distingue una r
 
 \chapter{TCP}
 \section{El segmento}
+\begin{samepage}
 La cabecera mide \textbf{20 bytes} si no lleva opciones. De todos sus campos, lo que se pregunta \fte{T08}{7}:
 \begin{itemize}
   \item \textbf{Número de secuencia y número de ACK} (32 bits cada uno): la base de la entrega confiable.
@@ -260,6 +263,7 @@ La cabecera mide \textbf{20 bytes} si no lleva opciones. De todos sus campos, lo
   \item \textbf{Banderas:} \kw{SYN} y \kw{FIN} abren y cierran la conexión; \kw{ACK} indica que el número de ACK vale;
         \kw{RST} la corta de golpe.
 \end{itemize}
+\end{samepage}
 \figura[0.6\linewidth]{img/diapo-tcp.png}{Diapositiva de la cátedra: los campos de la cabecera TCP \fte{T08}{6}.
 Las letras son las banderas: \textbf{A} de ACK, \textbf{S} de SYN, \textbf{F} de FIN.}
 

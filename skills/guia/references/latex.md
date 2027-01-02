@@ -48,9 +48,24 @@ las definiciones y nada de contenido.
 - `\Acento` (opcional, solo pantalla): un color en hexadecimal para las piezas llenas (etiquetas, celda del número de capítulo, portada). Sin
   esto todo es negro y grises, que es lo normal.
 
-**El diseño no depende del color.** Cada pieza se reconoce por el marco, el relleno y la etiqueta, así que impresa
-en blanco y negro se lee igual. Los diagramas también se diseñan en grises. Lo único que puede traer color son las
-imágenes del material.
+**El diseño no depende del color.** Cada pieza se reconoce por el marco, el relleno y el peso de la letra, así que
+impresa en blanco y negro se lee igual. Los diagramas también se diseñan en grises. Lo único que puede traer color
+son las imágenes del material.
+
+**Las etiquetas llenas son pocas, para que se noten.** Si cada cosa lleva una, la página se llena de insignias y
+ninguna destaca. El preámbulo ya lo resuelve así:
+
+- **Con etiqueta negra**: la definición, la idea clave, la respuesta (`\resp`), las preguntas de repaso y la barra
+  de `trampa`.
+- **Con marco y el título en negrita, sin etiqueta**: `nota` y `ejemplo`. El título va seguido del texto, en el
+  mismo renglón.
+- **Sin marco ni etiqueta**: el enunciado. Lleva su rótulo en negrita (la evaluación con su fecha y el número, o
+  «Ejercicio n.» en una práctica) y tampoco se parte entre páginas.
+- **El origen de una resolución** lleva insignia solo cuando hay que distinguirlo: `catedra`, `docente` y
+  `sinverificar`. `propia` y `companero` se dicen en texto.
+
+No agregues etiquetas, insignias ni recuadros nuevos para marcar cada cosa, ni repitas en una insignia un dato que
+ya está en el título o en el encabezado. Lo que no es especial se dice con texto en negrita.
 
 ## Cortes de página
 **Nada se parte entre dos páginas.** Un recuadro, un bloque de código, una tabla o una figura con su pie que no
@@ -65,6 +80,8 @@ vos es que cada pieza pueda cumplirlo:
 - **Tablas**: una tabla que entra en una página no se parte. Solo una que de verdad no entra en una página va con
   `longtable` y encabezado repetido; antes de eso, probá dividirla en dos tablas por un criterio natural.
 - **Código**: un listado de más de media página se divide en dos bloques `codigo`, por donde tenga sentido.
+- **Listas cortas** (hasta cinco renglones): si una queda cortada, envolvela junto con la oración que la presenta en
+  `\begin{samepage} … \end{samepage}`. Las largas sí pueden seguir en la otra página, entre un punto y el siguiente.
 - **Figura y pie**, **título y primer párrafo**, **encabezado de una solución y su primer renglón**: van juntos.
 - Si mover una pieza deja media página en blanco, reordená el texto de alrededor (subí un párrafo que venía
   después, achicá la pieza) antes que partirla.
@@ -92,13 +109,14 @@ bash "$P/scripts/desbordes.sh" guias/<nombre>/guia.tex guias/<nombre>/cap*.tex
 | Citar una fuente | `\fte{T03}{14}` (ID de `fuentes.tsv`, página como la ve el lector) |
 | Registrar una evaluación | `\defexamen{parcial1-2024-05-14}{Parcial 1 · 14/05/2024}` (antes de `\begin{document}`) |
 | Citar una pregunta de evaluación | `\ev{parcial1-2024-05-14}{3}`; toda la evaluación: `\ev{parcial1-2024-05-14}{}` |
-| Enunciado de una evaluación | `\begin{enunciado}{examen}{n}[tema] … \end{enunciado}` |
-| Solución | `\begin{solucion}{examen}{n}{origen} … \end{solucion}` con origen `catedra`, `docente`, `propia`, `companero` o `sinverificar` |
-| Resultado o respuesta destacada (ocupa su propio renglón) | `\resp{…}`; si no entra en un renglón, sale sola en un recuadro que corta renglón |
+| Enunciado de una evaluación | `\begin{enunciado}{examen}{n}[tema] … \end{enunciado}`: sin marco; arriba, en negrita, la evaluación y el número, después el tema y la página de la solución |
+| Solución | `\begin{solucion}{examen}{n}{origen} … \end{solucion}` con origen `catedra`, `docente`, `propia`, `companero` o `sinverificar`: el título en negrita y el origen al lado (insignia solo para `catedra`, `docente` y `sinverificar`) |
+| Práctica resuelta, con cada resolución debajo de su enunciado | `\newcommand{\RotuloEjercicio}{Ejercicio}` antes de `\input{preambulo}`: el enunciado sale como «**Ejercicio n.**» seguido de la consigna en cursiva, y la resolución sigue debajo sin título (con la insignia de origen solo si es `catedra`, `docente` o `sinverificar`) |
+| Resultado o respuesta destacada (ocupa su propio renglón) | `\resp{…}`; si no entra en un renglón, sale sola en un recuadro que corta renglón. Si viene justo después de una tabla o una lista, `\juntoresp` antes de ese `\end{center}` o `\end{itemize}` las deja en la misma página |
 | Bloque de código o texto literal | `\begin{codigo} … \end{codigo}` (funciona dentro de cajas, enunciados y soluciones) |
 | Demostración | `\begin{proof} … \end{proof}` |
 | Respuesta discutible | `\dudosa` |
-| Cajas | `defi` (definición), `clave` (idea clave), `trampa` (error típico), `ejemplo`, `nota`, `autoeval` (preguntas de repaso); el argumento opcional es el rótulo: `\begin{trampa}[Error típico en los parciales]`. En `defi` es el término definido: `\begin{defi}[Búsqueda binaria]` |
+| Cajas | `defi` (definición), `clave` (idea clave), `trampa` (error típico), `ejemplo`, `nota`, `autoeval` (preguntas de repaso); el argumento opcional es el rótulo: `\begin{trampa}[Error típico en los parciales]`. En `defi` es el término definido: `\begin{defi}[Búsqueda binaria]`. En `nota` y `ejemplo` el rótulo va en negrita y el texto sigue en el mismo renglón: escribilo sin punto final (el preámbulo lo pone si no termina en un signo) |
 | Imagen del material | `\figura[ancho]{img/archivo.png}{pie con su \fte}` (marco, pie numerado «FIG. n») |
 | Pie numerado para un `tikzpicture` | `\piefig{qué mirar}` debajo del dibujo, dentro del `center` |
 | Achicar algo solo si no entra | `\encaja{…}` |

@@ -191,6 +191,11 @@ def main():
                     errores.append(f"{donde} \\fte{{{fid}}}{{{lugar}}}: «{lugar}» es un minuto, pero {fid} no es una "
                                    "clase grabada")
                     continue
+                if re.match(r"(ej|ejercicio|preg|pregunta|n)\b", lugar.strip(), re.I):
+                    # «ej. 7» de un examen corregido es un ejercicio, no la página 7
+                    no_verif.append(f"{donde} \\fte{{{fid}}}{{{lugar}}}: es un ejercicio, no una página; cotejalo con la "
+                                    f"transcripción (evaluaciones/corregidos/{fid}.md) o con el escaneo")
+                    continue
                 pags = paginas(lugar)
                 if not pags:
                     no_verif.append(f"{donde} \\fte{{{fid}}}{{{lugar}}}: sin número de página")

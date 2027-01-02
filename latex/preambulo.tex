@@ -50,7 +50,7 @@
 }
 % Las letras y los números de las fórmulas salen de la misma tipografía del texto; los símbolos, de siempre.
 \IfFileExists{mathastext.sty}{\usepackage[italic,defaultmathsizes]{mathastext}}{}
-\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[spanish,es-noshorthands,es-tabla,es-lcroman]{babel} % es-lcroman: i, ii, iii en minúscula común
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,positioning,calc,fit,
@@ -196,14 +196,15 @@
 \newcommand{\ev}[2]{{\sffamily\footnotesize[\textbf{\nombreexamen{#1}}\ifblank{#2}{}{, n.º\,#2}]}}
 
 % ---------- Quién resolvió ----------
-% \origen{catedra|docente|propia|companero|sinverificar}: de dónde sale una resolución. Siempre visible.
-% Cuanto más confiable, más tinta: llena, con borde, gris, borde punteado. Se distingue igual sin color.
+% \origen{catedra|docente|propia|companero|sinverificar}: de dónde sale una resolución.
+% Lleva insignia solo lo que hay que distinguir: llena para la cátedra, con borde para la corrección docente y de
+% guiones para lo que no se pudo verificar. Una resolución propia o de un compañero se dice en texto.
 \newcommand{\estudio@tag}[2][]{\tikz[baseline=(n.base)]{\node[inner xsep=1.5mm,inner ysep=0.9mm,outer sep=0pt,
   line width=0.7pt,draw=black,fill=white,text=black,#1](n){\estudio@etq{#2}};}}
 \@namedef{estudio@or@catedra}{\estudio@tag[fill=acento,draw=acento,text=white]{Resuelto por la cátedra}}
 \@namedef{estudio@or@docente}{\estudio@tag{Según corrección docente}}
-\@namedef{estudio@or@propia}{\estudio@tag[fill=g20,draw=g20]{Resolución propia, verificada}}
-\@namedef{estudio@or@companero}{\estudio@tag[fill=g20,draw=g20]{De un compañero, verificada}}
+\@namedef{estudio@or@propia}{{\sffamily\footnotesize Resolución propia}}
+\@namedef{estudio@or@companero}{{\sffamily\footnotesize De un compañero, verificada}}
 \@namedef{estudio@or@sinverificar}{\estudio@tag[densely dashed]{Sin verificar}}
 \newcommand{\origen}[1]{\ifcsname estudio@or@#1\endcsname\csname estudio@or@#1\endcsname\else\estudio@tag{#1}\fi}
 \newcommand{\dudosa}{\ \estudio@tag[densely dashed]{Discutible}}
@@ -211,13 +212,14 @@
 \newcommand{\no}{$\times$}
 
 % ---------- Cajas ----------
-% Recuadros de esquinas rectas con una etiqueta en la esquina. Cada tipo se reconoce por el marco y la etiqueta:
+% Recuadros de esquinas rectas. Las etiquetas llenas son pocas, para que se noten: no todo recuadro lleva una.
 %   defi     marco normal, etiqueta negra y el término en negrita
-%   clave    marco grueso y fondo gris
+%   clave    marco grueso y fondo gris, etiqueta negra
 %   trampa   barra negra de lado a lado: es la que más pesa
-%   ejemplo  marco fino, etiqueta gris
-%   nota     marco fino gris
+%   ejemplo  marco fino, sin etiqueta: el título en negrita, seguido del texto
+%   nota     marco fino gris, sin etiqueta: el título en negrita, seguido del texto
 %   autoeval marco de guiones: preguntas para contestar sin mirar
+% La respuesta (\resp) lleva marco y etiqueta. El enunciado no lleva marco ni etiqueta.
 \newlength{\estudio@izq}\setlength{\estudio@izq}{2.6mm}
 % Ningún recuadro se parte entre dos páginas: si no entra en lo que queda, pasa entero a la siguiente. Por eso un
 % recuadro tiene que ser corto (ver «Cortes de página» en latex.md); uno más alto que la página da `Overfull \vbox`.
@@ -235,8 +237,12 @@
 \newtcolorbox{trampa}[1][Cuidado]{estudio/caja,boxrule=1.2pt,top=1.5mm,colframe=acento,
   title={\estudio@alerta\hspace{1.8mm}#1},colbacktitle=acento,coltitle=white,titlerule=0pt,
   fonttitle=\sffamily\bfseries\small,toptitle=1mm,bottomtitle=0.8mm,lefttitle=\estudio@izq}
-\newtcolorbox{ejemplo}[1][Ejemplo]{estudio/caja,boxrule=0.6pt,before upper={\estudio@cab{g20}{black}{#1}{}}}
-\newtcolorbox{nota}[1][Nota]{estudio/caja,boxrule=0.6pt,colframe=g40,before upper={\estudio@cab{g10}{black}{#1}{}}}
+% Nota y ejemplo: sin etiqueta; el título va en negrita, seguido del contenido.
+% Pone el punto final solo si el título no termina ya en un signo (¿...?, ...:).
+\newcommand{\estudio@lead}[1]{\noindent{\sffamily\bfseries\sfcode`\.=1006 \sfcode`\?=1005 \sfcode`\!=1004 \sfcode`\:=1003
+  #1\ifnum\spacefactor>1002 \else.\fi}\enspace\ignorespaces}
+\newtcolorbox{ejemplo}[1][Ejemplo]{estudio/caja,top=1.5mm,boxrule=0.6pt,before upper={\estudio@lead{#1}}}
+\newtcolorbox{nota}[1][Nota]{estudio/caja,top=1.5mm,boxrule=0.6pt,colframe=g40,before upper={\estudio@lead{#1}}}
 % Preguntas para contestar sin mirar, al final de cada tema. Las respuestas van al final de la guía.
 \newtcolorbox{autoeval}[1][Preguntas de repaso]{estudio/caja,frame hidden,boxrule=0.8pt,
   borderline={0.8pt}{0pt}{black,dashed},before upper={\estudio@cab{acento}{white}{#1}{}}}
@@ -245,30 +251,48 @@
 % \begin{enunciado}{examen}{n}[tema] ... \end{enunciado}
 %   Consigna textual y completa de la pregunta n de esa evaluación. Si la solución está en otra página, lo indica.
 % \begin{solucion}{examen}{n}{origen} ... \end{solucion}
-%   Resolución de esa misma pregunta, con la etiqueta de quién la resolvió (ver \origen).
+%   Resolución de esa misma pregunta, con quién la resolvió (ver \origen).
 % Los dos primeros argumentos tienen que coincidir con `examen` y `n` de banco.tsv: los usa cobertura.py.
 \newcommand{\estudio@otrapag}[3]{% #1 etiqueta destino, #2 etiqueta propia, #3 texto
   \@ifundefined{r@#1}{}{\@ifundefined{r@#2}{}{%
     \edef\estudio@a{\getpagerefnumber{#1}}\edef\estudio@b{\getpagerefnumber{#2}}%
     \ifx\estudio@a\estudio@b\else #3\,\textbf{\pageref{#1}}\fi}}}
+% \RotuloEjercicio (se define antes de cargar el preámbulo, p. ej. «Ejercicio»): modo práctica. El enunciado se
+% rotula «Ejercicio n.» y la resolución sigue debajo sin título. Vacío: modo guía, con el nombre de la evaluación.
+% El enunciado no lleva marco ni etiqueta: el rótulo va en negrita. Sigue sin partirse entre páginas.
+\providecommand{\RotuloEjercicio}{}
+\newcommand{\estudio@siguia}[2]{\expandafter\ifblank\expandafter{\RotuloEjercicio}{#1}{#2}}
 \NewDocumentEnvironment{enunciado}{m m O{}}{%
-  \begin{tcolorbox}[estudio/caja,top=1.5mm,
-     title={\estudio@chipalto{acento}{white}{\estudio@etq{\nombreexamen{#1}}}\hspace{2.4mm}%
-            \ifblank{#2}{}{\textbf{n.º\,#2}}\ifblank{#3}{}{\enspace·\enspace #3}\hfill
-            {\footnotesize\estudio@otrapag{sol:#1:#2}{enu:#1:#2}{solución en p.}}\hspace*{2.4mm}},
-     coltitle=black,colbacktitle=g10,titlerule=0pt,fonttitle=\sffamily\small,
-     toptitle=0mm,bottomtitle=0mm,lefttitle=0mm,righttitle=0mm]%
-  \phantomsection\label{enu:#1:#2}}
+  \estudio@siguia
+    {\begin{tcolorbox}[blanker,before skip=11pt,after skip=6pt]}
+    {\begin{tcolorbox}[blanker,before skip=11pt,after={\par\nobreak\vskip 4pt\relax}]}%
+  \phantomsection\label{enu:#1:#2}%
+  \estudio@siguia
+    {\noindent{\sffamily\bfseries\nombreexamen{#1}\ifblank{#2}{}{\ ·\ n.º\,#2}}\ifblank{#3}{}{\enspace·\enspace #3}\hfill
+     {\footnotesize\estudio@otrapag{sol:#1:#2}{enu:#1:#2}{solución en p.}}\par\nobreak\vspace{0.7mm}}
+    {\label{sol:#1:#2}\noindent{\sffamily\bfseries\ifblank{#2}{#3}{\RotuloEjercicio\ #2\ifblank{#3}{}{\ ·\ #3}}.}\enspace \itshape}\ignorespaces}
   {\end{tcolorbox}}
+% Dentro de una solución, el renglón que presenta una lista, una tabla o un listado no queda solo al pie de la página:
+% pasa a la siguiente junto con lo que presenta. La respuesta, en toda la guía, queda junto al renglón anterior.
+% \juntoresp, justo antes del \end de una tabla centrada o de una lista, la deja en la misma página que la \resp que sigue.
+\newcommand{\juntoresp}{\@endparpenalty\@M}
+\tcbset{estudio/listado/.style={}}
+% Insignia de origen solo cuando es especial (cátedra, docente, sin verificar); lo demás va en texto o no va.
+\newcommand{\estudio@esp}[3]{\ifcsname estudio@esp@#1\endcsname #2\else #3\fi}
+\@namedef{estudio@esp@catedra}{}\@namedef{estudio@esp@docente}{}\@namedef{estudio@esp@sinverificar}{}
 \NewDocumentEnvironment{solucion}{m m m}{%
-  \par\addvspace{10pt}\noindent\phantomsection\label{sol:#1:#2}%
-  {\sffamily\bfseries\nombreexamen{#1}\ifblank{#2}{}{\ · n.º\,#2}}\hspace{2.5mm}\origen{#3}\hfill
-  {\sffamily\footnotesize\estudio@otrapag{enu:#1:#2}{sol:#1:#2}{enunciado en p.}}\par\nobreak\vspace{1.5pt}}
+  \@beginparpenalty=\@M
+  \tcbset{estudio/listado/.style={before={\par\nobreak\vspace{5pt}\noindent}}}%
+  \estudio@siguia
+    {\par\addvspace{10pt}\noindent\phantomsection\label{sol:#1:#2}%
+     {\sffamily\bfseries\nombreexamen{#1}\ifblank{#2}{}{\ · n.º\,#2}}\hspace{2.5mm}\origen{#3}\hfill
+     {\sffamily\footnotesize\estudio@otrapag{enu:#1:#2}{sol:#1:#2}{enunciado en p.}}\par\nobreak\vspace{1.5pt}}
+    {\par\nobreak\estudio@esp{#3}{\noindent\origen{#3}\par\nobreak\vspace{1.5pt}}{}}}
   {\par\addvspace{5pt}}
 % Respuesta destacada (opción correcta, resultado final de un ejercicio). Ocupa su propio renglón; si no entra en
 % uno (el resultado son varias direcciones, varios valores), sale en un recuadro de ancho completo que corta renglón.
 \newsavebox{\estudio@respchip}
-\newcommand{\resp}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.8pt}%
+\newcommand{\resp}[1]{\par\nobreak\smallskip\noindent\begingroup\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.8pt}%
   \sbox{\estudio@respchip}{\colorbox{acento}{\rule[-1.3mm]{0pt}{4.6mm}\hspace{1.7mm}{\color{white}\estudio@etq{Respuesta}}\hspace{1.7mm}}}%
   \settowidth{\dimen@}{\sffamily\bfseries #1}%
   \ifdim\dimexpr\dimen@+\wd\estudio@respchip+4.4mm+1.6pt\relax>\linewidth
@@ -276,7 +300,8 @@
       before upper={\estudio@cab{acento}{white}{Respuesta}{}\raggedright\bfseries}]#1\end{tcolorbox}%
   \else
     \fcolorbox{acento}{white}{\usebox{\estudio@respchip}\hspace{2.2mm}{\sffamily\bfseries #1}\hspace{2.2mm}}%
-  \fi\endgroup\par}
+  \fi\endgroup\par
+  \@ifnextchar\resp{\nobreak}{\ifvmode\addvspace{4pt}\fi}} % dos respuestas seguidas no se separan
 \makeatother
 
 % ---------- Texto, código y figuras ----------
@@ -286,7 +311,7 @@
 % Tampoco se parte entre páginas: un listado largo se divide en dos bloques, por donde tenga sentido.
 \newenvironment{codigo}
   {\VerbatimEnvironment\begin{tcolorbox}[enhanced,sharp corners,colback=g05,colframe=black,boxrule=0.6pt,
-     boxsep=0pt,left=2.6mm,right=2mm,top=1.4mm,bottom=1.4mm,before skip=5pt,after skip=5pt]\begin{Verbatim}[fontsize=\footnotesize]}
+     boxsep=0pt,left=2.6mm,right=2mm,top=1.4mm,bottom=1.4mm,before skip=5pt,after skip=5pt,estudio/listado]\begin{Verbatim}[fontsize=\footnotesize]}
   {\end{Verbatim}\end{tcolorbox}}
 % Imágenes del material (un recorte de una diapositiva, la foto de un pizarrón, una captura) y gráficos propios.
 %   \figura[ancho]{archivo}{pie}   la imagen con marco y su pie numerado

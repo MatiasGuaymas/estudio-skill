@@ -22,7 +22,8 @@ anteriores, y las clases grabadas) y sobre eso hace todo lo demás.
 
 Son páginas de la [guía de muestra](docs/muestra.pdf) (PDF, 11 páginas). En la muestra la teoría es real, pero las
 fuentes citadas, las fechas y los enunciados de examen son inventados. El diseño no usa color: cada pieza se
-reconoce por el marco y la etiqueta, así que impresa en blanco y negro se lee igual.
+reconoce por el marco y el peso de la letra, y la etiqueta negra queda para lo que hay que encontrar rápido (la
+definición, la respuesta, el error típico), así que impresa en blanco y negro se lee igual.
 
 ## Qué hace
 
