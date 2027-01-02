@@ -114,6 +114,7 @@ bash "$P/scripts/compilar.sh" <guia>/guia.tex
 python3 "$P/scripts/cobertura.py" <guia>/alcance.tsv <guia>/cap*.tex
 python3 "$P/scripts/citas.py" <base> <guia>/auditoria/citas <guia>/cap*.tex
 bash "$P/scripts/revisar_pdf.sh" <guia>/guia.pdf <guia>/auditoria/paginas
+python3 "$P/scripts/maqueta.py" <guia>/guia.pdf
 ```
 Después de la primera ronda, **freno F5**: contá qué se encontró y qué quedó dudoso, y que el usuario decida si
 hace falta otra.

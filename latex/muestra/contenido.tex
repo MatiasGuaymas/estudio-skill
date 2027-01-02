@@ -507,7 +507,9 @@ Al vencer el temporizador de pkt2, el emisor reenvía \textbf{todo lo que mandó
 
 \begin{solucion}{parcial2-2025-06-10}{4}{docente}
 El primer segmento lleva los bytes 500 a 799; el segundo, del 800 al 999.
-\resp{a) 800 \quad b) ACK 800 y ACK 1000 \quad c) ACK 500}
+\resp{\ri a) 800
+\ri b) ACK 800 y ACK 1000
+\ri c) ACK 500}
 En \emph{c)} B sigue esperando el byte 500: el ACK es \textbf{acumulativo} y no puede confirmar el segundo segmento sin
 el primero \fte{T08}{9}. \textbf{Qué se corrigió:} el examen corregido descuenta la mitad del punto a quien responde
 1000 en \emph{c)}.
@@ -564,7 +566,8 @@ un paquete nuevo. (En Go-Back-N sí se puede: hasta $2^3 - 1 = 7$.)
 
 \begin{solucion}{parcial2-2024-06-11}{3}{companero}
 En los dos casos el umbral baja a la mitad: $ssthresh = 16 / 2 = 8$ MSS \fte{T08}{31}.
-\resp{a) ssthresh = 8, cwnd = 8 MSS \quad b) ssthresh = 8, cwnd = 1 MSS}
+\resp{\ri a) ssthresh = 8, cwnd = 8 MSS
+\ri b) ssthresh = 8, cwnd = 1 MSS}
 En \emph{a)} Reno sigue en evitación de congestión desde 8; en \emph{b)} vuelve a arranque lento hasta llegar a 8.
 \textbf{Ojo:} el libro suma 3 MSS mientras dura la recuperación rápida ($cwnd = 11$) \fte{KR}{271}; la teoría de la
 cátedra lo simplifica a $cwnd = ssthresh$.

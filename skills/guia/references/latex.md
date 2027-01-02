@@ -63,9 +63,23 @@ ninguna destaca. El preámbulo ya lo resuelve así:
   «Ejercicio n.» en una práctica) y tampoco se parte entre páginas.
 - **El origen de una resolución** lleva insignia solo cuando hay que distinguirlo: `catedra`, `docente` y
   `sinverificar`. `propia` y `companero` se dicen en texto.
+- **«Respuesta» va una vez por ejercicio.** El primer `\resp` de un ejercicio, de una solución o de un `ejemplo`
+  lleva la etiqueta; los que siguen (uno por inciso, cada uno debajo de su explicación) salen con el mismo recuadro
+  en negrita y sin etiqueta. Lo hace el preámbulo: la etiqueta vuelve después de cada título, enunciado, solución o
+  `ejemplo`.
+- **Un examen que la cátedra resolvió entero lleva la insignia una vez**, bajo su título, y no en cada pregunta:
+
+  ```latex
+  \section{Parcial 1 · 14/05/2024}\label{sol:parcial1-2024-05-14}
+  \noindent\origen{catedra}\enspace Los seis ejercicios \fte{E24R}{1--8}.\par\origencomun{catedra}
+  ```
+  Desde ahí, cada `solucion` con ese origen lo dice en texto chico, sin insignia. Se apaga solo en el `\section`
+  siguiente; si los exámenes van en otro nivel, apagalo a mano con `\origencomun{}`. Sirve igual para `docente`.
 
 No agregues etiquetas, insignias ni recuadros nuevos para marcar cada cosa, ni repitas en una insignia un dato que
-ya está en el título o en el encabezado. Lo que no es especial se dice con texto en negrita.
+ya está en el título o en el encabezado. Lo que no es especial se dice con texto en negrita. Como referencia, una
+página de teoría con más de cuatro etiquetas negras ya se ve recargada; en una de soluciones cortas, lo esperable
+es una «Respuesta» por ejercicio y nada más. `maqueta.py` lista las páginas que se pasan («Compilar»).
 
 ## Cortes de página
 **Nada se parte entre dos páginas.** Un recuadro, un bloque de código, una tabla o una figura con su pie que no
@@ -103,6 +117,13 @@ Para saber de qué capítulo viene cada desborde:
 bash "$P/scripts/desbordes.sh" guias/<nombre>/guia.tex guias/<nombre>/cap*.tex
 ```
 
+Para encontrar las páginas recargadas de etiquetas y las que quedaron medio vacías, sin mirar todo el PDF:
+```bash
+python3 "$P/scripts/maqueta.py" guias/<nombre>/guia.pdf [--max 4] [--hueco 0.60] [--tsv antes.tsv]
+```
+Con `--tsv` guarda la cuenta de cada página: después de un cambio de forma (partir una respuesta en renglones, armar
+una lista), compará con la anterior. Un par de renglones de más pueden correr todo y dejar una hoja final casi vacía.
+
 ## Macros del preámbulo
 | Para | Macro |
 |---|---|
@@ -111,11 +132,14 @@ bash "$P/scripts/desbordes.sh" guias/<nombre>/guia.tex guias/<nombre>/cap*.tex
 | Citar una pregunta de evaluación | `\ev{parcial1-2024-05-14}{3}`; toda la evaluación: `\ev{parcial1-2024-05-14}{}` |
 | Enunciado de una evaluación | `\begin{enunciado}{examen}{n}[tema] … \end{enunciado}`: sin marco; arriba, en negrita, la evaluación y el número, después el tema y la página de la solución |
 | Solución | `\begin{solucion}{examen}{n}{origen} … \end{solucion}` con origen `catedra`, `docente`, `propia`, `companero` o `sinverificar`: el título en negrita y el origen al lado (insignia solo para `catedra`, `docente` y `sinverificar`) |
+| Enunciado que ocupa más de media página (muchos incisos, una figura grande) | `\begin{enunciadolargo}{examen}{n}[tema] … \end{enunciadolargo}`: se ve igual, pero puede seguir en la página siguiente. Solo para esos casos: si salta entero deja media página en blanco |
 | Práctica resuelta, con cada resolución debajo de su enunciado | `\newcommand{\RotuloEjercicio}{Ejercicio}` antes de `\input{preambulo}`: el enunciado sale como «**Ejercicio n.**» seguido de la consigna en cursiva, y la resolución sigue debajo sin título (con la insignia de origen solo si es `catedra`, `docente` o `sinverificar`) |
-| Resultado o respuesta destacada (ocupa su propio renglón) | `\resp{…}`; si no entra en un renglón, sale sola en un recuadro que corta renglón. Si viene justo después de una tabla o una lista, `\juntoresp` antes de ese `\end{center}` o `\end{itemize}` las deja en la misma página |
+| Resultado o respuesta destacada (ocupa su propio renglón) | `\resp{…}`; si no entra en un renglón, sale sola en un recuadro que corta renglón. La etiqueta «Respuesta» sale solo en la primera de cada ejercicio. Si viene justo después de una tabla o una lista, `\juntoresp` antes de ese `\end{center}` o `\end{itemize}` las deja en la misma página |
+| Respuesta con varios incisos: **un renglón por inciso**, nunca corridos en un párrafo | `\resp{\ri a) … \ri b) … \ri c) …}`: cada `\ri` empieza renglón, con sangría colgante, y la respuesta sale siempre en el recuadro. Sin punto al final de cada inciso. Una frase antes del primer `\ri` queda como primer renglón; un inciso con subincisos va como `\ri d.i) … \ri d.ii) …`. Una enumeración dentro de un mismo inciso (una secuencia de mensajes «1. … 2. …») sigue en su renglón |
 | Bloque de código o texto literal | `\begin{codigo} … \end{codigo}` (funciona dentro de cajas, enunciados y soluciones) |
 | Demostración | `\begin{proof} … \end{proof}` |
 | Respuesta discutible | `\dudosa` |
+| Origen común a todas las soluciones de un examen (la insignia va una vez, bajo el título) | `\origen{catedra}` bajo el título y `\origencomun{catedra}` después; `\origencomun{}` lo apaga |
 | Cajas | `defi` (definición), `clave` (idea clave), `trampa` (error típico), `ejemplo`, `nota`, `autoeval` (preguntas de repaso); el argumento opcional es el rótulo: `\begin{trampa}[Error típico en los parciales]`. En `defi` es el término definido: `\begin{defi}[Búsqueda binaria]`. En `nota` y `ejemplo` el rótulo va en negrita y el texto sigue en el mismo renglón: escribilo sin punto final (el preámbulo lo pone si no termina en un signo) |
 | Imagen del material | `\figura[ancho]{img/archivo.png}{pie con su \fte}` (marco, pie numerado «FIG. n») |
 | Pie numerado para un `tikzpicture` | `\piefig{qué mirar}` debajo del dibujo, dentro del `center` |

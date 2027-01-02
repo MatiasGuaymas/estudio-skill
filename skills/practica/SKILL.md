@@ -74,9 +74,15 @@ Mismo sistema que las guías (`$P/latex/`, ver `latex.md`), en `guias/practica-N
   `\begin{solucion}{practica-NN}{n}{origen}` justo debajo: acá las soluciones van junto al enunciado.
 - El origen dice quién resolvió: `catedra` si es la oficial, `propia` si la hicieron ustedes y está verificada, y
   con qué se verificó. Solo lo que no es propio lleva insignia; no marques cada ejercicio como «resolución propia».
+- **Que se lea fácil** («Que se lea fácil» en `$P/skills/guia/references/contenido.md`): pasos numerados, listas,
+  tablas y párrafos cortos; ninguna enumeración corrida dentro de un párrafo.
 - **Pocos recuadros y etiquetas** (ver «Las etiquetas llenas son pocas» en `latex.md`): la explicación va como
   texto, y quedan en recuadro la definición, el error típico, alguna nota y la respuesta de cada ejercicio.
 - Antes de escribir, **freno F3** corto: qué ejercicios entran y cuáles quedaron sin resolver o sin verificar.
-- Compilá con `bash "$P/scripts/compilar.sh"` y revisá la maqueta con `bash "$P/scripts/revisar_pdf.sh"`.
+- Compilá con `bash "$P/scripts/compilar.sh"` y revisá la maqueta con `bash "$P/scripts/revisar_pdf.sh"` y con
+  `python3 "$P/scripts/maqueta.py" guia.pdf --hueco 0.5` (páginas recargadas de etiquetas o medio vacías; la
+  última hoja no puede quedar casi vacía).
+- Los scripts con que se revisa una guía sirven igual acá, sobre los `.tex` de la práctica: `citas.py`,
+  `desbordes.sh` y `densidad.py` («B. Fidelidad» y «C. Maqueta» en `$P/skills/guia/references/revision.md`).
 
 Dejá el PDF donde el usuario guarda sus resoluciones y contale qué quedó verificado y qué no.

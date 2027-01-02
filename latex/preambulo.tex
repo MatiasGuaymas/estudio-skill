@@ -128,9 +128,9 @@
 \titleformat{\chapter}[block]{}{}{0pt}{\estudio@cap}
 \titleformat{name=\chapter,numberless}[block]{}{}{0pt}{\estudio@capsin}
 \titlespacing*{\chapter}{0pt}{13pt plus 4pt}{3pt}
-\titleformat{\section}{\sffamily\bfseries\fontsize{12}{14.5}\selectfont}{{\ttfamily\thesection}}{0.6em}{}
-\titleformat{\subsection}{\sffamily\bfseries\fontsize{10.5}{13}\selectfont}{{\ttfamily\thesubsection}}{0.6em}{}
-\titleformat{\subsubsection}{\sffamily\bfseries\normalsize}{}{0em}{}
+\titleformat{\section}{\estudio@respnueva\origencomun{}\sffamily\bfseries\fontsize{12}{14.5}\selectfont}{{\ttfamily\thesection}}{0.6em}{}
+\titleformat{\subsection}{\estudio@respnueva\sffamily\bfseries\fontsize{10.5}{13}\selectfont}{{\ttfamily\thesubsection}}{0.6em}{}
+\titleformat{\subsubsection}{\estudio@respnueva\sffamily\bfseries\normalsize}{}{0em}{}
 \titlespacing*{\section}{0pt}{8pt plus 2pt}{1pt}
 \titlespacing*{\subsection}{0pt}{6pt plus 2pt}{1pt}
 \titlespacing*{\subsubsection}{0pt}{5pt plus 2pt}{1pt}
@@ -206,7 +206,17 @@
 \@namedef{estudio@or@propia}{{\sffamily\footnotesize Resolución propia}}
 \@namedef{estudio@or@companero}{{\sffamily\footnotesize De un compañero, verificada}}
 \@namedef{estudio@or@sinverificar}{\estudio@tag[densely dashed]{Sin verificar}}
-\newcommand{\origen}[1]{\ifcsname estudio@or@#1\endcsname\csname estudio@or@#1\endcsname\else\estudio@tag{#1}\fi}
+% \origencomun{catedra}: cuando una evaluación entera tiene el mismo origen especial, la insignia va una sola vez,
+% debajo del título de la evaluación (con \origen{catedra}), y después de \origencomun{catedra} cada pregunta lo
+% dice en texto. El \section siguiente lo apaga.
+\def\estudio@orcomun{}
+\newcommand{\origencomun}[1]{\gdef\estudio@orcomun{#1}}
+\@namedef{estudio@ortxt@catedra}{Resuelto por la cátedra}
+\@namedef{estudio@ortxt@docente}{Según corrección docente}
+\@namedef{estudio@ortxt@sinverificar}{Sin verificar}
+\newcommand{\origen}[1]{\edef\estudio@ortmp{#1}\ifx\estudio@ortmp\estudio@orcomun
+    {\sffamily\footnotesize\csname estudio@ortxt@#1\endcsname}%
+  \else\ifcsname estudio@or@#1\endcsname\csname estudio@or@#1\endcsname\else\estudio@tag{#1}\fi\fi}
 \newcommand{\dudosa}{\ \estudio@tag[densely dashed]{Discutible}}
 \newcommand{\ok}{\checkmark}
 \newcommand{\no}{$\times$}
@@ -219,7 +229,8 @@
 %   ejemplo  marco fino, sin etiqueta: el título en negrita, seguido del texto
 %   nota     marco fino gris, sin etiqueta: el título en negrita, seguido del texto
 %   autoeval marco de guiones: preguntas para contestar sin mirar
-% La respuesta (\resp) lleva marco y etiqueta. El enunciado no lleva marco ni etiqueta.
+% La respuesta (\resp) lleva marco y etiqueta; si un ejercicio tiene varias, la etiqueta va solo en la primera.
+% El enunciado no lleva marco ni etiqueta.
 \newlength{\estudio@izq}\setlength{\estudio@izq}{2.6mm}
 % Ningún recuadro se parte entre dos páginas: si no entra en lo que queda, pasa entero a la siguiente. Por eso un
 % recuadro tiene que ser corto (ver «Cortes de página» en latex.md); uno más alto que la página da `Overfull \vbox`.
@@ -241,7 +252,7 @@
 % Pone el punto final solo si el título no termina ya en un signo (¿...?, ...:).
 \newcommand{\estudio@lead}[1]{\noindent{\sffamily\bfseries\sfcode`\.=1006 \sfcode`\?=1005 \sfcode`\!=1004 \sfcode`\:=1003
   #1\ifnum\spacefactor>1002 \else.\fi}\enspace\ignorespaces}
-\newtcolorbox{ejemplo}[1][Ejemplo]{estudio/caja,top=1.5mm,boxrule=0.6pt,before upper={\estudio@lead{#1}}}
+\newtcolorbox{ejemplo}[1][Ejemplo]{estudio/caja,top=1.5mm,boxrule=0.6pt,before upper={\estudio@respnueva\estudio@lead{#1}}}
 \newtcolorbox{nota}[1][Nota]{estudio/caja,top=1.5mm,boxrule=0.6pt,colframe=g40,before upper={\estudio@lead{#1}}}
 % Preguntas para contestar sin mirar, al final de cada tema. Las respuestas van al final de la guía.
 \newtcolorbox{autoeval}[1][Preguntas de repaso]{estudio/caja,frame hidden,boxrule=0.8pt,
@@ -263,6 +274,7 @@
 \providecommand{\RotuloEjercicio}{}
 \newcommand{\estudio@siguia}[2]{\expandafter\ifblank\expandafter{\RotuloEjercicio}{#1}{#2}}
 \NewDocumentEnvironment{enunciado}{m m O{}}{%
+  \estudio@respnueva
   \estudio@siguia
     {\begin{tcolorbox}[blanker,before skip=11pt,after skip=6pt]}
     {\begin{tcolorbox}[blanker,before skip=11pt,after={\par\nobreak\vskip 4pt\relax}]}%
@@ -272,6 +284,17 @@
      {\footnotesize\estudio@otrapag{sol:#1:#2}{enu:#1:#2}{solución en p.}}\par\nobreak\vspace{0.7mm}}
     {\label{sol:#1:#2}\noindent{\sffamily\bfseries\ifblank{#2}{#3}{\RotuloEjercicio\ #2\ifblank{#3}{}{\ ·\ #3}}.}\enspace \itshape}\ignorespaces}
   {\end{tcolorbox}}
+% enunciadolargo: el mismo enunciado, para el que ocupa más de media página (una consigna con muchos incisos o con
+% una figura grande). No va en una caja, así que puede seguir en la página siguiente en vez de saltar entero y dejar
+% un hueco. Solo para esos casos: el enunciado común no se parte.
+\NewDocumentEnvironment{enunciadolargo}{m m O{}}{%
+  \estudio@respnueva
+  \par\addvspace{11pt}\phantomsection\label{enu:#1:#2}%
+  \estudio@siguia
+    {\noindent{\sffamily\bfseries\nombreexamen{#1}\ifblank{#2}{}{\ ·\ n.º\,#2}}\ifblank{#3}{}{\enspace·\enspace #3}\hfill
+     {\footnotesize\estudio@otrapag{sol:#1:#2}{enu:#1:#2}{solución en p.}}\par\nobreak\vspace{0.7mm}\noindent}
+    {\label{sol:#1:#2}\noindent{\sffamily\bfseries\ifblank{#2}{#3}{\RotuloEjercicio\ #2\ifblank{#3}{}{\ ·\ #3}}.}\enspace \itshape}\ignorespaces}
+  {\par\estudio@siguia{\addvspace{6pt}}{\nobreak\vskip 4pt\relax}}
 % Dentro de una solución, el renglón que presenta una lista, una tabla o un listado no queda solo al pie de la página:
 % pasa a la siguiente junto con lo que presenta. La respuesta, en toda la guía, queda junto al renglón anterior.
 % \juntoresp, justo antes del \end de una tabla centrada o de una lista, la deja en la misma página que la \resp que sigue.
@@ -281,6 +304,7 @@
 \newcommand{\estudio@esp}[3]{\ifcsname estudio@esp@#1\endcsname #2\else #3\fi}
 \@namedef{estudio@esp@catedra}{}\@namedef{estudio@esp@docente}{}\@namedef{estudio@esp@sinverificar}{}
 \NewDocumentEnvironment{solucion}{m m m}{%
+  \estudio@respnueva
   \@beginparpenalty=\@M
   \tcbset{estudio/listado/.style={before={\par\nobreak\vspace{5pt}\noindent}}}%
   \estudio@siguia
@@ -291,16 +315,33 @@
   {\par\addvspace{5pt}}
 % Respuesta destacada (opción correcta, resultado final de un ejercicio). Ocupa su propio renglón; si no entra en
 % uno (el resultado son varias direcciones, varios valores), sale en un recuadro de ancho completo que corta renglón.
+% Si responde varios incisos, cada inciso va en su propio renglón: se pone \ri delante de cada uno,
+% \resp{\ri a) … \ri b) … \ri c) …}, y sale siempre en el recuadro, con sangría francesa. Lo que va antes del
+% primer \ri (una frase que vale para todos los incisos) queda como primer renglón, sin sangría.
+% La etiqueta «Respuesta» va una vez por ejercicio: en la primera \resp desde el último enunciado, solución, ejemplo
+% o título. Las que siguen dentro del mismo ejercicio (una por inciso) conservan el marco y la negrita, sin etiqueta.
+\newif\ifestudio@respprimera \estudio@respprimeratrue
+\newcommand{\estudio@respnueva}{\global\estudio@respprimeratrue}
 \newsavebox{\estudio@respchip}
+\newdimen\estudio@respsang
+\newcommand{\ri}{\ifhmode\unskip\fi\par\hangindent=\estudio@respsang\hangafter=1\relax\noindent\ignorespaces}
+\long\def\estudio@siri#1\ri#2\@nil{\ifblank{#2}{\@secondoftwo}{\@firstoftwo}}
 \newcommand{\resp}[1]{\par\nobreak\smallskip\noindent\begingroup\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.8pt}%
-  \sbox{\estudio@respchip}{\colorbox{acento}{\rule[-1.3mm]{0pt}{4.6mm}\hspace{1.7mm}{\color{white}\estudio@etq{Respuesta}}\hspace{1.7mm}}}%
-  \settowidth{\dimen@}{\sffamily\bfseries #1}%
+  \ifestudio@respprimera
+    \sbox{\estudio@respchip}{\colorbox{acento}{\rule[-1.3mm]{0pt}{4.6mm}\hspace{1.7mm}{\color{white}\estudio@etq{Respuesta}}\hspace{1.7mm}}}%
+    \def\estudio@respcab{\estudio@cab{acento}{white}{Respuesta}{}}\def\estudio@resptop{0mm}%
+  \else
+    \sbox{\estudio@respchip}{\rule[-1.3mm]{0pt}{4.6mm}}%
+    \def\estudio@respcab{}\def\estudio@resptop{1.5mm}%
+  \fi
+  \estudio@siri#1\ri\@nil{\dimen@=\linewidth}{\settowidth{\dimen@}{\sffamily\bfseries #1}}% con incisos, siempre el recuadro
   \ifdim\dimexpr\dimen@+\wd\estudio@respchip+4.4mm+1.6pt\relax>\linewidth
-    \begin{tcolorbox}[estudio/caja,before skip=0pt,after skip=0pt,
-      before upper={\estudio@cab{acento}{white}{Respuesta}{}\raggedright\bfseries}]#1\end{tcolorbox}%
+    \begin{tcolorbox}[estudio/caja,top=\estudio@resptop,before skip=0pt,after skip=0pt,
+      before upper={\estudio@respcab\raggedright\bfseries\settowidth{\estudio@respsang}{a)\ }}]#1\end{tcolorbox}%
   \else
     \fcolorbox{acento}{white}{\usebox{\estudio@respchip}\hspace{2.2mm}{\sffamily\bfseries #1}\hspace{2.2mm}}%
   \fi\endgroup\par
+  \global\estudio@respprimerafalse
   \@ifnextchar\resp{\nobreak}{\ifvmode\addvspace{4pt}\fi}} % dos respuestas seguidas no se separan
 \makeatother
 

@@ -85,7 +85,22 @@ respuestas: proponen.
    al pie de una página ni páginas casi vacías o con un hueco grande al pie.
 4. Los diagramas de los temas difíciles, en grande.
 5. En la versión de pantalla, probá que los enlaces enunciado ↔ solución lleven a la página correcta.
-6. **Texto que habla de la guía**: buscá en los `.tex` y sacá lo que encuentres.
+6. **Que se lea fácil**: `python3 "$P/scripts/densidad.py" --det 20 <guia>/cap*.tex` lista los párrafos largos y
+   las enumeraciones corridas (no mira los enunciados, que son textuales, y cuenta cada inciso de una respuesta por
+   separado). Releé cada uno con «Que se lea fácil» de `contenido.md` al lado: lo que tiene forma de lista, de
+   pasos o de tabla se arma así; lo que son dos ideas se separa. No cambia el contenido ni las citas textuales,
+   solo la forma. En los mosaicos, una página de texto liso es un aviso de lo mismo.
+7. **Que no esté llena de etiquetas ni tenga hojas medio vacías**: `python3 "$P/scripts/maqueta.py"
+   <guia>/guia.pdf` lista las páginas con más de cuatro insignias o barras negras y las que terminan antes del
+   60 % del alto. Mirá cada una antes de tocar (una forma negra dentro de una figura también cuenta):
+   - **recargada**: casi siempre es la misma etiqueta repetida. Un examen resuelto entero por la cátedra lleva la
+     insignia una vez (`\origencomun`); una etiqueta que repite el título se saca («Las etiquetas llenas son
+     pocas» en `latex.md`). Una página de soluciones cortas con una «Respuesta» por ejercicio está bien así;
+   - **medio vacía** y no es fin de capítulo: reordená o ajustá el texto de alrededor («Cortes de página»).
+
+   Después de cualquier cambio de forma (punto 6 incluido), volvé a correrlo con `--tsv` y compará con el de antes:
+   la cantidad de páginas y el llenado no tienen que empeorar.
+8. **Texto que habla de la guía**: buscá en los `.tex` y sacá lo que encuentres.
    ```bash
    grep -nEi 'en est[ae] (capítulo|sección|parte|guía|muestra)|est[ae] (capítulo|sección|parte) |a continuación|veremos|como (se )?vi(o|mos)|resolvé primero|cada (enunciado|solución) dice|son textuales|no hay resolución de la cátedra' <guia>/cap*.tex
    ```

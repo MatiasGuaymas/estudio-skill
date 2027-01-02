@@ -156,6 +156,34 @@ su minuto (`\fte{V05}{14:20}`):
 Lo que sale de una transcripción automática se verifica antes de escribirlo (términos, números, fechas). No llenes
 la guía de «el profesor dijo»: se usa donde suma algo que el material escrito no tiene.
 
+### Que se lea fácil: la forma sigue al contenido
+Un tema difícil no tiene por qué ser difícil de leer. Vale para la guía explicada, para el resumen y para las
+resoluciones. Antes de escribir un párrafo, mirá qué forma tiene lo que vas a decir:
+
+| Lo que hay que decir | Cómo va |
+|---|---|
+| Tres o más cosas del mismo tipo (partes, casos, condiciones, características, opciones, motivos) | Lista con viñetas: cada ítem arranca con el término en negrita y sigue con una oración completa |
+| Algo que pasa en orden (un procedimiento, un intercambio, lo que hace un equipo) | Pasos numerados, uno por acción |
+| Dos o más cosas comparadas por lo mismo | Tabla, con una fila por criterio |
+| Varias respuestas a «¿qué pasa si…?» | Lista de casos, con la condición en negrita |
+| Un asunto nuevo dentro de un apartado | Párrafo con título corrido en negrita («Qué es.», «Por qué hace falta.») |
+| Un razonamiento que encadena porqués | Prosa, en párrafos cortos |
+
+- **Párrafos cortos**: una idea por párrafo y cinco renglones como mucho. Uno más largo casi siempre esconde una
+  lista, unos pasos o dos ideas: se separa.
+- **Ninguna enumeración corrida**: «primero…, después…, por último…», o tres cosas separadas por punto y coma
+  dentro de un párrafo, son una lista sin armar.
+- **Ninguna página de texto liso**: si pasan tres párrafos seguidos sin una lista, una tabla, una figura, un
+  recuadro o un título corrido, alguno de ellos tiene otra forma.
+- **Sin pasarse**: una lista de un solo ítem, viñetas de tres palabras o un razonamiento picado en fragmentos se
+  leen peor que el párrafo. Los ítems son oraciones completas, la lista tiene hasta dos niveles y la oración que la
+  presenta termina en dos puntos. Las listas van apretadas, como las deja la plantilla: la guía sigue siendo densa.
+- **Las citas textuales no se tocan**: lo que va entre comillas no se parte en viñetas ni se reordena. Va entero,
+  y la lista viene después, con palabras propias y su cita.
+
+`python3 "$P/scripts/densidad.py" --det 20 <guia>/cap*.tex` lista, con su línea, los párrafos largos y las
+enumeraciones corridas: sirve para saber qué releer, no para cambiar todo lo que marca.
+
 ### Negrita: que se vea dónde está lo importante
 Quien repasa lee primero lo que está en negrita. En cada párrafo marcá **lo que hay que llevarse**: el término que
 se define, la condición que no puede faltar, el resultado, la palabra que cambia la respuesta. Una o dos marcas por
@@ -254,7 +282,7 @@ Con `\begin{solucion}{examen}{n}{origen}`. El origen es obligatorio y dice quié
 
 Las soluciones también enseñan: quien se equivocó tiene que poder ver **dónde** y **por qué**, no solo el
 resultado. En un resumen el desarrollo es más compacto, pero nunca queda en el resultado solo. Cómo se escribe cada una depende del tipo de pregunta (`formatos.md`): en un ejercicio, el desarrollo paso a
-paso, con las cuentas y el porqué de cada decisión, y el resultado con `\resp`; en un desarrollo, la respuesta como se escribiría más «qué no puede faltar»; en
+paso, con las cuentas y el porqué de cada decisión, y el resultado con `\resp` (si la consigna tiene incisos, un renglón por inciso, con `\ri`); en un desarrollo, la respuesta como se escribiría más «qué no puede faltar»; en
 opción múltiple, la correcta y por qué falla cada una de las otras; en una demostración, cada paso justificado; en
 un oral, el guion y las repreguntas.
 
